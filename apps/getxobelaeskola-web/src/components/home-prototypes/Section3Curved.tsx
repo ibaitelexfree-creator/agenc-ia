@@ -30,6 +30,11 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
 
     video.muted = true
     video.defaultMuted = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', '')
+    video.setAttribute('autoplay', '')
+    video.setAttribute('loop', '')
 
     const playVideo = () => {
       if (video) {
@@ -462,8 +467,8 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
                 <motion.div
                   initial={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 0, y: -15 }}
                   whileInView={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: (variant === 'home-5' || variant === 'home-6') ? 0.05 : 0.3 }}
-                  transition={{ duration: 0.6, delay: (variant === 'home-5' || variant === 'home-6') ? 0.05 : 0.1 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
                 >
                   <span className="s3-curved-tag inline-flex items-center gap-1.5 sm:gap-2 text-[#9E7F41] uppercase tracking-[0.1em] xs:tracking-[0.2em] sm:tracking-[0.35em] text-[9px] xs:text-[10px] sm:text-xs font-mono font-semibold mb-2 sm:mb-6 max-w-full flex-wrap sm:flex-nowrap">
                     <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#9E7F41] shrink-0" />
@@ -475,8 +480,8 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
                 <motion.h2
                   initial={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 0, y: 30 }}
                   whileInView={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: (variant === 'home-5' || variant === 'home-6') ? 0.05 : 0.3 }}
-                  transition={{ duration: 0.7, delay: (variant === 'home-5' || variant === 'home-6') ? 0.1 : 0.18, type: 'spring', stiffness: 85, damping: 18 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.7, delay: 0.18, type: 'spring', stiffness: 85, damping: 18 }}
                   className="s3-curved-title text-2xl sm:text-4xl md:text-5xl lg:text-[3.6rem] font-serif font-black tracking-tight text-[#0D2137] leading-[1.12] mb-3 sm:mb-6 break-words"
                 >
                   {_t('title') ? (
@@ -493,8 +498,8 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
                 <motion.div
                   initial={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { scaleX: 0, opacity: 0 }}
                   whileInView={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { scaleX: 1, opacity: 1 }}
-                  viewport={{ once: false, amount: (variant === 'home-5' || variant === 'home-6') ? 0.05 : 0.3 }}
-                  transition={{ duration: 0.65, delay: (variant === 'home-5' || variant === 'home-6') ? 0.12 : 0.28 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.65, delay: 0.25 }}
                   className="s3-curved-divider flex items-center gap-3 w-40 my-3 sm:my-6 origin-left"
                 >
                   <div className="h-[1.5px] flex-1 bg-gradient-to-r from-[#9E7F41] to-transparent" />
@@ -507,8 +512,8 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
                   <motion.p
                     initial={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 0, x: 25 }}
                     whileInView={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 1, x: 0 }}
-                    viewport={{ once: false, amount: (variant === 'home-5' || variant === 'home-6') ? 0.05 : 0.3 }}
-                    transition={{ duration: 0.75, delay: (variant === 'home-5' || variant === 'home-6') ? 0.15 : 0.35 }}
+                    viewport={{ once: true, amount: 0.05 }}
+                    transition={{ duration: 0.75, delay: 0.3 }}
                     className="s3-curved-p text-base sm:text-xl lg:text-2xl text-[#0D2137]/85 font-light leading-relaxed whitespace-pre-line border-l-2 border-[#9E7F41] pl-4 sm:pl-5 py-1"
                   >
                     {_t('subtitle') ? (
@@ -526,8 +531,8 @@ Tú eliges cómo quieres navegar.`
                 <motion.div
                   initial={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 0, y: 20 }}
                   whileInView={(variant === 'home-3' || variant === 'home-4' || variant === 'home-5' || variant === 'home-7' || variant === 'home-8') ? {} : { opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: (variant === 'home-5' || variant === 'home-6') ? 0.05 : 0.3 }}
-                  transition={{ duration: 0.6, delay: (variant === 'home-5' || variant === 'home-6') ? 0.2 : 0.55 }}
+                  viewport={{ once: true, amount: 0.05 }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
                   className="s3-curved-cta w-full flex justify-center pt-1 pb-3 sm:pb-6"
                 >
                   <GlowButton
