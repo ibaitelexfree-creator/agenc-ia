@@ -1075,8 +1075,8 @@ a:hover {
 }
 
 .promise__grid {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   gap: calc(1% + var(--gap, 16px));
   justify-items: center;
   align-items: stretch;
@@ -1096,10 +1096,6 @@ a:hover {
     height: auto;
     max-height: none;
     padding: clamp(1.25rem, 3vh, 2.5rem) 16px;
-  }
-  .promise__grid { 
-    grid-template-columns: 1fr;
-    gap: clamp(12px, 2vw, 24px);
   }
   .promise__title {
     margin-bottom: clamp(12px, 2.5vh, 24px);
