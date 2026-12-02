@@ -46,4 +46,5 @@ jobs:
                 touch .env
               fi
             fi
+            docker rm -f getxo-web || true
             docker compose up -d --build web
