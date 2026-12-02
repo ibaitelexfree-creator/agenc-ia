@@ -145,10 +145,10 @@ export default function RegisterForm() {
                         className="w-full py-2.5 px-4 rounded-lg border border-white/20 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:border-accent transition-colors disabled:opacity-50"
                     >
                         {resendStatus === 'loading'
-                            ? t('sending')
+                            ? 'Sending...'
                             : resendStatus === 'success'
-                                ? t('resend_success')
-                                : t('resend_btn')}
+                                ? 'Confirmation email sent!'
+                                : 'Resend confirmation email'}
                     </button>
                     <button
                         type="button"
