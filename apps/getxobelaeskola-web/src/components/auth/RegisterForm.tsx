@@ -30,9 +30,11 @@ export default function RegisterForm() {
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [isEmailNotConfirmed, setIsEmailNotConfirmed] = useState(false);
+    const [registrationSuccess, setRegistrationSuccess] = useState(false);
     const [resendStatus, setResendStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const router = useRouter();
     const supabase = createClient();
+    const tSuccess = useTranslations('register_success');
 
     const { register, handleSubmit, formState: { errors }, watch } = useForm<RegisterValues>({
         resolver: zodResolver(registerSchema),
@@ -112,12 +114,53 @@ export default function RegisterForm() {
                 }
             }
 
-            const locale = window.location.pathname.split('/')[1] || 'es';
-            const searchParams = new URLSearchParams(window.location.search);
-            const returnTo = sanitizeReturnTo(searchParams.get('returnTo'), window.location.origin);
-            router.push(`/${locale}/auth/register-success${returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''}`);
+            setRegistrationSuccess(true);
+            setLoading(false);
         }
     };
+
+    if (registrationSuccess) {
+        const locale = typeof window !== 'undefined' ? (window.location.pathname.split('/')[1] || 'es') : 'es';
+        return (
+            <div className="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-xl text-center space-y-6 animate-fade-in">
+                <div className="flex justify-center">
+                    <div className="w-16 h-16 rounded-full bg-accent/10 border border-accent flex items-center justify-center text-accent text-3xl">
+                        ✓
+                    </div>
+                </div>
+                <div className="space-y-2">
+                    <h2 className="text-2xl font-display italic text-white">{tSuccess('title')}</h2>
+                    <p className="text-sm text-white/80 leading-relaxed">
+                        {tSuccess('message')}
+                    </p>
+                    {emailValue && (
+                        <p className="text-xs text-accent font-mono pt-1">{emailValue}</p>
+                    )}
+                </div>
+                <div className="flex flex-col gap-3 pt-2">
+                    <button
+                        type="button"
+                        onClick={handleResendEmail}
+                        disabled={resendStatus === 'loading' || resendStatus === 'success'}
+                        className="w-full py-2.5 px-4 rounded-lg border border-white/20 text-xs uppercase tracking-wider text-white/80 hover:text-white hover:border-accent transition-colors disabled:opacity-50"
+                    >
+                        {resendStatus === 'loading'
+                            ? t('sending')
+                            : resendStatus === 'success'
+                                ? t('resend_success')
+                                : t('resend_btn')}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => router.push(`/${locale}/auth/login`)}
+                        className="w-full btn btn-accent py-3 font-semibold tracking-wider text-xs uppercase text-neutral-950"
+                    >
+                        {t('login_btn')}
+                    </button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 animate-fade-in">

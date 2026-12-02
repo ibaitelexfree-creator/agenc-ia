@@ -18,12 +18,12 @@ function LoginPageContent({ locale }: { locale: string }) {
     const tf = useTranslations('auth_form');
     const router = useRouter();
     const [checking, setChecking] = useState(true);
-    // Auto-redirect if already authenticated
+    // Auto-redirect if already authenticated and email is confirmed
     useEffect(() => {
         const supabase = createClient();
-        supabase.auth.getSession().then(({ data: { session } }: { data: { session: any } }) => {
-            if (session) {
-                supabase.from('profiles').select('rol').eq('id', session.user.id).single().then(({ data }) => {
+        supabase.auth.getUser().then(({ data: { user } }: { data: { user: any } }) => {
+            if (user && user.email_confirmed_at) {
+                supabase.from('profiles').select('rol').eq('id', user.id).single().then(({ data }) => {
                     if (data && (data.rol === 'admin' || data.rol === 'instructor')) {
                         router.replace(returnTo || `/${locale}/staff`);
                     } else {
