@@ -1388,7 +1388,6 @@ a:hover {
   transition: box-shadow var(--flip-duration) var(--flip-easing);
   transform-style: preserve-3d;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
 .flip-card__icon,
