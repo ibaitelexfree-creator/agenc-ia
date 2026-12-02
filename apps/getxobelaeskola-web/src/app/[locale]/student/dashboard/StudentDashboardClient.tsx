@@ -68,6 +68,8 @@ export default function StudentDashboardClient({
                 const json = await res.json();
 
                 if (json.error === 'Unauthorized') {
+                    const supabase = createClient();
+                    await supabase.auth.signOut();
                     router.replace(`/${locale}/auth/login?returnTo=${encodeURIComponent(`/${locale}/student/dashboard`)}`);
                     return;
                 }
