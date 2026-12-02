@@ -37,8 +37,13 @@ jobs:
             git fetch origin production
             git checkout production
             git pull origin production
-            if [ -f ../.env ]; then
-              docker compose --env-file ../.env up -d --build web
-            else
-              docker compose up -d --build web
+            if [ ! -f .env ]; then
+              if [ -f ../.env ]; then
+                ln -s ../.env .env
+              elif [ -f .env.production ]; then
+                ln -s .env.production .env
+              else
+                touch .env
+              fi
             fi
+            docker compose up -d --build web
