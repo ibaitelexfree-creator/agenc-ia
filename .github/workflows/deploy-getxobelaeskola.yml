@@ -5,6 +5,7 @@ on:
     branches: [production]
     paths:
       - "apps/getxobelaeskola-web/**"
+      - "Dockerfile"
       - ".github/workflows/deploy-getxobelaeskola.yml"
   workflow_dispatch:
 
