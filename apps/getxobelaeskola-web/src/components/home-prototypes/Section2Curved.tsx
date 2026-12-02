@@ -30,6 +30,11 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
 
     video.muted = true
     video.defaultMuted = true
+    video.setAttribute('muted', '')
+    video.setAttribute('playsinline', '')
+    video.setAttribute('webkit-playsinline', '')
+    video.setAttribute('autoplay', '')
+    video.setAttribute('loop', '')
 
     const playVideo = () => {
       if (video) {

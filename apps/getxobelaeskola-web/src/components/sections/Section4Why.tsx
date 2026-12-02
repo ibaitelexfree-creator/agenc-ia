@@ -488,7 +488,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
         )}
 
         <motion.div
-          className="promise__grid"
+          className="promise__grid !grid !grid-cols-3"
           variants={container}
           initial="hidden"
           whileInView="show"
