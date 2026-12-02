@@ -5,5 +5,4 @@ node_modules
 *.log
 .env*.local
 android
-public/videos
 scratch
