@@ -37,14 +37,12 @@ jobs:
             git fetch origin production
             git checkout production
             git pull origin production
-            if [ ! -f .env ]; then
-              if [ -f ../.env ]; then
-                ln -s ../.env .env
-              elif [ -f .env.production ]; then
-                ln -s .env.production .env
-              else
-                touch .env
-              fi
+            if [ -f ../.env.production ]; then
+              ln -sf ../.env.production .env
+            elif [ -f ../.env ]; then
+              ln -sf ../.env .env
+            elif [ ! -f .env ]; then
+              touch .env
             fi
-            docker rm -f getxo-web || true
+            docker rm -f getxo-bela-prod getxo-web || true
             docker compose up -d --build web
