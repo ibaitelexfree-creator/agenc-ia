@@ -6,6 +6,7 @@ on:
     paths:
       - "apps/getxobelaeskola-web/**"
       - "Dockerfile"
+      - "docker-compose.yml"
       - ".github/workflows/deploy-getxobelaeskola.yml"
   workflow_dispatch:
 

@@ -23,16 +23,17 @@ services:
       - "3000"
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=n8n_default"
       # Global HTTP to HTTPS redirect middleware
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
       
       # HTTP Router (Permanent Redirect)
-      - "traefik.http.routers.getxo-http.rule=Host(`getxobelaeskola.cloud`) || Host(`www.getxobelaeskola.cloud`)"
+      - "traefik.http.routers.getxo-http.rule=Host(`getxobelaeskola.com`) || Host(`www.getxobelaeskola.com`) || Host(`getxobelaeskola.cloud`) || Host(`www.getxobelaeskola.cloud`)"
       - "traefik.http.routers.getxo-http.entrypoints=web"
       - "traefik.http.routers.getxo-http.middlewares=redirect-to-https"
       
       # HTTPS Router
-      - "traefik.http.routers.getxo.rule=Host(`getxobelaeskola.cloud`) || Host(`www.getxobelaeskola.cloud`)"
+      - "traefik.http.routers.getxo.rule=Host(`getxobelaeskola.com`) || Host(`www.getxobelaeskola.com`) || Host(`getxobelaeskola.cloud`) || Host(`www.getxobelaeskola.cloud`)"
       - "traefik.http.routers.getxo.entrypoints=websecure"
       - "traefik.http.routers.getxo.tls.certresolver=mytlschallenge"
       - "traefik.http.services.getxo.loadbalancer.server.port=3000"
@@ -55,6 +56,7 @@ services:
       - "3100"
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=n8n_default"
       # HTTP Router (Redirect)
       - "traefik.http.routers.controlmanager-http.rule=Host(`controlmanager.cloud`)"
       - "traefik.http.routers.controlmanager-http.entrypoints=web"
@@ -89,6 +91,7 @@ services:
       - "3323"
     labels:
       - "traefik.enable=true"
+      - "traefik.docker.network=n8n_default"
       # Route for /orchestrator path under the same domain
       - "traefik.http.routers.orchestrator-api.rule=Host(`controlmanager.cloud`) && PathPrefix(`/orchestrator`)"
       - "traefik.http.middlewares.orchestrator-strip.stripprefix.prefixes=/orchestrator"
