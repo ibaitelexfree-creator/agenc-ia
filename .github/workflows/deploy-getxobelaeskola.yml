@@ -1,0 +1,26 @@
+name: "⛵ Deploy Getxo Bela Eskola → VPS"
+
+on:
+  push:
+    branches: [production]
+    paths:
+      - "apps/getxobelaeskola-web/**"
+      - ".github/workflows/deploy-getxobelaeskola.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            cd ${{ secrets.VPS_APP_DIR || '/opt/agenc-ia' }}
+            git fetch origin production
+            git checkout production
+            git pull origin production
+            docker compose up -d --build getxobelaeskola-web
