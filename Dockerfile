@@ -76,4 +76,4 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
-CMD ["node", "apps/getxobelaeskola-web/server.js"]
+CMD ["sh", "-c", "if [ -f apps/getxobelaeskola-web/server.js ]; then exec node apps/getxobelaeskola-web/server.js; else exec node server.js; fi"]
