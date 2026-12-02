@@ -46,3 +46,4 @@ jobs:
             fi
             docker rm -f getxo-bela-prod getxo-web || true
             docker compose up -d --build web
+            docker network connect n8n_default getxo-web || true
