@@ -2,14 +2,14 @@ name: "⚡ Fast Lane: Consolidated Verification"
 
 on:
   push:
-    branches: [main, master, "feature/**", "fix/**"]
+    branches: [production, master, "feature/**", "fix/**"]
     paths:
       - "src/**"
       - "mission-control/**"
       - "orchestration/**"
       - ".github/workflows/fast-lane.yml"
   pull_request:
-    branches: [main, master]
+    branches: [production, master]
     paths:
       - "src/**"
       - "mission-control/**"

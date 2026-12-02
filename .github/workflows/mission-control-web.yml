@@ -2,7 +2,7 @@ name: Build Mission Control Web
 
 on:
     push:
-        branches: [main]
+        branches: [production]
         paths:
             - "mission-control/src/**"
             - "mission-control/public/**"

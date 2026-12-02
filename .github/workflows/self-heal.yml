@@ -2,13 +2,13 @@ name: Self-Healing CI
 
 on:
   push:
-    branches: ["main", "feature/**", "fix/**"]
+    branches: ["production", "feature/**", "fix/**"]
     paths:
       - "src/**"
       - "orchestration/**"
       - ".github/workflows/self-heal.yml"
   pull_request:
-    branches: ["main"]
+    branches: ["production"]
     paths:
       - "src/**"
       - "orchestration/**"

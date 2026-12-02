@@ -2,7 +2,7 @@ name: Build Mission Control APK
 
 on:
   push:
-    branches: [main]
+    branches: [production]
     paths:
       - "mission-control/android/**"
       - "mission-control/capacitor.config.ts"

@@ -2,13 +2,13 @@ name: "⚡ Fast Lane: Parallel Verification"
 
 on:
     push:
-        branches: [main, "feature/**", "fix/**"]
+        branches: [production, "feature/**", "fix/**"]
         paths:
             - "src/**"
             - "orchestration/**"
             - ".github/workflows/fast-verify.yml"
     pull_request:
-        branches: [main]
+        branches: [production]
         paths:
             - "src/**"
             - "orchestration/**"
@@ -46,7 +46,7 @@ jobs:
     heavy-compute:
         name: "🏗️ Heavy CI (Conditional)"
         needs: fast-scan
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/production'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -54,5 +54,5 @@ jobs:
               run: |
                   echo "🛠️ Starting heavy compute tasks..."
                   # Aquí iría el npm install y next build real
-                  # Solo se lanza si el Fast Scan pasa y estamos en main
+                  # Solo se lanza si el Fast Scan pasa y estamos en production
                   echo "✅ Full CI completed"

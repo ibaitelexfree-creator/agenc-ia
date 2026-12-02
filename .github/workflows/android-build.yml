@@ -2,7 +2,7 @@ name: Build & Distribute Android
 
 on:
   push:
-    branches: [main]
+    branches: [production]
     paths:
       - "android/**"
       - "capacitor.config.ts"
