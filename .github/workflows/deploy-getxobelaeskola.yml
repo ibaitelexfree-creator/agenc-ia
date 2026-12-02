@@ -37,4 +37,8 @@ jobs:
             git fetch origin production
             git checkout production
             git pull origin production
-            docker compose up -d --build getxobelaeskola-web
+            if [ -f ../.env ]; then
+              docker compose --env-file ../.env up -d --build web
+            else
+              docker compose up -d --build web
+            fi
