@@ -64,9 +64,11 @@ RUN adduser --system --uid 1001 nextjs
 
 # Copy and set ownership in one go
 COPY --from=builder --chown=nextjs:nodejs /app/apps/getxobelaeskola-web/public ./apps/getxobelaeskola-web/public
+COPY --from=builder --chown=nextjs:nodejs /app/apps/getxobelaeskola-web/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/apps/getxobelaeskola-web/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/node_modules ./node_modules
 COPY --from=builder --chown=nextjs:nodejs /app/apps/getxobelaeskola-web/.next/static ./apps/getxobelaeskola-web/.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/apps/getxobelaeskola-web/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/apps/getxobelaeskola-web/messages ./apps/getxobelaeskola-web/messages
 
 # Ensure public/images exists and is writable
