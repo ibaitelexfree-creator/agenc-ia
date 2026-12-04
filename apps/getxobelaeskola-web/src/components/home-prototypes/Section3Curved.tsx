@@ -37,7 +37,7 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
     video.setAttribute('loop', '')
 
     const playVideo = () => {
-      if (video) {
+      if (video && video.paused) {
         const promise = video.play()
         if (promise !== undefined) {
           promise.catch(() => {})
@@ -47,18 +47,34 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
 
     playVideo()
 
-    const handleTouch = () => {
+    const handleInteraction = () => {
       playVideo()
-      window.removeEventListener('touchstart', handleTouch)
-      window.removeEventListener('scroll', handleTouch)
     }
 
-    window.addEventListener('touchstart', handleTouch, { passive: true })
-    window.addEventListener('scroll', handleTouch, { passive: true })
+    const handlePlaying = () => {
+      window.removeEventListener('touchstart', handleInteraction)
+      window.removeEventListener('scroll', handleInteraction)
+    }
+
+    video.addEventListener('playing', handlePlaying)
+    window.addEventListener('touchstart', handleInteraction, { passive: true })
+    window.addEventListener('scroll', handleInteraction, { passive: true })
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          playVideo()
+        }
+      },
+      { threshold: 0.1 }
+    )
+    observer.observe(video)
 
     return () => {
-      window.removeEventListener('touchstart', handleTouch)
-      window.removeEventListener('scroll', handleTouch)
+      observer.disconnect()
+      video.removeEventListener('playing', handlePlaying)
+      window.removeEventListener('touchstart', handleInteraction)
+      window.removeEventListener('scroll', handleInteraction)
     }
   }, [])
 
