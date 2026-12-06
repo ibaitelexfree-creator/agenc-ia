@@ -432,8 +432,7 @@
   "widths": [
    400,
    800,
-   1280,
-   1920
+   1200
   ]
  },
  "/images/chill-out.png": {
@@ -870,6 +869,15 @@
    400,
    800,
    1200
+  ]
+ },
+ "/images/double-canoe-mooring.jpg": {
+  "base": "/images/_r/double-canoe-mooring",
+  "widths": [
+   400,
+   800,
+   1280,
+   1597
   ]
  },
  "/images/empty-state-no-certificates.webp": {
