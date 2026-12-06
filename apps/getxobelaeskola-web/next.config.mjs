@@ -16,8 +16,11 @@ const nextConfig = {
     productionBrowserSourceMaps: true,
     trailingSlash: true,
     images: {
-        unoptimized: isCapacitor,
-        formats: ['image/avif', 'image/webp'],
+        loader: 'custom',
+        loaderFile: './src/lib/imageLoader.ts',
+        deviceSizes: [400, 640, 800, 1080, 1280, 1920],
+        imageSizes: [96, 200, 400],
+        minimumCacheTTL: 31536000,
         remotePatterns: [
             { protocol: 'https', hostname: 'images.unsplash.com' },
             { protocol: 'https', hostname: 'images.pexels.com' },
@@ -48,6 +51,10 @@ const nextConfig = {
     async headers() {
         if (isCapacitor) return [];
         return [
+            {
+                source: '/images/_r/:path*',
+                headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+            },
             {
                 source: '/:path*',
                 headers: [

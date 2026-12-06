@@ -1,0 +1,1922 @@
+{
+ "/images/420-previous.jpg": {
+  "base": "/images/_r/420-previous",
+  "widths": [
+   400,
+   728
+  ]
+ },
+ "/images/420.jpg": {
+  "base": "/images/_r/420",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/420.webp": {
+  "base": "/images/_r/420",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/about-facilities-j80.webp": {
+  "base": "/images/_r/about-facilities-j80",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/about-hero-heritage.webp": {
+  "base": "/images/_r/about-hero-heritage",
+  "widths": [
+   400,
+   800,
+   1168
+  ]
+ },
+ "/images/about-optimist.jpg": {
+  "base": "/images/_r/about-optimist",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/about-own-pontoon.jpg": {
+  "base": "/images/_r/about-own-pontoon",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/about-own-pontoon.webp": {
+  "base": "/images/_r/about-own-pontoon",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/about-patio.jpg": {
+  "base": "/images/_r/about-patio",
+  "widths": [
+   400,
+   768
+  ]
+ },
+ "/images/academy/cabuyeria.png": {
+  "base": "/images/_r/academy/cabuyeria",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart1.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart1",
+  "widths": [
+   400,
+   800,
+   1129
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart10.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart10",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart11.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart11",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart12.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart12",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart13.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart13",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart14.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart14",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart15.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart15",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart16.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart16",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart17.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart17",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart2.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart2",
+  "widths": [
+   400,
+   800,
+   1131
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart3.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart3",
+  "widths": [
+   400,
+   800,
+   1134
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart4.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart4",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart5.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart5",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart6.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart6",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart7.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart7",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart8.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart8",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/ChartPlotterMap/Chart9.webp": {
+  "base": "/images/_r/academy/ChartPlotterMap/Chart9",
+  "widths": [
+   400,
+   800,
+   1125
+  ]
+ },
+ "/images/academy/partes.png": {
+  "base": "/images/_r/academy/partes",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/academy/seguridad.png": {
+  "base": "/images/_r/academy/seguridad",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/ai/cta-sunset.webp": {
+  "base": "/images/_r/ai/cta-sunset",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/ai/hero-deck-getxo.webp": {
+  "base": "/images/_r/ai/hero-deck-getxo",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/ai/section2-action-sea.webp": {
+  "base": "/images/_r/ai/section2-action-sea",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/ai/section2-calm-bay.webp": {
+  "base": "/images/_r/ai/section2-calm-bay",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/ai/section3-nautical-map.webp": {
+  "base": "/images/_r/ai/section3-nautical-map",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/ai/section4-community.webp": {
+  "base": "/images/_r/ai/section4-community",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/alquiler-j80-sin-patron.jpg": {
+  "base": "/images/_r/alquiler-j80-sin-patron",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/alquiler-laser-16.jpg": {
+  "base": "/images/_r/alquiler-laser-16",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/alquiler-laser-new.jpg": {
+  "base": "/images/_r/alquiler-laser-new",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/alquiler-laser.jpg": {
+  "base": "/images/_r/alquiler-laser",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/alquiler-laser.webp": {
+  "base": "/images/_r/alquiler-laser",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/alquiler-raquero-omega.jpg": {
+  "base": "/images/_r/alquiler-raquero-omega",
+  "widths": [
+   400,
+   800,
+   1280,
+   1600
+  ]
+ },
+ "/images/alquiler-raquero-without-skipper.jpg": {
+  "base": "/images/_r/alquiler-raquero-without-skipper",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/alquiler-raquero.jpg": {
+  "base": "/images/_r/alquiler-raquero",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/alquiler-windsurf-pro.jpg": {
+  "base": "/images/_r/alquiler-windsurf-pro",
+  "widths": [
+   400,
+   800,
+   924
+  ]
+ },
+ "/images/atraque-velero.jpg": {
+  "base": "/images/_r/atraque-velero",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/atraque-velero.webp": {
+  "base": "/images/_r/atraque-velero",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/Bela horizontal SIN FONDO.png": {
+  "base": "/images/_r/Bela_horizontal_SIN_FONDO",
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/bg-texture-maps.webp": {
+  "base": "/images/_r/bg-texture-maps",
+  "widths": [
+   400,
+   800,
+   1280,
+   1408
+  ]
+ },
+ "/images/bg-texture-waves.webp": {
+  "base": "/images/_r/bg-texture-waves",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/black-kayak.png": {
+  "base": "/images/_r/black-kayak",
+  "widths": [
+   400,
+   800
+  ]
+ },
+ "/images/bono-bautismo-j80.jpg": {
+  "base": "/images/_r/bono-bautismo-j80",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/brand-logo-sail.png": {
+  "base": "/images/_r/brand-logo-sail",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/canoe-mooring.jpg": {
+  "base": "/images/_r/canoe-mooring",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/chill-out.png": {
+  "base": "/images/_r/chill-out",
+  "widths": [
+   400,
+   800,
+   1280,
+   1448
+  ]
+ },
+ "/images/chubasquero-atardecer.jpg": {
+  "base": "/images/_r/chubasquero-atardecer",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/club_thumb.webp": {
+  "base": "/images/_r/club_thumb",
+  "widths": [
+   200
+  ]
+ },
+ "/images/collaborators/alazne1.jpg": {
+  "base": "/images/_r/collaborators/alazne1",
+  "widths": [
+   400,
+   468
+  ]
+ },
+ "/images/collaborators/andra mari.jpg": {
+  "base": "/images/_r/collaborators/andra_mari",
+  "widths": [
+   400,
+   469
+  ]
+ },
+ "/images/collaborators/andra-mari-zornotza.webp": {
+  "base": "/images/_r/collaborators/andra-mari-zornotza",
+  "widths": [
+   400,
+   512
+  ]
+ },
+ "/images/collaborators/Betiko-Ikastola-PNG.png": {
+  "base": "/images/_r/collaborators/Betiko-Ikastola-PNG",
+  "widths": [
+   400,
+   582
+  ]
+ },
+ "/images/collaborators/british school.png": {
+  "base": "/images/_r/collaborators/british_school",
+  "widths": [
+   227
+  ]
+ },
+ "/images/collaborators/eskola kirola.png": {
+  "base": "/images/_r/collaborators/eskola_kirola",
+  "widths": [
+   400,
+   512
+  ]
+ },
+ "/images/collaborators/europa.jpg": {
+  "base": "/images/_r/collaborators/europa",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/gobela ikastola.jpg": {
+  "base": "/images/_r/collaborators/gobela_ikastola",
+  "widths": [
+   225
+  ]
+ },
+ "/images/collaborators/Itsasamezten.png": {
+  "base": "/images/_r/collaborators/Itsasamezten",
+  "widths": [
+   400,
+   640
+  ]
+ },
+ "/images/collaborators/kirolene.jpg": {
+  "base": "/images/_r/collaborators/kirolene",
+  "widths": [
+   333
+  ]
+ },
+ "/images/collaborators/KIROLUR_logo_COLOR.png": {
+  "base": "/images/_r/collaborators/KIROLUR_logo_COLOR",
+  "widths": [
+   400,
+   800,
+   1280,
+   1418
+  ]
+ },
+ "/images/collaborators/Logo Getxo Kirolak_horizontal.jpg": {
+  "base": "/images/_r/collaborators/Logo_Getxo_Kirolak_horizontal",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/collaborators/Logo-AZKORRI-nuevo-1.jpg": {
+  "base": "/images/_r/collaborators/Logo-AZKORRI-nuevo-1",
+  "widths": [
+   400,
+   800,
+   1280,
+   1882
+  ]
+ },
+ "/images/collaborators/logo-CIFP-Nautico-Pesquera-de-Bermeo-v2-1.png": {
+  "base": "/images/_r/collaborators/logo-CIFP-Nautico-Pesquera-de-Bermeo-v2-1",
+  "widths": [
+   400,
+   800,
+   1028
+  ]
+ },
+ "/images/collaborators/Logo-Kiroletan-vT.png": {
+  "base": "/images/_r/collaborators/Logo-Kiroletan-vT",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/collaborators/logo-kit-digital.png": {
+  "base": "/images/_r/collaborators/logo-kit-digital",
+  "widths": [
+   400,
+   678
+  ]
+ },
+ "/images/collaborators/logo_bilbao_kirolak.webp": {
+  "base": "/images/_r/collaborators/logo_bilbao_kirolak",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/collaborators/mendia.jpg": {
+  "base": "/images/_r/collaborators/mendia",
+  "widths": [
+   400,
+   800,
+   1280
+  ]
+ },
+ "/images/collaborators/plentzi.jpg": {
+  "base": "/images/_r/collaborators/plentzi",
+  "widths": [
+   358
+  ]
+ },
+ "/images/collaborators/reseñas.png": {
+  "base": "/images/_r/collaborators/rese_as",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/collaborators/romo eskola.png": {
+  "base": "/images/_r/collaborators/romo_eskola",
+  "widths": [
+   400,
+   800,
+   1280,
+   1457
+  ]
+ },
+ "/images/collaborators/san adrian.png": {
+  "base": "/images/_r/collaborators/san_adrian",
+  "widths": [
+   185
+  ]
+ },
+ "/images/collaborators/sorkari.png": {
+  "base": "/images/_r/collaborators/sorkari",
+  "widths": [
+   400,
+   428
+  ]
+ },
+ "/images/collaborators/zabala.jpg": {
+  "base": "/images/_r/collaborators/zabala",
+  "widths": [
+   200
+  ]
+ },
+ "/images/collaborators/zubilleta.png": {
+  "base": "/images/_r/collaborators/zubilleta",
+  "widths": [
+   225
+  ]
+ },
+ "/images/course-detail-header-sailing.webp": {
+  "base": "/images/_r/course-detail-header-sailing",
+  "widths": [
+   400,
+   800,
+   1280,
+   1408
+  ]
+ },
+ "/images/course-raquero-students.webp": {
+  "base": "/images/_r/course-raquero-students",
+  "widths": [
+   400,
+   800,
+   1280,
+   1600
+  ]
+ },
+ "/images/courses/bautismos.jpg": {
+  "base": "/images/_r/courses/bautismos",
+  "widths": [
+   400,
+   800,
+   896
+  ]
+ },
+ "/images/courses/bautismos.webp": {
+  "base": "/images/_r/courses/bautismos",
+  "widths": [
+   400,
+   800,
+   896
+  ]
+ },
+ "/images/courses/CursodeVelaLigera.webp": {
+  "base": "/images/_r/courses/CursodeVelaLigera",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/cursos-personalizados.webp": {
+  "base": "/images/_r/courses/cursos-personalizados",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/courses/entrenamientos-adultas.jpg": {
+  "base": "/images/_r/courses/entrenamientos-adultas",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/courses/entrenamientos-continuos-jovenes.webp": {
+  "base": "/images/_r/courses/entrenamientos-continuos-jovenes",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/entrenamientos-infantiles-continuos.webp": {
+  "base": "/images/_r/courses/entrenamientos-infantiles-continuos",
+  "widths": [
+   400,
+   800,
+   896
+  ]
+ },
+ "/images/courses/familia-j80-full.webp": {
+  "base": "/images/_r/courses/familia-j80-full",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/familia-j80.webp": {
+  "base": "/images/_r/courses/familia-j80",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/gennaker-j80-v3.jpg": {
+  "base": "/images/_r/courses/gennaker-j80-v3",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/courses/gennaker-j80-v7.jpg": {
+  "base": "/images/_r/courses/gennaker-j80-v7",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/courses/IniciacionJ80.webp": {
+  "base": "/images/_r/courses/IniciacionJ80",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/IniciacionJ80_new.webp": {
+  "base": "/images/_r/courses/IniciacionJ80_new",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/IniciacionJ80_v3.webp": {
+  "base": "/images/_r/courses/IniciacionJ80_v3",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/IniciacionJ80_v4.webp": {
+  "base": "/images/_r/courses/IniciacionJ80_v4",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/IniciacionJ80_v5.webp": {
+  "base": "/images/_r/courses/IniciacionJ80_v5",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/IniciacionJ80_v6.webp": {
+  "base": "/images/_r/courses/IniciacionJ80_v6",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/LicenciadeNavegacion.webp": {
+  "base": "/images/_r/courses/LicenciadeNavegacion",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/courses/PerfeccionamientoVela.jpg": {
+  "base": "/images/_r/courses/PerfeccionamientoVela",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/courses/PerfeccionamientoVela.webp": {
+  "base": "/images/_r/courses/PerfeccionamientoVela",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/courses/Txikigune.webp": {
+  "base": "/images/_r/courses/Txikigune",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/courses/udalekuak-campamentos.webp": {
+  "base": "/images/_r/courses/udalekuak-campamentos",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/cursos_thumb.webp": {
+  "base": "/images/_r/cursos_thumb",
+  "widths": [
+   200
+  ]
+ },
+ "/images/default-student-avatar.webp": {
+  "base": "/images/_r/default-student-avatar",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/dinghy-sailing-voucher.jpg": {
+  "base": "/images/_r/dinghy-sailing-voucher",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/empty-state-no-certificates.webp": {
+  "base": "/images/_r/empty-state-no-certificates",
+  "widths": [
+   400,
+   800,
+   1280
+  ]
+ },
+ "/images/entidades_thumb.webp": {
+  "base": "/images/_r/entidades_thumb",
+  "widths": [
+   200
+  ]
+ },
+ "/images/equipos_thumb.webp": {
+  "base": "/images/_r/equipos_thumb",
+  "widths": [
+   200
+  ]
+ },
+ "/images/experiences/birthday-bigsub.jpg": {
+  "base": "/images/_r/experiences/birthday-bigsub",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/experiences/birthday-space-rental.jpg": {
+  "base": "/images/_r/experiences/birthday-space-rental",
+  "widths": [
+   400,
+   800,
+   941
+  ]
+ },
+ "/images/experiences/IMG-20180810-WA0013.jpg": {
+  "base": "/images/_r/experiences/IMG-20180810-WA0013",
+  "widths": [
+   400,
+   800,
+   1280,
+   1296
+  ]
+ },
+ "/images/experiences/light-sailing-voucher.jpg": {
+  "base": "/images/_r/experiences/light-sailing-voucher",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/experiences/navigation-voucher.jpg": {
+  "base": "/images/_r/experiences/navigation-voucher",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/experiences/sailboat-mooring.jpg": {
+  "base": "/images/_r/experiences/sailboat-mooring",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/experiences/windsurf-board-mooring.jpg": {
+  "base": "/images/_r/experiences/windsurf-board-mooring",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/experiences/windsurf-mooring.jpg": {
+  "base": "/images/_r/experiences/windsurf-mooring",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/experiences/windsurf-voucher.jpg": {
+  "base": "/images/_r/experiences/windsurf-voucher",
+  "widths": [
+   400,
+   800,
+   924
+  ]
+ },
+ "/images/facilities-aseos.webp": {
+  "base": "/images/_r/facilities-aseos",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/facilities-aulas.webp": {
+  "base": "/images/_r/facilities-aulas",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/facilities-hero-desktop.webp": {
+  "base": "/images/_r/facilities-hero-desktop",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/facilities-hero-mobile.webp": {
+  "base": "/images/_r/facilities-hero-mobile",
+  "widths": [
+   400,
+   768
+  ]
+ },
+ "/images/feedback-success-confetti.webp": {
+  "base": "/images/_r/feedback-success-confetti",
+  "widths": [
+   400,
+   800,
+   1280
+  ]
+ },
+ "/images/guantes-navegacion-pro.jpg": {
+  "base": "/images/_r/guantes-navegacion-pro",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/background.jpeg": {
+  "base": "/images/_r/home/paralax-2/background",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/Black_image_to_sea_2K_202607081817.jpeg": {
+  "base": "/images/_r/home/paralax-2/Black_image_to_sea_2K_202607081817",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/boat_cutout.png": {
+  "base": "/images/_r/home/paralax-2/boat_cutout",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/boat_cutout_2K.png": {
+  "base": "/images/_r/home/paralax-2/boat_cutout_2K",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/fondo.jpeg": {
+  "base": "/images/_r/home/paralax-2/fondo",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/home/paralax-2/IMG_0212.jpeg_202607092332.jpeg": {
+  "base": "/images/_r/home/paralax-2/IMG_0212.jpeg_202607092332",
+  "widths": [
+   400,
+   800,
+   1237
+  ]
+ },
+ "/images/home/paralax-2/I_WANT_IN_THEIS_PHOTO_202607081836 - Copy.png": {
+  "base": "/images/_r/home/paralax-2/I_WANT_IN_THEIS_PHOTO_202607081836_-_Copy",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/I_WANT_IN_THEIS_PHOTO_202607081836.jpeg": {
+  "base": "/images/_r/home/paralax-2/I_WANT_IN_THEIS_PHOTO_202607081836",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/I_WANT_IN_THEIS_PHOTO_202607081836.png": {
+  "base": "/images/_r/home/paralax-2/I_WANT_IN_THEIS_PHOTO_202607081836",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/Remove_black_parts_extend_painting_202607081835.jpeg": {
+  "base": "/images/_r/home/paralax-2/Remove_black_parts_extend_painting_202607081835",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/home/paralax-2/Remove_black_parts_extend_painting_202607081835.png": {
+  "base": "/images/_r/home/paralax-2/Remove_black_parts_extend_painting_202607081835",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/home/paralax-2/sin fondo.jpeg": {
+  "base": "/images/_r/home/paralax-2/sin_fondo",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/home/paralax-2/sin-fondo.png": {
+  "base": "/images/_r/home/paralax-2/sin-fondo",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/home/paralax-2/velero_arriba.jpeg": {
+  "base": "/images/_r/home/paralax-2/velero_arriba",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/ventana_marco.jpeg": {
+  "base": "/images/_r/home/paralax-2/ventana_marco",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/ventana_marco.png": {
+  "base": "/images/_r/home/paralax-2/ventana_marco",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/นำสีดำออกให้เหลือแค่น้ำทะเล_2K_202607100100.jpeg": {
+  "base": "/images/_r/home/paralax-2/__2K_202607100100",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/ปรับภาพสีคนบนเรือ_2K_202607100052.jpeg": {
+  "base": "/images/_r/home/paralax-2/__2K_202607100052",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/ปรับภาพสีคนบนเรือ_cutout_2K.png": {
+  "base": "/images/_r/home/paralax-2/__cutout_2K",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/paralax-2/เรือและคนบนเรือ_2K_202607081818.jpeg": {
+  "base": "/images/_r/home/paralax-2/__2K_202607081818",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/cielo extendido v2.jpeg": {
+  "base": "/images/_r/home/parallax/cielo_extendido_v2",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/home/parallax/cielo extendido v2.webp": {
+  "base": "/images/_r/home/parallax/cielo_extendido_v2",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/home/parallax/cielo negro y sin vbarco .jpeg": {
+  "base": "/images/_r/home/parallax/cielo_negro_y_sin_vbarco_",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/home/parallax/cielo.png": {
+  "base": "/images/_r/home/parallax/cielo",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/cielonegro.jpeg": {
+  "base": "/images/_r/home/parallax/cielonegro",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/cloud_only_mini.png": {
+  "base": "/images/_r/home/parallax/cloud_only_mini",
+  "widths": [
+   250
+  ]
+ },
+ "/images/home/parallax/cloud_only_mini.webp": {
+  "base": "/images/_r/home/parallax/cloud_only_mini",
+  "widths": [
+   250
+  ]
+ },
+ "/images/home/parallax/cloud_sun_mini.png": {
+  "base": "/images/_r/home/parallax/cloud_sun_mini",
+  "widths": [
+   250
+  ]
+ },
+ "/images/home/parallax/cloud_sun_mini.webp": {
+  "base": "/images/_r/home/parallax/cloud_sun_mini",
+  "widths": [
+   250
+  ]
+ },
+ "/images/home/parallax/completa.jpeg": {
+  "base": "/images/_r/home/parallax/completa",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/Imagen_de_tierra_negra_202606160239-removebg-preview.png": {
+  "base": "/images/_r/home/parallax/Imagen_de_tierra_negra_202606160239-removebg-preview",
+  "widths": [
+   400,
+   669
+  ]
+ },
+ "/images/home/parallax/Imagen_de_tierra_negra_202606160239.jpeg": {
+  "base": "/images/_r/home/parallax/Imagen_de_tierra_negra_202606160239",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/home/parallax/Nube_de_verano_realista_fondo_202606191627.jpeg": {
+  "base": "/images/_r/home/parallax/Nube_de_verano_realista_fondo_202606191627",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/home/parallax/Nuve_with_sun_202606191627.jpeg": {
+  "base": "/images/_r/home/parallax/Nuve_with_sun_202606191627",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/home/parallax/sin_barco.jpeg": {
+  "base": "/images/_r/home/parallax/sin_barco",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/solo barco.jpeg": {
+  "base": "/images/_r/home/parallax/solo_barco",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/tierra.jpeg": {
+  "base": "/images/_r/home/parallax/tierra",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/tierra.png": {
+  "base": "/images/_r/home/parallax/tierra",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/tierra.webp": {
+  "base": "/images/_r/home/parallax/tierra",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/tierra1.0.png": {
+  "base": "/images/_r/home/parallax/tierra1.0",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/velero.png": {
+  "base": "/images/_r/home/parallax/velero",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/velero.webp": {
+  "base": "/images/_r/home/parallax/velero",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/velero_desktop.webp": {
+  "base": "/images/_r/home/parallax/velero_desktop",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/home/parallax/velero_mobile.webp": {
+  "base": "/images/_r/home/parallax/velero_mobile",
+  "widths": [
+   400,
+   768
+  ]
+ },
+ "/images/home-cta-join.webp": {
+  "base": "/images/_r/home-cta-join",
+  "widths": [
+   400,
+   800,
+   1280,
+   1408
+  ]
+ },
+ "/images/home-hero-sailing-action.webp": {
+  "base": "/images/_r/home-hero-sailing-action",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/icon-3d-certificate.webp": {
+  "base": "/images/_r/icon-3d-certificate",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/icon-3d-community.webp": {
+  "base": "/images/_r/icon-3d-community",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/icon-3d-instructor.webp": {
+  "base": "/images/_r/icon-3d-instructor",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/icon-result-fail.webp": {
+  "base": "/images/_r/icon-result-fail",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/icon-result-success.webp": {
+  "base": "/images/_r/icon-result-success",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/IMG_20241016_114549.jpg": {
+  "base": "/images/_r/IMG_20241016_114549",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/IMG_5214.webp": {
+  "base": "/images/_r/IMG_5214",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/j80-con-patron.jpg": {
+  "base": "/images/_r/j80-con-patron",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/j80-socias-rfev-0507.webp": {
+  "base": "/images/_r/j80-socias-rfev-0507",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/J80.jpg": {
+  "base": "/images/_r/J80",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/J80.webp": {
+  "base": "/images/_r/J80",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/J80_black_shirt.jpg": {
+  "base": "/images/_r/J80_black_shirt",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/JUEGOS/wind-lab-dashboard.png": {
+  "base": "/images/_r/JUEGOS/wind-lab-dashboard",
+  "widths": [
+   400,
+   800,
+   1121
+  ]
+ },
+ "/images/kayak-1-person.webp": {
+  "base": "/images/_r/kayak-1-person",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/legacy/course-card-advanced.jpg": {
+  "base": "/images/_r/legacy/course-card-advanced",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/course-card-initiation.jpg": {
+  "base": "/images/_r/legacy/course-card-initiation",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/course-card-safety.jpg": {
+  "base": "/images/_r/legacy/course-card-safety",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/course-detail-header-sailing.jpg": {
+  "base": "/images/_r/legacy/course-detail-header-sailing",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/evaluation-loading-compass.jpg": {
+  "base": "/images/_r/legacy/evaluation-loading-compass",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/feedback-success-confetti.webp": {
+  "base": "/images/_r/legacy/feedback-success-confetti",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/home-hero-sailing-action.jpg": {
+  "base": "/images/_r/legacy/home-hero-sailing-action",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/icon-3d-certificate.webp": {
+  "base": "/images/_r/legacy/icon-3d-certificate",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/icon-3d-community.webp": {
+  "base": "/images/_r/legacy/icon-3d-community",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/icon-3d-instructor.webp": {
+  "base": "/images/_r/legacy/icon-3d-instructor",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/instructor-avatar-default.jpg": {
+  "base": "/images/_r/legacy/instructor-avatar-default",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/unit-content-parts-of-boat.jpg": {
+  "base": "/images/_r/legacy/unit-content-parts-of-boat",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/legacy/unit-content-wind-direction.jpg": {
+  "base": "/images/_r/legacy/unit-content-wind-direction",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/login-page-captain.jpeg": {
+  "base": "/images/_r/login-page-captain",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/Logo Bela horizontal SIN FONDO.png": {
+  "base": "/images/_r/Logo_Bela_horizontal_SIN_FONDO",
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/LogoGetxoBelaEskola.webp": {
+  "base": "/images/_r/LogoGetxoBelaEskola",
+  "widths": [
+   400,
+   800,
+   980
+  ]
+ },
+ "/images/Logo_Bela_horizontal_white_text.png": {
+  "base": "/images/_r/Logo_Bela_horizontal_white_text",
+  "widths": [
+   400,
+   800,
+   1080
+  ]
+ },
+ "/images/nautical_history_empty.jpg": {
+  "base": "/images/_r/nautical_history_empty",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/omega-con-patron.jpg": {
+  "base": "/images/_r/omega-con-patron",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/paddle-surf.webp": {
+  "base": "/images/_r/paddle-surf",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/parchment/pergamino-bordes-transparentes.webp": {
+  "base": "/images/_r/parchment/pergamino-bordes-transparentes",
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/parchment/pergamino-creases-transparent.webp": {
+  "base": "/images/_r/parchment/pergamino-creases-transparent",
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/parchment/pergamino-cuerpo-sm.webp": {
+  "base": "/images/_r/parchment/pergamino-cuerpo-sm",
+  "widths": [
+   360
+  ]
+ },
+ "/images/parchment/pergamino-cuerpo-transparent.png": {
+  "base": "/images/_r/parchment/pergamino-cuerpo-transparent",
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/parchment/pergamino-cuerpo.webp": {
+  "base": "/images/_r/parchment/pergamino-cuerpo",
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/parchment/pergamino-inferior-sm.webp": {
+  "base": "/images/_r/parchment/pergamino-inferior-sm",
+  "widths": [
+   360
+  ]
+ },
+ "/images/parchment/pergamino-inferior.webp": {
+  "base": "/images/_r/parchment/pergamino-inferior",
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/parchment/pergamino-png-original.png": {
+  "base": "/images/_r/parchment/pergamino-png-original",
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/parchment/pergamino-superior-sm.webp": {
+  "base": "/images/_r/parchment/pergamino-superior-sm",
+  "widths": [
+   360
+  ]
+ },
+ "/images/parchment/pergamino-superior.webp": {
+  "base": "/images/_r/parchment/pergamino-superior",
+  "widths": [
+   400,
+   600
+  ]
+ },
+ "/images/parchment/test-transparent-sup.webp": {
+  "base": "/images/_r/parchment/test-transparent-sup",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/rank-badge-capitan.webp": {
+  "base": "/images/_r/rank-badge-capitan",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/rank-badge-grumete.webp": {
+  "base": "/images/_r/rank-badge-grumete",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/rental-bigsub.jpg": {
+  "base": "/images/_r/rental-bigsub",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/rental-j80.webp": {
+  "base": "/images/_r/rental-j80",
+  "widths": [
+   400,
+   800,
+   1280,
+   1600
+  ]
+ },
+ "/images/rental-optimist.webp": {
+  "base": "/images/_r/rental-optimist",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/sailing_testimonials_bg.jpg": {
+  "base": "/images/_r/sailing_testimonials_bg",
+  "widths": [
+   400,
+   800,
+   1280,
+   1376
+  ]
+ },
+ "/images/socias-angharad-wa0084.webp": {
+  "base": "/images/_r/socias-angharad-wa0084",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/sudadera-regata-j80.jpg": {
+  "base": "/images/_r/sudadera-regata-j80",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/tarpoon-con-patron.jpg": {
+  "base": "/images/_r/tarpoon-con-patron",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/tarpoon-patron.jpg": {
+  "base": "/images/_r/tarpoon-patron",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/team-building-j80-hero-20201129.jpg": {
+  "base": "/images/_r/team-building-j80-hero-20201129",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/team-building-j80-hero.jpg": {
+  "base": "/images/_r/team-building-j80-hero",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/transient-mooring-8m.jpg": {
+  "base": "/images/_r/transient-mooring-8m",
+  "widths": [
+   400,
+   800,
+   1024
+  ]
+ },
+ "/images/transient-mooring-gt8m.jpg": {
+  "base": "/images/_r/transient-mooring-gt8m",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/udalekuak-hero.jpg": {
+  "base": "/images/_r/udalekuak-hero",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/udalekuak_thumb.webp": {
+  "base": "/images/_r/udalekuak_thumb",
+  "widths": [
+   200
+  ]
+ },
+ "/images/windsurf-board-mooring.jpg": {
+  "base": "/images/_r/windsurf-board-mooring",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ },
+ "/images/windsurf-rental-6.jpg": {
+  "base": "/images/_r/windsurf-rental-6",
+  "widths": [
+   400,
+   800,
+   1200
+  ]
+ },
+ "/images/womes-8139.jpg": {
+  "base": "/images/_r/womes-8139",
+  "widths": [
+   400,
+   800,
+   1280,
+   1920
+  ]
+ }
+}
