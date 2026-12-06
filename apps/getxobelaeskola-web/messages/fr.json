@@ -1498,7 +1498,10 @@
         "Fonctionnement des voiles et du bateau",
         "Météorologie marine",
         "Sécurité à bord · Flotte J80"
-      ]
+      ],
+      "subtitle": "Initiation",
+      "duration": "3 jours",
+      "min_age": "15+ ans"
     },
     "crucero-perfeccionamiento": {
       "name": "Croisière perfectionnement",
@@ -1508,7 +1511,10 @@
         "Contrôle et tenue du cap",
         "Manœuvres avancées",
         "Lecture du vent et de la mer"
-      ]
+      ],
+      "subtitle": "Avancé",
+      "duration": "2 jours",
+      "min_age": "16+ ans"
     },
     "crucero-gennaker": {
       "name": "Croisière avec gennaker",
@@ -1518,7 +1524,11 @@
         "Allures portantes et vent apparent",
         "Sécurité et coordination d équipage",
         "Dynamique sur J80"
-      ]
+      ],
+      "subtitle": "Avancé",
+      "price_text": "140 € / 2 jours",
+      "duration": "2 jours",
+      "min_age": "16+ ans"
     },
     "entrenamientos-adultas": {
       "name": "Entraînements adultes",
@@ -1528,7 +1538,10 @@
         "Autonomie et travail en équipe",
         "Navigation par conditions variées",
         "Réglages et manœuvres"
-      ]
+      ],
+      "subtitle": "Équipe d'Entraînement",
+      "price_text": "100 € / mois",
+      "min_age": "16+ ans"
     },
     "vela-ligera-iniciacion": {
       "name": "Dériveur initiation",
@@ -1538,7 +1551,11 @@
         "Équilibre et dynamique du vent",
         "Gréement et manœuvres de base",
         "Moniteurs qualifiés"
-      ]
+      ],
+      "subtitle": "Initiation",
+      "price_text": "180 € / 3 jours",
+      "duration": "3 jours",
+      "min_age": "15+ ans"
     },
     "vela-ligera-avanzado": {
       "name": "Dériveur avancé",
@@ -1548,7 +1565,11 @@
         "Autonomie complète à bord",
         "Tactique de cap et réglage fin",
         "Lecture des risées et courants"
-      ]
+      ],
+      "subtitle": "Avancé",
+      "price_text": "140 € / 2 jours",
+      "duration": "2 jours",
+      "min_age": "16+ ans"
     },
     "txikigune-sabados": {
       "name": "Txikigune (Samedis de voile)",
@@ -1568,7 +1589,11 @@
         "Voile, paddle surf, kayak et jeux",
         "Moniteurs diplômés et effectifs réduits",
         "Expériences marquantes en mer"
-      ]
+      ],
+      "subtitle": "Camps de voile",
+      "price_text": "130 € / sem",
+      "duration": "Hebdomadaire",
+      "min_age": "3+ ans"
     },
     "entrenamientos-infantiles-continuos": {
       "name": "Entraînements continus enfants",
@@ -1578,7 +1603,10 @@
         "Suivi pédagogique et technique",
         "Progression sur Optimist et dériveurs",
         "Communauté et sport formateur"
-      ]
+      ],
+      "subtitle": "Équipe d'Entraînement",
+      "price_text": "100 € / mois",
+      "min_age": "5 à 12/15 ans"
     },
     "entrenamientos-continuos-jovenes": {
       "name": "Entraînements continus jeunes",
@@ -1588,7 +1616,10 @@
         "Perfectionnement technique en flotte",
         "Autonomie et prise de décision",
         "Navigation sportive et régates"
-      ]
+      ],
+      "subtitle": "Équipe d'Entraînement",
+      "price_text": "100 € / mois",
+      "min_age": "12/15+ ans"
     },
     "bautismos": {
       "name": "Baptêmes de mer",
@@ -1638,7 +1669,11 @@
         "Pack 4 séances (10h) : 150 € (37,5 €/séance)",
         "Stage continu (5 séances fixes de 3h, 15h) : 250 €",
         "Flotteur, gréement, combinaison et gilet inclus"
-      ]
+      ],
+      "subtitle": "Windsurf : Initiation et perfectionnement",
+      "price_text": "À partir de 45 €",
+      "duration": "2,5h",
+      "min_age": "15+ ans"
     },
     "mantenimiento-embarcaciones": {
       "name": "Maintenance des bateaux",
@@ -1648,7 +1683,8 @@
         "Coque, résine, antifouling et gelcoat",
         "Accastillage, gréement et matelotage",
         "Moteur et électricité élémentaire"
-      ]
+      ],
+      "subtitle": "Entretien des bateaux"
     },
     "costura-reparacion-velas": {
       "name": "Couture et réparation de voiles",
@@ -1658,7 +1694,8 @@
         "Réparation des déchirures et renforts",
         "Entretien des tissus nautiques",
         "Outils et matériel de voilier"
-      ]
+      ],
+      "subtitle": "Couture et réparation de voiles"
     }
   },
   "rentals_data": {
@@ -2074,23 +2111,43 @@
       "act_01_title": "Navigation en Voilier",
       "act_01_subtitle": "Baptême de voile",
       "act_01_desc": "Sortie en mer avec des moniteurs diplômés. Les élèves découvrent le fonctionnement du bateau, les allures, les manœuvres de base et la sécurité, renforçant l'autonomie et la prise de décision.",
-      "act_01_tags": ["Autonomie", "Sécurité", "Esprit d'équipe"],
+      "act_01_tags": [
+        "Autonomie",
+        "Sécurité",
+        "Esprit d'équipe"
+      ],
       "act_02_title": "Big SUP",
       "act_02_subtitle": "Planche géante collective",
       "act_02_desc": "Environ 10 élèves rament en parfaite synchronisation. Équilibre, entraide réelle et écoute active sont développés lors d'une activité très participative.",
-      "act_02_tags": ["Coordination", "Coopération", "Écoute active"],
+      "act_02_tags": [
+        "Coordination",
+        "Coopération",
+        "Écoute active"
+      ],
       "act_03_title": "Atelier Antarctique",
       "act_03_subtitle": "Science et prise de conscience",
       "act_03_desc": "À travers le documentaire de notre traversée en Antarctique, les élèves découvrent l'écosystème polaire, la faune marine et les enjeux du changement climatique.",
-      "act_03_tags": ["Environnement", "Science", "Changement climatique"],
+      "act_03_tags": [
+        "Environnement",
+        "Science",
+        "Changement climatique"
+      ],
       "act_04_title": "Atelier Noeuds Marins",
       "act_04_subtitle": "Matelotage marin",
       "act_04_desc": "Apprentissage pratique des nœuds essentiels de la navigation (nœud de chaise, cabestan, nœud en huit...), en comprenant leur utilité et leur tradition.",
-      "act_04_tags": ["Dextérité", "Tradition", "Compétences pratiques"],
+      "act_04_tags": [
+        "Dextérité",
+        "Tradition",
+        "Compétences pratiques"
+      ],
       "act_05_title": "Visite à Bord d'un Voilier",
       "act_05_subtitle": "Découverte nautique",
       "act_05_desc": "Visite guidée à l'intérieur et sur le pont d'un voilier habitable pour découvrir son aménagement, ses instruments, ses manœuvres et la vie en mer.",
-      "act_05_tags": ["Curiosité", "Culture maritime", "Vie à bord"],
+      "act_05_tags": [
+        "Curiosité",
+        "Culture maritime",
+        "Vie à bord"
+      ],
       "flex_badge": "SUR-MESURE POUR VOTRE ÉCOLE",
       "flex_title": "Structure flexible selon les âges, préférences ou la météo",
       "flex_desc": "Vous pouvez choisir librement les activités les plus adaptées à votre projet pédagogique. De plus, nous adaptons la journée selon les âges et prévoyons toujours des alternatives à terre si les conditions maritimes l'exigent.",

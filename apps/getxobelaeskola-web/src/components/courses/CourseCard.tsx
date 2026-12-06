@@ -37,8 +37,22 @@ export default function CourseCard({ course, locale }: CourseCardProps) {
     const name = rawName.replace(/beginner/gi, '').trim();
 
     // Subtítulo / Nivel solicitado por el usuario (ej: "Iniciación", "Equipo de Entrenamiento", "Avanzado", etc.)
-    const subTitle = (locale === 'eu' && course.subtitulo_eu ? course.subtitulo_eu : course.subtitulo_es) 
-        || (course.nivel ? t(`levels.${course.nivel}`, { defaultValue: course.nivel }) : '');
+    const subTitle = tData.has(`${course.slug}.subtitle`)
+        ? tData(`${course.slug}.subtitle`)
+        : (locale === 'eu' && course.subtitulo_eu ? course.subtitulo_eu : course.subtitulo_es)
+            || (course.nivel ? t(`levels.${course.nivel}`, { defaultValue: course.nivel }) : '');
+
+    const priceText = tData.has(`${course.slug}.price_text`)
+        ? tData(`${course.slug}.price_text`)
+        : (course as any).precio_texto;
+
+    const durationText = tData.has(`${course.slug}.duration`)
+        ? tData(`${course.slug}.duration`)
+        : (course.duracion_dias || course.duracion_h_texto);
+
+    const ageText = tData.has(`${course.slug}.min_age`)
+        ? tData(`${course.slug}.min_age`)
+        : course.edad_minima;
 
     const courseUrl = `/${locale}/servicios/cursos/${course.slug}`;
 
@@ -77,9 +91,9 @@ export default function CourseCard({ course, locale }: CourseCardProps) {
                                     {subTitle || (course.nivel ? t(`levels.${course.nivel}`, { defaultValue: course.nivel }) : 'Getxo Bela Eskola')}
                                 </span>
                                 <div className="flex items-baseline gap-0.5 flex-shrink-0">
-                                    {(course as any).precio_texto ? (
+                                    {priceText ? (
                                         <span className="text-sm sm:text-base lg:text-lg font-display text-accent italic font-semibold">
-                                            {(course as any).precio_texto}
+                                            {priceText}
                                         </span>
                                     ) : course.precio > 0 ? (
                                         <span className="text-base sm:text-xl lg:text-2xl font-display text-sea-foam italic">
@@ -95,16 +109,16 @@ export default function CourseCard({ course, locale }: CourseCardProps) {
                             </h3>
 
                             {/* Tags complementarios: Duración y Edad */}
-                            {(course.duracion_dias || course.duracion_h_texto || course.edad_minima) && (
+                            {(durationText || ageText) && (
                                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                                    {(course.duracion_dias || course.duracion_h_texto) && (
+                                    {durationText && (
                                         <span className="inline-flex items-center text-[10px] sm:text-[11px] font-technical uppercase tracking-wider px-2 py-0.5 rounded bg-sea-foam/5 border border-sea-foam/15 text-sea-foam/80">
-                                            ⏱️ {course.duracion_dias || course.duracion_h_texto}
+                                            ⏱️ {durationText}
                                         </span>
                                     )}
-                                    {course.edad_minima && (
+                                    {ageText && (
                                         <span className="inline-flex items-center text-[10px] sm:text-[11px] font-technical uppercase tracking-wider px-2 py-0.5 rounded bg-sea-foam/5 border border-sea-foam/15 text-sea-foam/80">
-                                            👤 {course.edad_minima}
+                                            👤 {ageText}
                                         </span>
                                     )}
                                 </div>

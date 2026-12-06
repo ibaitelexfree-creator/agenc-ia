@@ -1918,7 +1918,10 @@
         "Funcionamiento de las velas y barco",
         "Meteorología y lectura de la mar",
         "Seguridad a bordo · Flota J80"
-      ]
+      ],
+      "subtitle": "Iniciación",
+      "duration": "3 días",
+      "min_age": "+ de 15 años"
     },
     "entrenamientos-adultas": {
       "name": "Eq. Entren. Adulto",
@@ -1929,7 +1932,10 @@
         "Autonomía y trabajo en equipo",
         "Navegación en diversas condiciones",
         "Puesta a punto y maniobra"
-      ]
+      ],
+      "subtitle": "Equipo de Entrenamiento",
+      "price_text": "100 € / mes",
+      "min_age": "+ de 16 años"
     },
     "crucero-perfeccionamiento": {
       "name": "Crucero perfeccionamiento",
@@ -1940,7 +1946,10 @@
         "Control y gobierno del barco",
         "Maniobras avanzadas",
         "Lectura de viento y mar"
-      ]
+      ],
+      "subtitle": "Avanzado",
+      "duration": "2 días",
+      "min_age": "+ de 16 años"
     },
     "crucero-gennaker": {
       "name": "Gennaker",
@@ -1951,7 +1960,11 @@
         "Rumbos portantes y ángulos de viento",
         "Seguridad y coordinación en equipo",
         "Dinámica en velero J80"
-      ]
+      ],
+      "subtitle": "Avanzado",
+      "price_text": "140 € / 2 días",
+      "duration": "2 días",
+      "min_age": "+ de 16 años"
     },
     "vela-ligera-iniciacion": {
       "name": "Iniciación",
@@ -1962,7 +1975,11 @@
         "Equilibrio y dinámica con el viento",
         "Aparejo y maniobras básicas",
         "Monitores especializados"
-      ]
+      ],
+      "subtitle": "Iniciación",
+      "price_text": "180 € / 3 días",
+      "duration": "3 días",
+      "min_age": "+ de 15 años"
     },
     "entrenamientos-infantiles-continuos": {
       "name": "Eq. Entren. Infantiles",
@@ -1973,7 +1990,10 @@
         "Seguimiento pedagógico y técnico",
         "Progresión en Optimist y flota ligera",
         "Comunidad y deporte formativo"
-      ]
+      ],
+      "subtitle": "Equipo de Entrenamiento",
+      "price_text": "100 € / mes",
+      "min_age": "5 a 12/15 años"
     },
     "entrenamientos-continuos-jovenes": {
       "name": "Eq. Entren. Jóvenes",
@@ -1983,7 +2003,10 @@
         "Perfeccionamiento técnico en flota",
         "Autonomía y toma de decisiones",
         "Navegación deportiva y regatas formativas"
-      ]
+      ],
+      "subtitle": "Equipo de Entrenamiento",
+      "price_text": "100 € / mes",
+      "min_age": "+12/15 años"
     },
     "vela-ligera-avanzado": {
       "name": "Avanzado",
@@ -1994,7 +2017,11 @@
         "Autonomía total a bordo",
         "Táctica de rumbos y trimado fino",
         "Lectura de rachas y corrientes"
-      ]
+      ],
+      "subtitle": "Avanzado",
+      "price_text": "140 € / 2 días",
+      "duration": "2 días",
+      "min_age": "+ de 16 años"
     },
     "udalekuak-campamentos": {
       "name": "Udaleku",
@@ -2005,7 +2032,11 @@
         "Vela, paddle surf, kayak y juegos",
         "Monitores titulados y ratio reducida",
         "Experiencias de vida en el mar"
-      ]
+      ],
+      "subtitle": "Campamentos de vela",
+      "price_text": "130 € / sem",
+      "duration": "Semanal",
+      "min_age": "+3 años"
     },
     "windsurf-iniciacion-perfeccionamiento": {
       "name": "Iniciación",
@@ -2014,7 +2045,11 @@
         "Windsurf: Iniciación y perfeccionamiento",
         "2,5h de duración",
         "Tabla, vela, neopreno y chaleco incluidos"
-      ]
+      ],
+      "subtitle": "Windsurf: Iniciación y perfeccionamiento",
+      "price_text": "Desde 45 €",
+      "duration": "2,5h",
+      "min_age": "+ de 15 años"
     },
     "mantenimiento-embarcaciones": {
       "name": "Mantenimiento",
@@ -2024,7 +2059,8 @@
         "Casco, fibra, antifouling y gelcoat",
         "Acastillaje, jarcia y cabuyería",
         "Motor y electricidad básica"
-      ]
+      ],
+      "subtitle": "Mantenimiento de embarcaciones"
     },
     "costura-reparacion-velas": {
       "name": "Velas",
@@ -2034,7 +2070,8 @@
         "Puntadas marineras y uso de máquina",
         "Reparación de desgarros y refuerzos",
         "Cuidado y mantenimiento de tejidos náuticos"
-      ]
+      ],
+      "subtitle": "Costura y reparación de velas"
     }
   },
   "rentals_data": {
@@ -2440,23 +2477,43 @@
       "act_01_title": "Navegación en Velero",
       "act_01_subtitle": "Bautismo de vela",
       "act_01_desc": "Salida al mar con instructoras/es titulados. Aprenden cómo funciona un barco, rumbos, maniobras básicas y normas de seguridad, reforzando la autoestima y la toma de decisiones.",
-      "act_01_tags": ["Autonomía", "Seguridad", "Trabajo en equipo"],
+      "act_01_tags": [
+        "Autonomía",
+        "Seguridad",
+        "Trabajo en equipo"
+      ],
       "act_02_title": "Big SUP",
       "act_02_subtitle": "Tabla gigante colectiva",
       "act_02_desc": "Unos 10 alumnos reman de forma coordinada. Se trabajan el equilibrio, la cooperación real y la escucha activa en una actividad muy participativa.",
-      "act_02_tags": ["Coordinación", "Cooperación", "Escucha activa"],
+      "act_02_tags": [
+        "Coordinación",
+        "Cooperación",
+        "Escucha activa"
+      ],
       "act_03_title": "Taller Antártida",
       "act_03_subtitle": "Ciencia y conciencia",
       "act_03_desc": "A través del documental de la travesía a la Antártida, el alumnado descubre el ecosistema polar, la fauna marina y los efectos del cambio climático.",
-      "act_03_tags": ["Medio ambiente", "Ciencia", "Cambio climático"],
+      "act_03_tags": [
+        "Medio ambiente",
+        "Ciencia",
+        "Cambio climático"
+      ],
       "act_04_title": "Taller de Nudos",
       "act_04_subtitle": "Cabuyería marinera",
       "act_04_desc": "Aprendizaje práctico de los nudos esenciales de navegación (as de guía, ballestrinque, ocho...), comprendiendo su utilidad, resistencia y tradición marinera.",
-      "act_04_tags": ["Destreza", "Tradición", "Habilidades prácticas"],
+      "act_04_tags": [
+        "Destreza",
+        "Tradición",
+        "Habilidades prácticas"
+      ],
       "act_05_title": "Visita a Bordo de un Velero",
       "act_05_subtitle": "Exploración náutica",
       "act_05_desc": "Visita guiada por el interior y cubierta de un barco de vela de crucero para conocer su habitabilidad, instrumentación, maniobra y cómo es la vida a bordo.",
-      "act_05_tags": ["Curiosidad", "Cultura marítima", "Espacio y vida a bordo"],
+      "act_05_tags": [
+        "Curiosidad",
+        "Cultura marítima",
+        "Espacio y vida a bordo"
+      ],
       "flex_badge": "DISEÑO A MEDIDA DE TU CENTRO",
       "flex_title": "Estructura flexible según edades, preferencias o meteorología",
       "flex_desc": "Podéis elegir libremente las actividades que mejor encajen con vuestro proyecto pedagógico. Además, adaptamos la jornada a los diferentes ciclos escolares y contamos siempre con alternativas en tierra si las condiciones del mar así lo aconsejan.",

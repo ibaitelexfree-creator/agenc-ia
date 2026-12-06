@@ -1937,7 +1937,10 @@
         "Belen eta ontziaren funtzionamendua",
         "Meteorologia eta itsasoaren irakurketa",
         "Segurtasuna ontzian · J80 flota"
-      ]
+      ],
+      "subtitle": "Inisiazioa",
+      "duration": "3 egun",
+      "min_age": "15 urtetik gora"
     },
     "crucero-perfeccionamiento": {
       "name": "Gurutzaontzi hobekuntza",
@@ -1947,7 +1950,10 @@
         "Ontziaren kontrola eta gobernua",
         "Maniobra aurreratuak",
         "Haizearen eta itsasoaren irakurketa"
-      ]
+      ],
+      "subtitle": "Aurreratua",
+      "duration": "2 egun",
+      "min_age": "16 urtetik gora"
     },
     "crucero-gennaker": {
       "name": "Gurutzaontzia gennakerrarekin",
@@ -1957,7 +1963,11 @@
         "Haize aldeko norabideak eta angeluak",
         "Segurtasuna eta talde-koordinazioa",
         "Dinamika J80 belaontzian"
-      ]
+      ],
+      "subtitle": "Aurreratua",
+      "price_text": "140 € / 2 egun",
+      "duration": "2 egun",
+      "min_age": "16 urtetik gora"
     },
     "entrenamientos-adultas": {
       "name": "Helduentzako entrenamenduak",
@@ -1967,7 +1977,10 @@
         "Autonomia eta talde-lana",
         "Nabigazioa askotariko baldintzetan",
         "Puntuan jartzea eta maniobrak"
-      ]
+      ],
+      "subtitle": "Entrenamendu Taldea",
+      "price_text": "100 € / hilean",
+      "min_age": "16 urtetik gora"
     },
     "vela-ligera-iniciacion": {
       "name": "Bela arina hastapena",
@@ -1977,7 +1990,11 @@
         "Oreka eta dinamika haizearekin",
         "Aparejua eta oinarrizko maniobrak",
         "Monitore espezializatuak"
-      ]
+      ],
+      "subtitle": "Inisiazioa",
+      "price_text": "180 € / 3 egun",
+      "duration": "3 egun",
+      "min_age": "15 urtetik gora"
     },
     "vela-ligera-avanzado": {
       "name": "Bela arina aurreratua",
@@ -1987,7 +2004,11 @@
         "Autonomia osoa ontzian",
         "Norabide taktika eta trimatze fina",
         "Hodeiertzaren eta korronteen irakurketa"
-      ]
+      ],
+      "subtitle": "Aurreratua",
+      "price_text": "140 € / 2 egun",
+      "duration": "2 egun",
+      "min_age": "16 urtetik gora"
     },
     "txikigune-sabados": {
       "name": "Txikigune (Larunbateko nabigazioa)",
@@ -2007,7 +2028,11 @@
         "Bela, paddle surf, kayak eta jolasak",
         "Monitore tituludunak eta talde txikiak",
         "Itsasoko bizipen ahaztezinak"
-      ]
+      ],
+      "subtitle": "Bela Udalekuak",
+      "price_text": "130 € / aste",
+      "duration": "Astero",
+      "min_age": "3 urtetik gora"
     },
     "entrenamientos-infantiles-continuos": {
       "name": "Haurrentzako entrenamendu jarraituak",
@@ -2017,7 +2042,10 @@
         "Jarraipen pedagogiko eta teknikoa",
         "Garapena Optimist eta ontzi arinetan",
         "Komunitatea eta heziketa-kirola"
-      ]
+      ],
+      "subtitle": "Entrenamendu Taldea",
+      "price_text": "100 € / hilean",
+      "min_age": "5etik 12/15 urtera"
     },
     "entrenamientos-continuos-jovenes": {
       "name": "Gazteentzako entrenamendu jarraituak",
@@ -2027,7 +2055,10 @@
         "Hobekuntza teknikoa flotan",
         "Autonomia eta erabaki-hartzea",
         "Kirol-nabigazioa eta heziketa-estropadak"
-      ]
+      ],
+      "subtitle": "Entrenamendu Taldea",
+      "price_text": "100 € / hilean",
+      "min_age": "12/15 urtetik gora"
     },
     "bautismos": {
       "name": "Bataioak",
@@ -2077,7 +2108,11 @@
         "4 saioko bonua (10h): 150 € (37,5 €/saio)",
         "Campus jarraitua (5 saio finko 3h, 15h): 250 €",
         "Ohola, bela, neoprenoa eta salbagailua barne"
-      ]
+      ],
+      "subtitle": "Windsurf: Hasiera eta hobekuntza",
+      "price_text": "45 €-tik aurrera",
+      "duration": "2,5h",
+      "min_age": "15 urtetik gora"
     },
     "mantenimiento-embarcaciones": {
       "name": "Ontzien mantentzea",
@@ -2087,7 +2122,8 @@
         "Kaskoa, zuntza, antifouling-a eta gelcoata",
         "Herdoil-kontrakoak, aparejua eta sokak",
         "Oinarrizko motorra eta elektrizitatea"
-      ]
+      ],
+      "subtitle": "Ontzien mantentzea"
     },
     "costura-reparacion-velas": {
       "name": "Belen jostura eta konponketa",
@@ -2097,7 +2133,8 @@
         "Urraturak konpontzea eta errefortzuak",
         "Ehungintza nautikoaren zaintza",
         "Belagilearen tresnak eta materialak"
-      ]
+      ],
+      "subtitle": "Belen joskintza eta konponketa"
     }
   },
   "rentals_data": {
@@ -2505,23 +2542,43 @@
       "act_01_title": "Belaontzian Nabigazioa",
       "act_01_subtitle": "Bela bateoa",
       "act_01_desc": "Itsasoratzea monitore tituludunekin. Itsasontzi baten funtzionamendua, norabideak, oinarrizko maniobrak eta segurtasun-arauak ikasten dituzte, autoestimua eta erabakiak hartzeko gaitasuna indartuz.",
-      "act_01_tags": ["Autonomia", "Segurtasuna", "Talde-lana"],
+      "act_01_tags": [
+        "Autonomia",
+        "Segurtasuna",
+        "Talde-lana"
+      ],
       "act_02_title": "Big SUP",
       "act_02_subtitle": "Taula erraldoi kolektiboa",
       "act_02_desc": "10 bat ikaslek batera arraun egiten dute. Oreka, benetako lankidetza eta entzute aktiboa lantzen dira oso jarduera parte-hartzailean.",
-      "act_02_tags": ["Koordinazioa", "Lankidetza", "Entzute aktiboa"],
+      "act_02_tags": [
+        "Koordinazioa",
+        "Lankidetza",
+        "Entzute aktiboa"
+      ],
       "act_03_title": "Antartika Tailerra",
       "act_03_subtitle": "Zientzia eta kontzientzia",
       "act_03_desc": "Antartikarako zeharkaldiaren dokumentalaren bidez, ikasleek ekosistema polarra, itsas fauna eta klima-aldaketaren ondorioak ezagutzen dituzte.",
-      "act_03_tags": ["Ingurumena", "Zientzia", "Klima-aldaketa"],
+      "act_03_tags": [
+        "Ingurumena",
+        "Zientzia",
+        "Klima-aldaketa"
+      ],
       "act_04_title": "Korapilo Tailerra",
       "act_04_subtitle": "Itsas sokagintza",
       "act_04_desc": "Nabigazioko oinarrizko korapiloak (gidari-begia, baleztrinka, zortzikoa...) era praktikoan ikastea, haien erabilgarritasuna eta tradizioa ulertuz.",
-      "act_04_tags": ["Trebetasuna", "Tradizioa", "Gaitasun praktikoak"],
+      "act_04_tags": [
+        "Trebetasuna",
+        "Tradizioa",
+        "Gaitasun praktikoak"
+      ],
       "act_05_title": "Bisita Belaontzian",
       "act_05_subtitle": "Itsas esplorazioa",
       "act_05_desc": "Gidatutako bisita belaontzi baten barrualdetik eta kubiertatik, bere bizigarritasuna, tresneria, maniobra eta bizitza nola den ezagutzeko.",
-      "act_05_tags": ["Jakin-mina", "Itsas kultura", "Bizitza itsasontzian"],
+      "act_05_tags": [
+        "Jakin-mina",
+        "Itsas kultura",
+        "Bizitza itsasontzian"
+      ],
       "flex_badge": "ZURE IKASTETXEAREN NEURRIRA",
       "flex_title": "Egitura malgua adinaren, lehentasunen edo eguraldiaren arabera",
       "flex_desc": "Zure proiektu pedagogikoari ondoen egokitzen zaizkion jarduerak askatasun osoz aukera ditzakezue. Gainera, jardunaldia eskola-ziklo ezberdinetara egokitzen dugu eta beti ditugu lehorreko alternatibak itsasoaren egoerak hala eskatzen badu.",
