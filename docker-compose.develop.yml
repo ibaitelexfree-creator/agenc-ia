@@ -1,0 +1,47 @@
+services:
+  web-develop:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+        STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+        NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+        NEXT_PUBLIC_APP_URL: https://develop.controlmanager.cloud
+        GOOGLE_CALENDAR_ID: ${GOOGLE_CALENDAR_ID}
+        GOOGLE_SERVICE_ACCOUNT_EMAIL: ${GOOGLE_SERVICE_ACCOUNT_EMAIL}
+        GOOGLE_PRIVATE_KEY: ${GOOGLE_PRIVATE_KEY}
+        STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
+        RESEND_API_KEY: ${RESEND_API_KEY}
+    image: getxo-web-develop:latest
+    container_name: getxo-web-develop
+    restart: unless-stopped
+    expose:
+      - "3000"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=n8n_default"
+      - "traefik.http.middlewares.getxo-dev-noindex.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow"
+      - "traefik.http.routers.getxo-dev-http.rule=Host(`develop.controlmanager.cloud`)"
+      - "traefik.http.routers.getxo-dev-http.entrypoints=web"
+      - "traefik.http.routers.getxo-dev-http.middlewares=redirect-to-https"
+      - "traefik.http.routers.getxo-dev.rule=Host(`develop.controlmanager.cloud`)"
+      - "traefik.http.routers.getxo-dev.entrypoints=websecure"
+      - "traefik.http.routers.getxo-dev.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.getxo-dev.middlewares=getxo-dev-noindex"
+      - "traefik.http.services.getxo-dev.loadbalancer.server.port=3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+      - NEXT_PUBLIC_APP_URL=https://develop.controlmanager.cloud
+    networks:
+      - n8n_default
+
+networks:
+  n8n_default:
+    external: true

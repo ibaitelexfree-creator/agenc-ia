@@ -1,0 +1,55 @@
+name: "⛵ Deploy Getxo Bela Eskola (develop) → VPS"
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - "apps/getxobelaeskola-web/**"
+      - "Dockerfile"
+      - "docker-compose.develop.yml"
+      - ".github/workflows/deploy-develop.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-develop
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy develop to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          port: ${{ secrets.VPS_PORT }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 30m
+          script: |
+            set -e
+            PROD_DIR="${{ secrets.VPS_APP_DIR }}"
+            if [ -z "$PROD_DIR" ] || [ ! -d "$PROD_DIR/.git" ]; then
+              FOUND_GIT=$(find /root /home /opt /var /srv -maxdepth 4 -type d -name ".git" 2>/dev/null | head -n 1 || true)
+              [ -n "$FOUND_GIT" ] && PROD_DIR=$(dirname "$FOUND_GIT")
+            fi
+            if [ -z "$PROD_DIR" ] || [ ! -d "$PROD_DIR/.git" ]; then
+              echo "Could not find git repo on VPS"; exit 1
+            fi
+            # Separate checkout so production's working tree is never touched
+            DEV_DIR="$(dirname "$PROD_DIR")/getxo-develop"
+            if [ ! -d "$DEV_DIR/.git" ]; then
+              git clone --branch develop "$(git -C "$PROD_DIR" remote get-url origin)" "$DEV_DIR"
+            fi
+            cd "$DEV_DIR"
+            git fetch origin develop
+            git checkout develop
+            git reset --hard origin/develop
+            # Reuse production env (override by creating ../.env.develop)
+            if [ -f ../.env.develop ]; then ln -sf ../.env.develop .env
+            elif [ -f ../.env.production ]; then ln -sf ../.env.production .env
+            elif [ -f ../.env ]; then ln -sf ../.env .env
+            elif [ ! -f .env ]; then touch .env; fi
+            docker compose -p getxo-develop -f docker-compose.develop.yml up -d --build web-develop
+            docker network connect n8n_default getxo-web-develop 2>/dev/null || true
+            docker image prune -f >/dev/null 2>&1 || true
