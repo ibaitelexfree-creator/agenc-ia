@@ -27,6 +27,13 @@ jobs:
           command_timeout: 30m
           script: |
             set -e
+            free -h
+            if [ "$(swapon --show --noheadings | wc -l)" = "0" ]; then
+              echo "No swap found, creating 6G swapfile"
+              (fallocate -l 6G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=6144) && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile || true
+            fi
+            free -h
+            docker ps --format '{{.Names}} {{.Status}}' | head -20
             PROD_DIR="${{ secrets.VPS_APP_DIR }}"
             if [ -z "$PROD_DIR" ] || [ ! -d "$PROD_DIR/.git" ]; then
               FOUND_GIT=$(find /root /home /opt /var /srv -maxdepth 4 -type d -name ".git" 2>/dev/null | head -n 1 || true)
