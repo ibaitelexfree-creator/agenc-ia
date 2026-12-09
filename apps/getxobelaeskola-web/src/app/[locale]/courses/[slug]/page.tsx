@@ -40,7 +40,7 @@ export async function generateMetadata({
         'vela-ligera-avanzado': { nombre_es: 'Vela ligera avanzado', nombre_eu: 'Bela arina aurreratua', imagen_url: '/images/alquiler-laser.webp' },
         'txikigune-sabados': { nombre_es: 'Txikigune (Sábados de navegación)', nombre_eu: 'Txikigune (Larunbateko nabigazioa)', imagen_url: '/images/courses/Txikigune.webp' },
         'udalekuak-campamentos': { nombre_es: 'Udalekuak (Campamentos)', nombre_eu: 'Udalekuak (Campamentos)', imagen_url: '/images/course-raquero-students.webp' },
-        'entrenamientos-infantiles-continuos': { nombre_es: 'Entrenamientos infantiles continuos', nombre_eu: 'Haurrentzako entrenamendu jarraituak', imagen_url: '/images/courses/CursodeVelaLigera.webp' },
+        'entrenamientos-infantiles-continuos': { nombre_es: 'Entrenamientos infantiles continuos', nombre_eu: 'Haurrentzako entrenamendu jarraituak', imagen_url: '/images/courses/entrenamientos-infantiles-continuos.jpg' },
         'entrenamientos-continuos-jovenes': { nombre_es: 'Entrenamientos continuos para jóvenes', nombre_eu: 'Gazteentzako entrenamendu jarraituak', imagen_url: '/images/course-detail-header-sailing.webp' },
         'bautismos': { nombre_es: 'Bautismos', nombre_eu: 'Bataioak', imagen_url: '/images/ai/section2-calm-bay.webp' },
         'familia': { nombre_es: 'Familia', nombre_eu: 'Familia', imagen_url: '/images/course-raquero-students.webp' },
@@ -291,7 +291,7 @@ export default async function CourseDetailPage({
             precio: 100,
             duracion_h: 12,
             nivel: 'intermedio',
-            imagen_url: '/images/courses/CursodeVelaLigera.webp',
+            imagen_url: '/images/courses/entrenamientos-infantiles-continuos.jpg',
             detalles: {
                 es: ['Equipo de Entrenamiento · 5 a 12/15 años', 'Entrenamientos regulares escolares', 'Seguimiento pedagógico y técnico', 'Progresión en Optimist y flota ligera', 'Comunidad y deporte formativo'],
                 eu: ['Equipo de Entrenamiento · 5 a 12/15 años', 'Eskola-urteko ohiko entrenamenduak', 'Jarraipen pedagogiko eta teknikoa', 'Garapena Optimist eta ontzi arinetan', 'Komunitatea eta heziketa-kirola']
