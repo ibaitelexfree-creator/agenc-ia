@@ -25,6 +25,8 @@ const nextConfig = {
             { protocol: 'https', hostname: 'images.unsplash.com' },
             { protocol: 'https', hostname: 'images.pexels.com' },
             { protocol: 'https', hostname: '**.supabase.co' },
+            { protocol: 'https', hostname: 'getxobelaeskola.com' },
+            { protocol: 'https', hostname: 'www.getxobelaeskola.com' },
             { protocol: 'https', hostname: 'getxobelaeskola.cloud' },
             { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
             { protocol: 'https', hostname: 'modern.getxobelaeskola.cloud' },
@@ -59,7 +61,7 @@ const nextConfig = {
                 source: '/:path*',
                 headers: [
                     { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-                    { key: 'Content-Security-Policy', value: "frame-ancestors 'self' https://getxobelaeskola.cloud https://www.getxobelaeskola.cloud https://*.getxobelaeskola.cloud" },
+                    { key: 'Content-Security-Policy', value: "frame-ancestors 'self' https://getxobelaeskola.com https://www.getxobelaeskola.com https://*.getxobelaeskola.com https://getxobelaeskola.cloud https://www.getxobelaeskola.cloud https://*.getxobelaeskola.cloud" },
                     { key: 'X-Content-Type-Options', value: 'nosniff' },
                     { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
                 ],

@@ -10,11 +10,12 @@ const intlMiddleware = createMiddleware({
 
 export default async function middleware(request: NextRequest) {
     const isApi = request.nextUrl.pathname.startsWith('/api');
+    const isAuthConfirm = request.nextUrl.pathname === '/auth/confirm';
     let response: NextResponse;
 
     // 1. Determine base response
-    if (isApi) {
-        // API routes don't use next-intl usually
+    if (isApi || isAuthConfirm) {
+        // API routes and /auth/confirm don't use next-intl locale prefixes
         response = NextResponse.next();
     } else {
         // Run next-intl middleware for pages
