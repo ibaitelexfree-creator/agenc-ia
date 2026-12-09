@@ -506,18 +506,18 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
                 {/* AVIF Sources */}
                 <source
                   type="image/avif"
-                  srcSet="/images/home/parallax/velero_mobile_v2.avif?v=2 768w, /images/home/parallax/velero_desktop_v2.avif?v=2 1920w"
+                  srcSet="/images/home/parallax/velero_mobile_v2.avif?v=5 768w, /images/home/parallax/velero_desktop_v2.avif?v=5 1920w"
                   sizes="(max-width: 768px) 768px, 1920px"
                 />
                 {/* WebP Sources */}
                 <source
                   type="image/webp"
-                  srcSet="/images/home/parallax/velero_mobile_v2.webp?v=2 768w, /images/home/parallax/velero_desktop_v2.webp?v=2 1920w"
+                  srcSet="/images/home/parallax/velero_mobile_v2.webp?v=5 768w, /images/home/parallax/velero_desktop_v2.webp?v=5 1920w"
                   sizes="(max-width: 768px) 768px, 1920px"
                 />
                 <img
                   ref={boatRef}
-                  src="/images/home/parallax/velero_desktop_v2.webp?v=2"
+                  src="/images/home/parallax/velero_desktop_v2.webp?v=5"
                   alt="Velero navegando en Getxo"
                   fetchPriority="high"
                   decoding="sync"
