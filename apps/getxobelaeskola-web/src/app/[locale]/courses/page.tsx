@@ -264,7 +264,7 @@ export default async function CoursesPage({
             nivel: 'iniciacion',
             categoria_id: 'cat-windsurf',
             categoria: { id: 'cat-windsurf', slug: 'windsurf', nombre_es: 'Windsurf', nombre_eu: 'Windsurf' },
-            imagen_url: '/images/experiences/windsurf-mooring.jpg'
+            imagen_url: '/images/experiences/windsurf-iniciacion.jpg'
         },
 
         // 4. CURSOS DE MANTENIMIENTO

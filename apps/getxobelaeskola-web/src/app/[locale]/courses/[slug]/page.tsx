@@ -351,7 +351,7 @@ export default async function CourseDetailPage({
             precio: 45,
             duracion_h: 2.5,
             nivel: 'iniciacion',
-            imagen_url: '/images/experiences/windsurf-mooring.jpg',
+            imagen_url: '/images/experiences/windsurf-iniciacion.jpg',
             detalles: {
                 es: ['Windsurf: Iniciación y perfeccionamiento', 'Duración: 2,5h', 'Tabla, vela, neopreno y chaleco incluidos'],
                 eu: ['Windsurf: Iniciación y perfeccionamiento', 'Iraupena: 2,5h', 'Ohola, bela, neoprenoa eta salbagailua barne']
