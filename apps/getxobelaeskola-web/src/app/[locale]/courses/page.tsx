@@ -206,7 +206,7 @@ export default async function CoursesPage({
             nivel: 'intermedio',
             categoria_id: 'cat-vela-ligera',
             categoria: { id: 'cat-vela-ligera', slug: 'vela-ligera', nombre_es: 'Vela ligera', nombre_eu: 'Bela arina' },
-            imagen_url: '/images/course-detail-header-sailing.webp'
+            imagen_url: '/images/courses/entrenamientos-continuos-jovenes.jpg'
         },
         {
             id: 'c-vela-ligera-avanzado',
@@ -225,7 +225,7 @@ export default async function CoursesPage({
             nivel: 'avanzado',
             categoria_id: 'cat-vela-ligera',
             categoria: { id: 'cat-vela-ligera', slug: 'vela-ligera', nombre_es: 'Vela ligera', nombre_eu: 'Bela arina' },
-            imagen_url: '/images/alquiler-laser.webp'
+            imagen_url: '/images/courses/vela-ligera-avanzado.jpg'
         },
         {
             id: 'c-udalekuak-campamentos',
@@ -244,7 +244,7 @@ export default async function CoursesPage({
             nivel: 'iniciacion',
             categoria_id: 'cat-vela-ligera',
             categoria: { id: 'cat-vela-ligera', slug: 'vela-ligera', nombre_es: 'Vela ligera', nombre_eu: 'Bela arina' },
-            imagen_url: '/images/course-raquero-students.webp'
+            imagen_url: '/images/courses/udalekuak-campamentos.jpg'
         },
 
         // 3. CURSO DE WINDSURF

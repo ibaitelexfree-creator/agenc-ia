@@ -37,9 +37,9 @@ export async function generateMetadata({
         'crucero-gennaker': { nombre_es: 'Crucero con gennaker', nombre_eu: 'Gurutzaontzia gennakerrarekin', imagen_url: '/images/J80.webp' },
         'entrenamientos-adultas': { nombre_es: 'Entrenamientos para adultas', nombre_eu: 'Helduentzako entrenamenduak', imagen_url: '/images/courses/entrenamientos-adultas.jpg' },
         'vela-ligera-iniciacion': { nombre_es: 'Vela ligera iniciación', nombre_eu: 'Bela arina hastapena', imagen_url: '/images/courses/CursodeVelaLigera.webp' },
-        'vela-ligera-avanzado': { nombre_es: 'Vela ligera avanzado', nombre_eu: 'Bela arina aurreratua', imagen_url: '/images/alquiler-laser.webp' },
+        'vela-ligera-avanzado': { nombre_es: 'Vela ligera avanzado', nombre_eu: 'Bela arina aurreratua', imagen_url: '/images/courses/vela-ligera-avanzado.jpg' },
         'txikigune-sabados': { nombre_es: 'Txikigune (Sábados de navegación)', nombre_eu: 'Txikigune (Larunbateko nabigazioa)', imagen_url: '/images/courses/Txikigune.webp' },
-        'udalekuak-campamentos': { nombre_es: 'Udalekuak (Campamentos)', nombre_eu: 'Udalekuak (Campamentos)', imagen_url: '/images/course-raquero-students.webp' },
+        'udalekuak-campamentos': { nombre_es: 'Udalekuak (Campamentos)', nombre_eu: 'Udalekuak (Campamentos)', imagen_url: '/images/courses/udalekuak-campamentos.jpg' },
         'entrenamientos-infantiles-continuos': { nombre_es: 'Entrenamientos infantiles continuos', nombre_eu: 'Haurrentzako entrenamendu jarraituak', imagen_url: '/images/courses/entrenamientos-infantiles-continuos.jpg' },
         'entrenamientos-continuos-jovenes': { nombre_es: 'Entrenamientos continuos para jóvenes', nombre_eu: 'Gazteentzako entrenamendu jarraituak', imagen_url: '/images/course-detail-header-sailing.webp' },
         'bautismos': { nombre_es: 'Bautismos', nombre_eu: 'Bataioak', imagen_url: '/images/ai/section2-calm-bay.webp' },
@@ -306,7 +306,7 @@ export default async function CourseDetailPage({
             precio: 100,
             duracion_h: 12,
             nivel: 'intermedio',
-            imagen_url: '/images/course-detail-header-sailing.webp',
+            imagen_url: '/images/courses/entrenamientos-continuos-jovenes.jpg',
             detalles: {
                 es: ['Equipo de Entrenamiento · +12/15 años', 'Perfeccionamiento técnico en flota', 'Autonomía y toma de decisiones', 'Navegación deportiva y regatas formativas'],
                 eu: ['Equipo de Entrenamiento · +12/15 años', 'Hobekuntza teknikoa flotan', 'Autonomia eta erabaki-hartzea', 'Kirol-nabigazioa eta heziketa-estropadak']
@@ -321,7 +321,7 @@ export default async function CourseDetailPage({
             precio: 180,
             duracion_h: 12,
             nivel: 'avanzado',
-            imagen_url: '/images/alquiler-laser.webp',
+            imagen_url: '/images/courses/vela-ligera-avanzado.jpg',
             detalles: {
                 es: ['Avanzado · 3 días · + de 16 años', 'Maniobras de precisión y velocidad', 'Autonomía total a bordo', 'Táctica de rumbos y trimado fino', 'Lectura de rachas y corrientes'],
                 eu: ['Avanzado · 3 días · + de 16 años', 'Doitasunezko eta abiadurazko maniobrak', 'Autonomia osoa ontzian', 'Norabide taktika eta trimatze fina', 'Hodeiertzaren eta korronteen irakurketa']
@@ -336,7 +336,7 @@ export default async function CourseDetailPage({
             precio: 130,
             duracion_h: 20,
             nivel: 'iniciacion',
-            imagen_url: '/images/course-raquero-students.webp',
+            imagen_url: '/images/courses/udalekuak-campamentos.jpg',
             detalles: {
                 es: ['+3 años · Semanal', 'Campamentos estivales semanales', 'Vela, paddle surf, kayak y juegos', 'Monitores titulados y ratio reducida', 'Experiencias de vida en el mar'],
                 eu: ['+3 años · Semanal', 'Udako asteroko kanpamentuak', 'Bela, paddle surf, kayak eta jolasak', 'Monitore tituludunak eta talde txikiak', 'Itsasoko bizipen ahaztezinak']
