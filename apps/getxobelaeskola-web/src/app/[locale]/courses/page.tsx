@@ -283,7 +283,7 @@ export default async function CoursesPage({
             nivel: 'iniciacion',
             categoria_id: 'cat-mantenimiento',
             categoria: { id: 'cat-mantenimiento', slug: 'mantenimiento', nombre_es: 'Mantenimiento', nombre_eu: 'Mantentzea' },
-            imagen_url: '/images/facilities-hero-desktop.webp'
+            imagen_url: '/images/mantenimiento-embarcaciones.jpg'
         },
         {
             id: 'c-costura-reparacion-velas',
@@ -300,7 +300,7 @@ export default async function CoursesPage({
             nivel: 'iniciacion',
             categoria_id: 'cat-mantenimiento',
             categoria: { id: 'cat-mantenimiento', slug: 'mantenimiento', nombre_es: 'Mantenimiento', nombre_eu: 'Mantentzea' },
-            imagen_url: '/images/about-own-pontoon.webp'
+            imagen_url: '/images/costura-reparacion-velas.jpg'
         }
     ];
 

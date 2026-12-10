@@ -47,8 +47,8 @@ export async function generateMetadata({
         'cursos-personalizados': { nombre_es: 'Cursos personalizados', nombre_eu: 'Neurrira egindako ikastaroak', imagen_url: '/images/ai/section2-action-sea.webp' },
         'regata-corporativa': { nombre_es: 'Regata corporativa', nombre_eu: 'Enpresa estropada', imagen_url: '/images/ai/section4-community.webp' },
         'windsurf-iniciacion-perfeccionamiento': { nombre_es: 'Windsurf: Iniciación y perfeccionamiento', nombre_eu: 'Windsurfa: Hastapena eta hobekuntza', imagen_url: '/images/experiences/windsurf-mooring.jpg' },
-        'mantenimiento-embarcaciones': { nombre_es: 'Mantenimiento de embarcaciones', nombre_eu: 'Ontzien mantentzea', imagen_url: '/images/facilities-hero-desktop.webp' },
-        'costura-reparacion-velas': { nombre_es: 'Costura y reparación de velas', nombre_eu: 'Belen jostura eta konponketa', imagen_url: '/images/about-own-pontoon.webp' }
+        'mantenimiento-embarcaciones': { nombre_es: 'Mantenimiento de embarcaciones', nombre_eu: 'Ontzien mantentzea', imagen_url: '/images/mantenimiento-embarcaciones.jpg' },
+        'costura-reparacion-velas': { nombre_es: 'Costura y reparación de velas', nombre_eu: 'Belen jostura eta konponketa', imagen_url: '/images/costura-reparacion-velas.jpg' }
     };
 
     const displayCourse = (course || fallbacks[slug]) as any;
@@ -366,7 +366,7 @@ export default async function CourseDetailPage({
             precio: 0,
             duracion_h: 8,
             nivel: 'iniciacion',
-            imagen_url: '/images/facilities-hero-desktop.webp',
+            imagen_url: '/images/mantenimiento-embarcaciones.jpg',
             detalles: {
                 es: ['Mantenimiento de embarcaciones', 'Casco, fibra, antifouling y gelcoat', 'Acastillaje, jarcia y cabuyería', 'Motor y electricidad básica'],
                 eu: ['Mantenimiento de embarcaciones', 'Kaskoa, zuntza, antifouling-a eta gelcoata', 'Herdoil-kontrakoak, aparejua eta sokak', 'Oinarrizko motorra eta elektrizitatea']
@@ -381,7 +381,7 @@ export default async function CourseDetailPage({
             precio: 0,
             duracion_h: 6,
             nivel: 'iniciacion',
-            imagen_url: '/images/about-own-pontoon.webp',
+            imagen_url: '/images/costura-reparacion-velas.jpg',
             detalles: {
                 es: ['Costura y reparación de velas', 'Puntadas marineras y uso de máquina', 'Reparación de desgarros y refuerzos', 'Cuidado y mantenimiento de tejidos náuticos'],
                 eu: ['Costura y reparación de velas', 'Itsas puntadak eta josteko makina', 'Urraturak konpontzea eta errefortzuak', 'Ehungintza nautikoaren zaintza']
