@@ -97,7 +97,7 @@ export default async function FacilitiesPage({ params: { locale } }: { params: {
                 <div className="absolute inset-0 z-0 w-full h-full">
                     {/* Desktop Hero Image */}
                     <Image
-                        src="/images/facilities-hero-desktop.webp"
+                        src="/images/facilities-hero.jpg"
                         alt="Instalaciones Getxo Bela Eskola"
                         fill
                         priority
@@ -106,7 +106,7 @@ export default async function FacilitiesPage({ params: { locale } }: { params: {
                     />
                     {/* Mobile Hero Image */}
                     <Image
-                        src="/images/facilities-hero-mobile.webp"
+                        src="/images/facilities-hero.jpg"
                         alt="Instalaciones Getxo Bela Eskola"
                         fill
                         priority
