@@ -119,7 +119,7 @@ export default async function FacilitiesPage({ params: { locale } }: { params: {
 
                 <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center">
                     <div className="flex flex-col items-center max-w-4xl mx-auto space-y-4 sm:space-y-6">
-                        <span className="inline-block text-accent uppercase tracking-[0.4em] sm:tracking-[0.6em] text-xs sm:text-sm font-black animate-fade-in-up">
+                        <span className="inline-block text-black uppercase tracking-[0.4em] sm:tracking-[0.6em] text-xs sm:text-sm font-black animate-fade-in-up">
                             {t('header_badge')}
                         </span>
                         <h1 className="text-[clamp(2.5rem,7vw,5.5rem)] font-display text-gray-950 font-bold leading-[1.02] tracking-tight drop-shadow-[0_2px_12px_rgba(255,255,255,0.8)]">
