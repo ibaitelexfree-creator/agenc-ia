@@ -282,15 +282,6 @@
    1024
   ]
  },
- "/images/alquiler-j80-sin-patron.jpg": {
-  "base": "/images/_r/alquiler-j80-sin-patron",
-  "widths": [
-   400,
-   800,
-   1280,
-   1920
-  ]
- },
  "/images/alquiler-laser-16.jpg": {
   "base": "/images/_r/alquiler-laser-16",
   "widths": [
