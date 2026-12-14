@@ -81,12 +81,12 @@ export default function RentalCard({ service, locale, index, isSocio = false, on
         } else if (n.includes('j80') || slug.includes('j80')) {
             src = '/images/J80.jpg';
         } else if (n.includes('420') || slug.includes('420')) {
-            src = '/images/420.jpg';
+            src = '/images/420-v2.jpg';
         } else if (slug.includes('omega') || n.includes('omega')) {
             if (service.precio_base === 140 || n.includes('without skipper') || slug.includes('without-skipper') || n.includes('sin patrón') || n.includes('sin patron')) {
-                src = '/images/alquiler-raquero-without-skipper.jpg';
+                src = '/images/alquiler-omega-without-skipper-v2.jpg';
             } else {
-                src = '/images/alquiler-raquero-omega.jpg';
+                src = '/images/alquiler-omega-with-skipper.jpg';
             }
         } else if (n.includes('raquero') || slug.includes('raquero')) {
             src = '/images/alquiler-raquero.jpg';
