@@ -80,15 +80,6 @@ export default function HeroSection() {
       <div className={styles.heroOverlay} aria-hidden="true" />
 
       <div className={styles.heroContent}>
-        <motion.span
-          className={styles.heroEyebrow}
-          variants={VARIANTS.eyebrow}
-          initial="hidden"
-          animate={isInView ? 'visible' : 'hidden'}
-        >
-          {t('eyebrow')}
-        </motion.span>
-
         <motion.h2
           className={styles.heroTitle}
           variants={VARIANTS.titleContainer}
@@ -96,7 +87,7 @@ export default function HeroSection() {
           animate={isInView ? 'visible' : 'hidden'}
         >
           {titleLines.map((line, i) => (
-            <span key={i} style={{ display: 'block', overflow: 'hidden' }}>
+            <span key={i} style={{ display: 'block', overflow: 'hidden', paddingBottom: '0.18em', marginBottom: '-0.18em' }}>
               <motion.span
                 className={styles.heroTitleLine}
                 variants={VARIANTS.titleLine}

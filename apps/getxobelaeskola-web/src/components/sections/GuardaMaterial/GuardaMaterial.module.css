@@ -306,9 +306,10 @@
 }
 
 .pricingCard {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
+  margin-inline: auto;
   background: var(--color-salt);
   border-radius: 28px;
   padding: var(--space-lg) var(--space-xl);
@@ -316,21 +317,24 @@
     0 10px 30px rgba(10, 61, 92, 0.08),
     0 1px 4px  rgba(10, 61, 92, 0.04);
   width: 100%;
-  max-width: 440px;
+  max-width: 540px;
 }
 
 .pricingCardPrice {
   display: flex;
+  flex-wrap: nowrap;
   align-items: flex-end;
+  justify-content: center;
   gap: var(--space-xs);
   margin-bottom: var(--space-md);
 }
 
 .pricingCardAmount {
   font-family: var(--font-display);
-  font-size: clamp(5rem, 14vw, 8rem);
+  font-size: clamp(3.75rem, 12vw, 7.5rem);
   font-weight: 900;
   line-height: 1;
+  white-space: nowrap;
   color: var(--color-rust);
 }
 
