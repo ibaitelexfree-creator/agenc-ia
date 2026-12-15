@@ -147,10 +147,25 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
                 } as Service);
             }
 
-            // Actualizar precio_base del atraque windsurf a 30
+            // Actualizar precio_base del atraque windsurf a 30 y la imagen de alquiler-j80-patron
             fetchedList = fetchedList.map(s => {
                 if (s.slug === 'atraque-windsurf') {
                     return { ...s, precio_base: 30 };
+                }
+                if (s.slug === 'alquiler-j80-patron') {
+                    return { ...s, imagen_url: '/images/alquiler-j80-patron.jpg' };
+                }
+                if (s.slug === 'alquiler-omega-sin-patron') {
+                    return { ...s, imagen_url: '/images/alquiler-omega-without-skipper-v2.jpg' };
+                }
+                if (s.slug === 'socia-premium') {
+                    return { ...s, imagen_url: '/images/socia-premium.jpg' };
+                }
+                if (s.slug === 'alquiler-omega-patron') {
+                    return { ...s, imagen_url: '/images/alquiler-omega-with-skipper.jpg' };
+                }
+                if (s.slug === 'alquiler-piragua-1') {
+                    return { ...s, imagen_url: '/images/canoe-rental.jpg' };
                 }
                 return s;
             });
@@ -169,9 +184,9 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
         if (!services || services.length === 0) {
             services = [
                 { id: '9-sin', slug: 'alquiler-j80-sin-patron', nombre: 'J-80 sin patrón', nombre_es: 'J-80 sin patrón', nombre_eu: 'J-80 patroi gabe', descripcion: 'Alquiler velero J80 sin patrón', imagen_url: '/images/alquiler-j80-sin-patron.jpg', precio_base: 180, activo: true, categoria: 'veleros' },
-                { id: '9-con', slug: 'alquiler-j80-patron', nombre: 'J-80 con patrón', nombre_es: 'J-80 con patrón', nombre_eu: 'J-80 patroiarekin', descripcion: 'Alquiler velero J80 con patrón', imagen_url: '/images/J80.jpg', precio_base: 250, activo: true, categoria: 'veleros' },
-                { id: '10-sin', slug: 'alquiler-omega-sin-patron', nombre: 'Omega/Raquero sin patrón', nombre_es: 'Omega/Raquero sin patrón', nombre_eu: 'Omega/Raquero patron gabe', descripcion: 'Alquiler Omega/Raquero sin patrón', imagen_url: '/images/alquiler-raquero-without-skipper.jpg', precio_base: 140, activo: true, categoria: 'veleros' },
-                { id: '10-con', slug: 'alquiler-omega-patron', nombre: 'Omega/Raquero con patrón', nombre_es: 'Omega/Raquero con patrón', nombre_eu: 'Omega/Raquero patroiarekin', descripcion: 'Alquiler Omega/Raquero con patrón', imagen_url: '/images/alquiler-raquero.jpg', precio_base: 200, activo: true, categoria: 'veleros' },
+                { id: '9-con', slug: 'alquiler-j80-patron', nombre: 'J-80 con patrón', nombre_es: 'J-80 con patrón', nombre_eu: 'J-80 patroiarekin', descripcion: 'Alquiler velero J80 con patrón', imagen_url: '/images/alquiler-j80-patron.jpg', precio_base: 250, activo: true, categoria: 'veleros' },
+                { id: '10-sin', slug: 'alquiler-omega-sin-patron', nombre: 'Omega/Raquero sin patrón', nombre_es: 'Omega/Raquero sin patrón', nombre_eu: 'Omega/Raquero patron gabe', descripcion: 'Alquiler Omega/Raquero sin patrón', imagen_url: '/images/alquiler-omega-without-skipper-v2.jpg', precio_base: 140, activo: true, categoria: 'veleros' },
+                { id: '10-con', slug: 'alquiler-omega-patron', nombre: 'Omega/Raquero con patrón', nombre_es: 'Omega/Raquero con patrón', nombre_eu: 'Omega/Raquero patroiarekin', descripcion: 'Alquiler Omega/Raquero con patrón', imagen_url: '/images/alquiler-omega-with-skipper.jpg', precio_base: 200, activo: true, categoria: 'veleros' },
                 { id: '11', slug: 'alquiler-420-pro', nombre: '420', nombre_es: '420', nombre_eu: '420', descripcion: 'Embarcación de vela ligera tipo 420', imagen_url: '/images/420.jpg', precio_base: 45, activo: true, categoria: 'veleros' },
                 { id: 'bono-vl', slug: 'bono-vela-ligera', nombre: 'Bono Vela Ligera, crucero y/o windsurf', nombre_es: 'Bono Vela Ligera, crucero y/o windsurf', nombre_eu: 'Bela Arina, gurutzontzia eta/edo windsurf bonua', descripcion: 'Bono de 4 salidas', imagen_url: '/images/dinghy-sailing-voucher.jpg', precio_base: 150, activo: true, categoria: 'bonos' },
                 { id: 'bono-ws', slug: 'bono-windsurf', nombre: 'Bono de Windsurf', nombre_es: 'Bono de Windsurf', nombre_eu: 'Windsurf Bonua', descripcion: 'Bono de 4 salidas de 2,5 horas', imagen_url: '/images/alquiler-windsurf-pro.jpg', precio_base: 110, activo: true, categoria: 'bonos' },
@@ -181,7 +196,7 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
                 { id: 'at-pd', slug: 'atraque-piragua-doble', nombre: 'Atraque Piragua Doble', nombre_es: 'Atraque Piragua Doble', nombre_eu: 'Piragua Bikoitzeko Atrakatzea', descripcion: 'Atraque piragua doble: Anual 30 €/mes · Mensual 40 €. Matrícula 50 €', imagen_url: '/images/double-canoe-mooring.jpg', precio_base: 30, activo: true, categoria: 'atraques' },
                 { id: '6', slug: 'alquiler-windsurf', nombre: 'Windsurf', nombre_es: 'Windsurf', nombre_eu: 'Windsurf', descripcion: 'Equipo de Windsurf', imagen_url: '/images/courses/PerfeccionamientoVela.webp', precio_base: 30, activo: true, categoria: 'windsurf' },
                 { id: '3', slug: 'alquiler-paddlesurf', nombre: 'Paddle Surf', nombre_es: 'Paddle Surf', nombre_eu: 'Paddle Surf', descripcion: 'Tabla de Stand Up Paddle', imagen_url: '/images/paddle-surf.webp', precio_base: 15, activo: true, categoria: 'paddlesurf' },
-                { id: '4', slug: 'alquiler-piragua-1', nombre: 'Piragua', nombre_es: 'Piragua', nombre_eu: 'Piragua', descripcion: 'Alquiler de piragua', imagen_url: '/images/kayak-1-person.webp', precio_base: 15, activo: true, categoria: 'piragua' }
+                { id: '4', slug: 'alquiler-piragua-1', nombre: 'Piragua', nombre_es: 'Piragua', nombre_eu: 'Piragua', descripcion: 'Alquiler de piragua', imagen_url: '/images/canoe-rental.jpg', precio_base: 15, activo: true, categoria: 'piragua' }
             ];
         }
     } catch (err) {
