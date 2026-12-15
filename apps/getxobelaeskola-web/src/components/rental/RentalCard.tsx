@@ -46,6 +46,10 @@ export default function RentalCard({ service, locale, index, isSocio = false, on
             return '/images/tarpoon-patron.jpg';
         }
 
+        if (isWindsurfMooring) {
+            return '/images/experiences/windsurf-board-mooring-v2.jpg';
+        }
+
         // ✅ Priority 1: Use DB image if it's valid and specific (not a placeholder)
         const hasValidDbImage = dbImg
             && dbImg.startsWith('/images/')
