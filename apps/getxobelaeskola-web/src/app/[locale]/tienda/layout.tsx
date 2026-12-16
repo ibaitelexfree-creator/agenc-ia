@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import FullIntlLayout from '@/components/providers/FullIntlLayout';
 
 export default async function TiendaLayout({
     children,
@@ -27,5 +28,5 @@ export default async function TiendaLayout({
         redirect(`/${locale}`);
     }
 
-    return <>{children}</>;
+    return <FullIntlLayout locale={locale}>{children}</FullIntlLayout>;
 }

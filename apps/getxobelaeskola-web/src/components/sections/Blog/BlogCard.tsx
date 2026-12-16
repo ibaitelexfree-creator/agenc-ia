@@ -4,6 +4,7 @@ import { motion, useMotionValue, useTransform } from "framer-motion";
 import { staggerItem, easeApple } from "@/lib/motion-variants";
 import { useMagicMotion } from "@/lib/useMagicMotion";
 import BlogBadge from "./BlogBadge";
+import BlogThumbnail from "./BlogThumbnail";
 import styles from "./Blog.module.css";
 import { BlogPost } from "./blog.data";
 import { useLocale } from "next-intl";
@@ -66,17 +67,19 @@ export default function BlogCard({ post }: BlogCardProps) {
       whileHover={{ boxShadow: "var(--gbe-shadow-hover)" }}
     >
       <div className={styles.imageWrapper}>
-        <motion.img
-          src={post.image}
-          alt={title}
-          className={styles.image}
+        <motion.div
+          className="relative w-full h-full"
           whileHover={{ scale: 1.08 }}
           transition={{ duration: 0.6, ease: easeApple as any }}
-          onError={(e) => {
-            // Fallback image if local webp isn't present
-            (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp";
-          }}
-        />
+        >
+          <BlogThumbnail
+            src={post.image}
+            alt={title}
+            fill
+            sizes="(max-width: 640px) 92vw, 420px"
+            className={styles.image}
+          />
+        </motion.div>
         {post.pinned && <div className={styles.badgeWrapper}><BlogBadge /></div>}
       </div>
 

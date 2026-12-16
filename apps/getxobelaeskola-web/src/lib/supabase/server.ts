@@ -1,13 +1,18 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
-import { Database } from '@/types/supabase'
+import type { Database } from '../../types/supabase'
+import { assertValidDevelopSupabaseEnv, isDevelopTarget } from './env-validation.mjs'
 
 export function createClient() {
-    // Prevent build crashes if keys are missing (CI/Build context)
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    const isTestEnv = Boolean(process.env.VITEST) || process.env.NODE_ENV === 'test';
+    let url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    let key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-    if (!url || !key || url.includes('placeholder')) {
+    if (isDevelopTarget(process.env) && !isTestEnv) {
+        const valid = assertValidDevelopSupabaseEnv(process.env);
+        url = valid.url;
+        key = valid.anonKey;
+    } else if (!url || !key || url.includes('placeholder')) {
         console.warn('Supabase keys missing or invalid. Using mock client for build.');
         // Return a mock-ish client that doesn't actually hit the network violently
         return createServerClient<Database>(

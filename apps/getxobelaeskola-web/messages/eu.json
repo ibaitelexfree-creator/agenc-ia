@@ -1498,46 +1498,118 @@
   },
   "guarda_material": {
     "hero": {
-      "eyebrow": "ZERBITZUA",
+      "eyebrow": "PAÑOLA ETA ZABALGUNEA · GETXOKO KIROL PORTUA",
       "title_line1": "Gorde zure",
       "title_line2": "kirol",
       "title_line3": "materiala",
-      "subtitle": "Garraiorik gabe. Itxaronaldirik gabe.\nHeldu eta nabigatu bakarrik."
+      "subtitle": "Garraiorik gabe. Itxaronaldirik gabe.\nIritsi portura, prestatu minututan eta atera zuzenean Abrara.",
+      "cta_rates": "Tarifak ikusi",
+      "cta_contact": "Lekua kontsultatu",
+      "badge_access": "24/7 sarbidea",
+      "badge_ramp": "Itsasora ranpa zuzena"
     },
     "value_props": {
-      "eyebrow": "ZER SARTZEN DA?",
-      "storage_title": "Gorde zure ontzia",
-      "storage_desc": "Bela arina, windsurfa edo piragua. Beti bere lekuan, beti prest.",
-      "access_title": "Sarrera librea · 24/7",
-      "access_desc": "Edozein egunetan, edozein ordutan. Baimenik eskatu beharrik gabe.",
-      "facilities_title": "Dena barne",
-      "facilities_desc": "Ranpa, aldagelak eta gelak. Prezioak ez du sorpresarik ezkutatzen."
+      "eyebrow": "ZER SARTZEN DA ZERBITZUAN?",
+      "title": "Dena prest ranpa oinean",
+      "subtitle": "Irteera bakoitzean zure ontzia kargatu gabe itsasoaz gozatzeko pentsatutako instalazioak.",
+      "storage_title": "Leku erreserbatua",
+      "storage_desc": "Pañolean eta zabalgunean gune dedikatua belaontzi arinentzat, windsurf taulentzat eta piraguentzat.",
+      "access_title": "Sarrera librea 24/7",
+      "access_desc": "Sartu eta atera urteko edozein egunetan, ordutegirik eta aldez aurreko abisurik gabe.",
+      "facilities_title": "Ranpa eta aldagelak",
+      "facilities_desc": "Ranparen zuzeneko erabilera, ur gezaz garbitzeko mangera, dutxadun aldagelak eta gelak.",
+      "security_title": "Esparru zainduta",
+      "security_desc": "Biltegiratze kontrolatua Getxoko Kirol Portuaren barruan."
     },
     "carousel": {
-      "eyebrow": "ONARTUTAKO MATERIALA",
+      "eyebrow": "MATERIAL KATEGORIAK",
       "title": "Zure ontzia,\nesku onetan.",
-      "vela_title": "Bela Arina",
-      "vela_desc": "Optimist, Laser, Pico... Zure ontziak hemen gordetzen du bere ametsa hurrengo irteerara arte.",
-      "windsurf_title": "Windsurf",
-      "windsurf_desc": "Taulak eta mastak kontu handiz biltegiratuta. Iritsi eta muntatu minutu gutxian.",
-      "piragua_title": "Piragua / Kayak",
-      "piragua_desc": "Zeharkako kayak-etik surf-ski-ra. Abra zure zain dago, aitzakiarik gabe."
+      "subtitle": "Zure itsas ekipamenduaren tamainara eta motara egokitutako lau gordetze modalitate.",
+      "select_label": "Modalitatea esploratu",
+      "included_label": "24/7 sarbidea · Ranpa eta aldagelak barne",
+      "items": {
+        "velero": {
+          "title": "Bela arineko belaontzia",
+          "tag": "Kanpoko zabalgunea",
+          "price_badge": "50 €/hil",
+          "summary": "Optimist, Laser / ILCA, 420, Raquero edo ontzi arinak lehorreratze-orgaren gainean.",
+          "specs": "Esleitutako lekua zabalgunean, uretaratze-ranparen ondoan."
+        },
+        "windsurf": {
+          "title": "Windsurf taula",
+          "tag": "Pañol estalia · Urteko tarifa",
+          "price_badge": "300 €/urte",
+          "summary": "Taula, botabara, belak eta masta babestuta gordetzeko apalategi espezifikoa.",
+          "specs": "Muntaketa azkarra ur-eremutik metro gutxira."
+        },
+        "piragua_normal": {
+          "title": "Tamaina normaleko piragua",
+          "tag": "Banakako rack-a",
+          "price_badge": "25 €/hil",
+          "summary": "Aisialdiko edo zeharkaldi arineko banakako kayaka, arraunerako eta txalekorako lekuarekin.",
+          "specs": "Biltegiratze horizontal erraza kargatzeko eta pantalanerako jaitsiera zuzena."
+        },
+        "piragua_grande": {
+          "title": "Tamaina handiko piragua",
+          "tag": "Rack bikoitza / zeharkaldi luzea",
+          "price_badge": "30 €/hil",
+          "summary": "Kayak bikoitza, surf-ski luzea edo eslora handiko piragua.",
+          "specs": "Ainguraketa sendotua ranparaino maniobratzeko tarte zabalarekin."
+        }
+      }
     },
     "pricing": {
-      "eyebrow": "TARIFA",
-      "amount": "50",
-      "period": "hil",
+      "eyebrow": "TARIFA GARDENAK",
+      "title": "Aukeratu zure materialerako modalitatea",
+      "subtitle": "Prezio argiak gutxieneko iraupenik gabe. Tarifa guztiek 24/7 sarbidea, ranpa eta aldagelak barne hartzen dituzte.",
       "currency": "€",
-      "item1": "Zure materialarentzako lekua",
-      "item2": "Sarrera librea 24/7",
-      "item3": "Ranpako erabilera",
-      "item4": "Aldagelak eta gelak",
-      "cta": "Eskuragarritasuna egiaztatu",
-      "note": "Gutxieneko iraupenik gabe · Galdetu konpromisorik gabe"
+      "cta": "Erreserbatu edo lekua kontsultatu",
+      "note": "Gutxieneko iraupenik gabe · Plazak eskuragarritasunaren arabera Getxoko Kirol Portuan",
+      "included_heading": "Tarifa guztietan barne:",
+      "item1": "Zure materialarentzako esleitutako lekua",
+      "item2": "Sarrera librea 24/7 urte osoan",
+      "item3": "Ranpa eta pantalan propioen erabilera",
+      "item4": "Aldagelak, dutxak eta ur gezaz garbitzea",
+      "plans": {
+        "velero": {
+          "name": "Bela arineko belaontzia",
+          "amount": "50",
+          "period": "hil",
+          "price_label": "50 €/hil",
+          "badge": "Zabalgunea",
+          "detail": "Lehorreratze-orgaren gaineko bela arinerako lekua berehalako irteerarekin."
+        },
+        "windsurf": {
+          "name": "Windsurf taula",
+          "amount": "300",
+          "period": "urte",
+          "price_label": "300 €/urte",
+          "badge": "Urteko tarifa",
+          "detail": "Gordetze osoa pañol estalian urte osoan zehar."
+        },
+        "piragua_normal": {
+          "name": "Tamaina normaleko piragua",
+          "amount": "25",
+          "period": "hil",
+          "price_label": "25 €/hil",
+          "badge": "Banakakoa",
+          "detail": "Banakako kayak estandarrentzat sarbide erosoarekin."
+        },
+        "piragua_grande": {
+          "name": "Tamaina handiko piragua",
+          "amount": "30",
+          "period": "hil",
+          "price_label": "30 €/hil",
+          "badge": "Eslora handia",
+          "detail": "Piragua bikoitz, surf-ski edo luzera handiagoko ontzientzat."
+        }
+      }
     },
     "closing": {
-      "phrase": "Heldu. Prestatu. Nabigatu.",
-      "btn": "Idatzi iezaguzu →"
+      "eyebrow": "GETXOKO KIROL PORTUA",
+      "phrase": "Iritsi. Prestatu. Nabigatu.",
+      "subtitle": "Idatzi iezaguzu zure belaontzi, windsurf taula edo piraguarako eskuragarritasuna baieztatzeko.",
+      "btn": "Eskolarekin harremanetan jarri"
     }
   },
   "celebra_dia": {

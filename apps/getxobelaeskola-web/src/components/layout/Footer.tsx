@@ -4,8 +4,6 @@ import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import Newsletter from '@/components/shared/Newsletter';
 import HomeStats from '@/components/shared/HomeStats';
-import { createClient } from '@/lib/supabase/server';
-import { createAdminClient } from '@/lib/supabase/admin';
 import { Clock, MapPin, Phone } from 'lucide-react';
 import CollaboratorsGrid from '@/components/shared/CollaboratorsGrid';
 import { CookieFooterTrigger } from '@/components/cookies/CookieFooterTrigger';
@@ -92,30 +90,13 @@ const DownFundacionLogo = () => (
 
 export default async function Footer({ locale }: { locale: string }) {
     const t = await getTranslations({ locale, namespace: 'footer' });
-    const supabase = createClient();
-
-    // Check if we should hide the newsletter
-    const { data: { user } } = await supabase.auth.getUser();
-    let isSubscribed = false;
-
-    if (user?.email) {
-        const supabaseAdmin = createAdminClient();
-        const { data: sub } = await supabaseAdmin
-            .from('newsletter_subscriptions')
-            .select('active')
-            .eq('email', user.email)
-            .eq('active', true)
-            .maybeSingle();
-
-        if (sub) isSubscribed = true;
-    }
 
     return (
         <footer
             className="bg-nautical-deep border-t border-sea-foam/10 selection:bg-accent selection:text-nautical-black relative z-20"
         >
             <div className="absolute inset-0 bg-maps opacity-10 pointer-events-none" />
-            {!isSubscribed && <Newsletter locale={locale} />}
+            <Newsletter locale={locale} />
             <HomeStats />
 
             <div className="py-24 global-container flex flex-col items-center">
@@ -183,7 +164,7 @@ export default async function Footer({ locale }: { locale: string }) {
                         {/* Kit Digital Logo */}
                         <div className="h-6 sm:h-8 md:h-9 w-auto flex items-center justify-center relative opacity-80 hover:opacity-100 grayscale hover:grayscale-0 hover:scale-110 transition-all duration-500 ease-out cursor-pointer group">
                             <Image
-                                src="/images/collaborators/logo-kit-digital.svg"
+                                src="/images/collaborators/logo-kit-digital.png"
                                 alt={t('kit_digital_alt')}
                                 width={140}
                                 height={36}
@@ -194,7 +175,7 @@ export default async function Footer({ locale }: { locale: string }) {
                         {/* Plan de Recuperación Logo */}
                         <div className="h-6 sm:h-8 md:h-9 w-auto flex items-center justify-center relative opacity-80 hover:opacity-100 grayscale hover:grayscale-0 hover:scale-110 transition-all duration-500 ease-out cursor-pointer group">
                             <Image
-                                src="/images/logo-plan-recuperacion.svg"
+                                src="/images/logo-plan-recuperacion.webp"
                                 alt={t('plan_recuperacion_alt')}
                                 width={160}
                                 height={36}

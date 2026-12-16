@@ -1,97 +1,143 @@
-// C:\Users\User\Desktop\agenc-ia\apps\getxobelaeskola-web\src\components\sections\GuardaMaterial\components\ValueProps.tsx
 'use client';
 
-import { useRef } from 'react';
-import { motion, useInView, Variants } from 'framer-motion';
+import Image from 'next/image';
+import { motion, type Variants } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { KeyRound, MapPin, ShieldCheck, Warehouse, Waves } from 'lucide-react';
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 import styles from '../GuardaMaterial.module.css';
 
-const cardVariants = (delay: number): Variants => ({
-  hidden: { opacity: 0, y: 40 },
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const gridVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] as const }
-  }
-});
-
-const iconVariants: Variants = {
-  rest: { scale: 1, rotate: 0 },
+    transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+  },
   hover: {
-    scale: 1.15,
-    rotate: -6,
-    transition: { type: 'spring' as const, stiffness: 300, damping: 18 }
-  }
+    y: -4,
+    transition: { type: 'spring', stiffness: 320, damping: 24 },
+  },
+};
+
+const accentVariants: Variants = {
+  hidden: { scaleX: 0 },
+  visible: { scaleX: 0, transition: { duration: 0.2, ease: EASE_OUT_EXPO } },
+  hover: {
+    scaleX: 1,
+    transition: { duration: 0.3, ease: EASE_OUT_EXPO },
+  },
 };
 
 export default function ValueProps() {
-  const t = useTranslations('guarda_material.value_props') as any;
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: false, margin: '-60px' });
+  const t = useTranslations('guarda_material.value_props');
+  const prefersReducedMotion = usePrefersReducedMotion();
 
-  const valuePropsData = [
+  const items = [
     {
       id: 'storage',
-      emoji: '⚓',
+      Icon: Warehouse,
       headline: t('storage_title'),
       body: t('storage_desc'),
-      delay: 0.0
     },
     {
       id: 'access',
-      emoji: '🔑',
+      Icon: KeyRound,
       headline: t('access_title'),
       body: t('access_desc'),
-      delay: 0.15
     },
     {
       id: 'facilities',
-      emoji: '🏄‍♀️',
+      Icon: Waves,
       headline: t('facilities_title'),
       body: t('facilities_desc'),
-      delay: 0.30
-    }
+    },
+    {
+      id: 'security',
+      Icon: ShieldCheck,
+      headline: t('security_title'),
+      body: t('security_desc'),
+    },
   ];
 
   return (
-    <section ref={ref} className={styles.valueProps}>
-      <motion.p
-        className={styles.sectionEyebrow}
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        {t('eyebrow')}
-      </motion.p>
+    <section className={styles.valueProps} aria-labelledby="value-props-heading">
+      <div className={styles.sectionInner}>
+        <motion.div
+          className={styles.sectionHeader}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+        >
+          <p className={styles.sectionEyebrow}>{t('eyebrow')}</p>
+          <h2 id="value-props-heading" className={styles.sectionTitle}>
+            {t('title')}
+          </h2>
+          <p className={styles.sectionSubtitle}>{t('subtitle')}</p>
+        </motion.div>
 
-      <div className={styles.valuePropsGrid}>
-        {valuePropsData.map((prop) => (
-          <motion.article
-            key={prop.id}
-            className={styles.valueCard}
-            variants={cardVariants(prop.delay)}
-            initial="hidden"
-            animate={isInView ? 'visible' : 'hidden'}
-            whileHover="hover"
+        <div className={styles.valueLayout}>
+          <motion.div
+            className={styles.valuePhotoPanel}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
           >
-            <motion.div
-              className={styles.valueCardIcon}
-              variants={iconVariants}
-            >
-              <span role="img" aria-hidden="true">{prop.emoji}</span>
-            </motion.div>
-
-            <h3 className={styles.valueCardHeadline}>{prop.headline}</h3>
-            <p className={styles.valueCardBody}>{prop.body}</p>
-
-            <motion.div
-              className={styles.valueCardAccent}
-              initial={{ scaleX: 0 }}
-              whileHover={{ scaleX: 1 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] as const }}
+            <Image
+              src="/images/about-patio.jpg"
+              alt={t('title')}
+              fill
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className={`${styles.fillImage} object-cover object-center`}
             />
-          </motion.article>
-        ))}
+            <div className={styles.valuePhotoOverlay} aria-hidden="true" />
+            <div className={styles.valuePhotoCaption}>
+              <MapPin size={16} aria-hidden="true" />
+              <span>{t('storage_title')}</span>
+            </div>
+          </motion.div>
+
+          <motion.div
+            className={styles.valueCardsGrid}
+            variants={prefersReducedMotion ? undefined : gridVariants}
+            initial={prefersReducedMotion ? false : 'hidden'}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            {items.map(({ id, Icon, headline, body }) => (
+              <motion.article
+                key={id}
+                className={styles.valueCard}
+                variants={prefersReducedMotion ? undefined : cardVariants}
+                whileHover={prefersReducedMotion ? undefined : 'hover'}
+              >
+                <div className={styles.valueCardIcon} aria-hidden="true">
+                  <Icon size={22} strokeWidth={2} />
+                </div>
+                <h3 className={styles.valueCardHeadline}>{headline}</h3>
+                <p className={styles.valueCardBody}>{body}</p>
+                <motion.div
+                  className={styles.valueCardAccent}
+                  variants={prefersReducedMotion ? undefined : accentVariants}
+                  aria-hidden="true"
+                />
+              </motion.article>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );

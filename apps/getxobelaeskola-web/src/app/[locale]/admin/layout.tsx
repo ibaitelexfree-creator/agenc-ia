@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { requireAdmin } from '@/lib/auth/admin-guard'
+import FullIntlLayout from '@/components/providers/FullIntlLayout'
 
 export default async function AdminLayout({
   children,
@@ -33,7 +34,9 @@ export default async function AdminLayout({
           </Link>
         </header>
 
-        <main>{children}</main>
+        <main>
+          <FullIntlLayout locale={locale}>{children}</FullIntlLayout>
+        </main>
       </div>
     </div>
   )

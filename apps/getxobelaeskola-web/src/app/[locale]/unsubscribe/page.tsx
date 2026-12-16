@@ -1,10 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
-export default function UnsubscribePage() {
+function UnsubscribeContent() {
     const searchParams = useSearchParams();
     const status = searchParams.get('status');
     const email = searchParams.get('email');
@@ -43,5 +43,13 @@ export default function UnsubscribePage() {
                 </div>
             </div>
         </main>
+    );
+}
+
+export default function UnsubscribePage() {
+    return (
+        <Suspense fallback={<main className="min-h-screen bg-nautical-black" />}>
+            <UnsubscribeContent />
+        </Suspense>
     );
 }

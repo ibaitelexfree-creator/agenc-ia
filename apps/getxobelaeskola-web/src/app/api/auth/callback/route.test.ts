@@ -1,13 +1,16 @@
-import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, afterAll } from 'vitest';
 import { GET } from './route';
+import { POST as LOGOUT_POST } from '../logout/route';
 import { getPublicOrigin } from '../../../../lib/security/origin-resolver';
 import { NextRequest } from 'next/server';
 
 const mockExchangeCodeForSession = vi.fn();
+const mockSignOut = vi.fn();
 vi.mock('@/lib/supabase/server', () => ({
   createClient: vi.fn(() => ({
     auth: {
       exchangeCodeForSession: mockExchangeCodeForSession,
+      signOut: mockSignOut,
     },
   })),
 }));
@@ -194,5 +197,158 @@ describe('Auth Callback GET Route Security & Open Redirect Tests', () => {
     const res = await GET(req);
     expect(res.status).toBe(307);
     expect(res.headers.get('location')).toBe('https://getxobelaeskola.com/es/auth/login?error=auth_callback_error');
+  });
+});
+
+describe('Auth Callback & Logout DEVELOP Fail-Closed Isolation Tests', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.clearAllMocks();
+  });
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockExchangeCodeForSession.mockResolvedValue({ error: null });
+    mockSignOut.mockResolvedValue({ error: null });
+    mockCookieStore.get.mockReturnValue(undefined);
+  });
+
+  const BAD_DEVELOP_APP_URLS: Array<[string, string | undefined]> = [
+    ['missing', undefined],
+    ['empty string', ''],
+    ['whitespace only', '   '],
+    ['non-url', 'not-a-url'],
+    ['plain http develop', 'http://develop.controlmanager.cloud'],
+    ['localhost in NODE_ENV=production', 'http://localhost:3000'],
+    ['javascript scheme', 'javascript:alert(1)'],
+    ['credentials in URL', 'https://user:pass@develop.controlmanager.cloud'],
+    ['production .com', 'https://getxobelaeskola.com'],
+    ['production www .com', 'https://www.getxobelaeskola.com'],
+    ['production .cloud', 'https://getxobelaeskola.cloud'],
+    ['production trailing dot .com.', 'https://getxobelaeskola.com.'],
+  ];
+
+  it.each(BAD_DEVELOP_APP_URLS)(
+    'GET /api/auth/callback fails closed (500, no Location) in DEVELOP when NEXT_PUBLIC_APP_URL is %s',
+    async (_label, badUrl) => {
+      vi.stubEnv('NODE_ENV', 'production');
+      vi.stubEnv('APP_ENV', 'develop');
+      vi.stubEnv('NEXT_PUBLIC_APP_ENV', 'develop');
+      if (badUrl === undefined) {
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', '');
+        delete (process.env as Record<string, string | undefined>).NEXT_PUBLIC_APP_URL;
+      } else {
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', badUrl);
+      }
+
+      const req = new NextRequest(
+        'https://develop.controlmanager.cloud/api/auth/callback?code=valid-code&next=/es/student/dashboard',
+        {
+          headers: {
+            host: 'getxobelaeskola.com',
+            origin: 'https://getxobelaeskola.com',
+            'x-forwarded-host': 'getxobelaeskola.com',
+            'x-forwarded-proto': 'https',
+          },
+        }
+      );
+
+      const res = await GET(req);
+      expect(res.status).toBe(500);
+      expect(res.headers.get('location')).toBeNull();
+      expect(res.headers.get('cache-control')).toBe('no-store');
+      expect(mockExchangeCodeForSession).not.toHaveBeenCalled();
+    }
+  );
+
+  it.each(BAD_DEVELOP_APP_URLS)(
+    'POST /api/auth/logout fails closed (500) in DEVELOP when NEXT_PUBLIC_APP_URL is %s',
+    async (_label, badUrl) => {
+      vi.stubEnv('NODE_ENV', 'production');
+      vi.stubEnv('APP_ENV', 'develop');
+      vi.stubEnv('NEXT_PUBLIC_APP_ENV', 'develop');
+      if (badUrl === undefined) {
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', '');
+        delete (process.env as Record<string, string | undefined>).NEXT_PUBLIC_APP_URL;
+      } else {
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', badUrl);
+      }
+
+      const req = new NextRequest('https://develop.controlmanager.cloud/api/auth/logout?locale=es', {
+        method: 'POST',
+        headers: {
+          host: 'getxobelaeskola.com',
+          origin: 'https://getxobelaeskola.com',
+          'x-forwarded-host': 'getxobelaeskola.com',
+        },
+      });
+
+      const res = await LOGOUT_POST(req);
+      expect(res.status).toBe(500);
+      expect(res.headers.get('cache-control')).toBe('no-store');
+      expect(mockSignOut).not.toHaveBeenCalled();
+    }
+  );
+
+  it('GET /api/auth/callback stays on https://develop.controlmanager.cloud when valid DEVELOP URL is set even with spoofed headers', async () => {
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('APP_ENV', 'develop');
+    vi.stubEnv('NEXT_PUBLIC_APP_ENV', 'develop');
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://develop.controlmanager.cloud');
+
+    const req = new NextRequest(
+      'https://develop.controlmanager.cloud/api/auth/callback?code=valid-code&next=/es/student/dashboard',
+      {
+        headers: {
+          host: 'getxobelaeskola.com',
+          origin: 'https://getxobelaeskola.com',
+          'x-forwarded-host': 'attacker.com',
+          'x-forwarded-proto': 'http',
+        },
+      }
+    );
+
+    const res = await GET(req);
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toBe('https://develop.controlmanager.cloud/es/student/dashboard');
+  });
+
+  it('POST /api/auth/logout succeeds (200) with expected Secure cookie flags for valid DEVELOP, PROD, and LOCAL', async () => {
+    // Valid DEVELOP
+    vi.stubEnv('NODE_ENV', 'production');
+    vi.stubEnv('APP_ENV', 'develop');
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://develop.controlmanager.cloud');
+    const devRes = await LOGOUT_POST(
+      new NextRequest('https://develop.controlmanager.cloud/api/auth/logout?locale=eu', { method: 'POST' })
+    );
+    expect(devRes.status).toBe(200);
+    expect(await devRes.json()).toEqual({ success: true, redirect: '/eu/auth/login' });
+    expect(devRes.headers.get('set-cookie')).toContain('gbe_has_session=');
+    expect(devRes.headers.get('set-cookie')).toContain('Secure');
+
+    // Valid PRODUCTION
+    vi.stubEnv('APP_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_APP_ENV', 'production');
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://getxobelaeskola.com');
+    const prodRes = await LOGOUT_POST(
+      new NextRequest('https://getxobelaeskola.com/api/auth/logout?locale=es', { method: 'POST' })
+    );
+    expect(prodRes.status).toBe(200);
+    expect(prodRes.headers.get('set-cookie')).toContain('Secure');
+
+    // Valid LOCAL
+    vi.stubEnv('NODE_ENV', 'development');
+    vi.stubEnv('APP_ENV', '');
+    vi.stubEnv('NEXT_PUBLIC_APP_ENV', '');
+    vi.stubEnv('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
+    const localRes = await LOGOUT_POST(
+      new NextRequest('http://localhost:3000/api/auth/logout?locale=es', {
+        method: 'POST',
+        headers: { host: 'localhost:3000' },
+      })
+    );
+    expect(localRes.status).toBe(200);
+    expect(localRes.headers.get('set-cookie')).toContain('gbe_has_session=');
+    expect(localRes.headers.get('set-cookie')).not.toContain('Secure');
   });
 });

@@ -1059,46 +1059,118 @@
   },
   "guarda_material": {
     "hero": {
-      "eyebrow": "SERVICE",
+      "eyebrow": "HANGAR ET TERRE-PLEIN · PORT DE PLAISANCE DE GETXO",
       "title_line1": "Stockez votre",
       "title_line2": "matériel",
-      "title_line3": "de sport",
-      "subtitle": "Pas de transport. Pas d'attente.\nArrivez et naviguez, tout simplement."
+      "title_line3": "nautique",
+      "subtitle": "Pas de transport. Pas d'attente.\nArrivez au port, préparez-vous en quelques minutes et sortez directement dans l'Abra.",
+      "cta_rates": "Voir les tarifs",
+      "cta_contact": "Demander une place",
+      "badge_access": "Accès 24/7",
+      "badge_ramp": "Cale directe à la mer"
     },
     "value_props": {
       "eyebrow": "QU'EST-CE QUI EST INCLUS ?",
-      "storage_title": "Stockez votre embarcation",
-      "storage_desc": "Dériveur, planche à voile ou kayak. Toujours à sa place, toujours prêt.",
-      "access_title": "Accès libre · 24/7",
-      "access_desc": "N'importe quel jour, à n'importe quelle heure. Sans demander la permission.",
-      "facilities_title": "Tout inclus",
-      "facilities_desc": "Rampe, vestiaires et salles. Le prix ne cache aucune surprise."
+      "title": "Tout est prêt au pied de la cale",
+      "subtitle": "Des installations pensées pour profiter de la mer sans transporter votre embarcation à chaque sortie.",
+      "storage_title": "Emplacement réservé",
+      "storage_desc": "Zone dédiée dans le hangar et le terre-plein pour dériveurs, planches à voile et kayaks.",
+      "access_title": "Accès libre 24/7",
+      "access_desc": "Entrez et sortez n'importe quel jour de l'année, sans horaire ni préavis.",
+      "facilities_title": "Cale et vestiaires",
+      "facilities_desc": "Accès direct à la cale de mise à l'eau, tuyau de rinçage, vestiaires avec douches et salles.",
+      "security_title": "Enceinte surveillée",
+      "security_desc": "Stockage contrôlé au sein du Port de Plaisance de Getxo."
     },
     "carousel": {
-      "eyebrow": "MATÉRIEL ACCEPTÉ",
+      "eyebrow": "CATÉGORIES DE MATÉRIEL",
       "title": "Votre embarcation,\nentre de bonnes mains.",
-      "vela_title": "Voile Légère",
-      "vela_desc": "Optimist, Laser, Pico... Votre bateau se repose ici en attendant la prochaine sortie.",
-      "windsurf_title": "Windsurf",
-      "windsurf_desc": "Planches et mâts stockés avec soin. Arrivez et gréez en quelques minutes.",
-      "piragua_title": "Kayak / Pirogue",
-      "piragua_desc": "Du kayak de randonnée au surf-ski. L'Abra vous attend, pas d'excuse."
+      "subtitle": "Quatre formules de stockage adaptées à la taille et au type de votre équipement nautique.",
+      "select_label": "Découvrir la formule",
+      "included_label": "Accès 24/7 · Cale et vestiaires inclus",
+      "items": {
+        "velero": {
+          "title": "Voilier léger",
+          "tag": "Terre-plein extérieur",
+          "price_badge": "50 €/mois",
+          "summary": "Optimist, Laser / ILCA, 420, Raquero ou dériveurs légers sur chariot de mise à l'eau.",
+          "specs": "Place attribuée sur le terre-plein juste à côté de la cale de lancement."
+        },
+        "windsurf": {
+          "title": "Planche de windsurf",
+          "tag": "Hangar couvert · Tarif annuel",
+          "price_badge": "300 €/an",
+          "summary": "Râtelier dédié pour planche, wishbone, voiles et mât à l'abri.",
+          "specs": "Gréement rapide à quelques mètres de la mise à l'eau."
+        },
+        "piragua_normal": {
+          "title": "Kayak de taille normale",
+          "tag": "Rack individuel",
+          "price_badge": "25 €/mois",
+          "summary": "Kayak individuel de loisir ou de randonnée légère avec espace pour pagaie et gilet.",
+          "specs": "Stockage horizontal facile à manipuler avec accès direct au ponton."
+        },
+        "piragua_grande": {
+          "title": "Kayak de grande taille",
+          "tag": "Rack double / longue randonnée",
+          "price_badge": "30 €/mois",
+          "summary": "Kayak double, surf-ski long ou pirogue de grande longueur.",
+          "specs": "Ancrage renforcé avec un large dégagement pour manœuvrer jusqu'à la cale."
+        }
+      }
     },
     "pricing": {
-      "eyebrow": "TARIF",
-      "amount": "50",
-      "period": "mois",
+      "eyebrow": "TARIFS TRANSPARENTS",
+      "title": "Choisissez la formule pour votre matériel",
+      "subtitle": "Des prix clairs sans engagement minimum. Tous les tarifs incluent l'accès 24/7, la cale et les vestiaires.",
       "currency": "€",
-      "item1": "Espace pour votre matériel",
-      "item2": "Accès libre 24/7",
-      "item3": "Utilisation de la rampe",
-      "item4": "Vestiaires et salles",
-      "cta": "Vérifier la disponibilité",
-      "note": "Sans engagement de durée · Consultez-nous sans engagement"
+      "cta": "Réserver ou vérifier la disponibilité",
+      "note": "Sans engagement minimum · Places selon disponibilité au Port de Plaisance de Getxo",
+      "included_heading": "Inclus dans tous les tarifs :",
+      "item1": "Emplacement attribué pour votre matériel",
+      "item2": "Accès libre 24/7 toute l'année",
+      "item3": "Utilisation de la cale et du ponton privés",
+      "item4": "Vestiaires, douches et rinçage à l'eau douce",
+      "plans": {
+        "velero": {
+          "name": "Voilier léger",
+          "amount": "50",
+          "period": "mois",
+          "price_label": "50 €/mois",
+          "badge": "Terre-plein",
+          "detail": "Emplacement pour dériveur sur chariot avec mise à l'eau immédiate."
+        },
+        "windsurf": {
+          "name": "Planche de windsurf",
+          "amount": "300",
+          "period": "an",
+          "price_label": "300 €/an",
+          "badge": "Tarif annuel",
+          "detail": "Stockage complet en hangar couvert tout au long de l'année."
+        },
+        "piragua_normal": {
+          "name": "Kayak de taille normale",
+          "amount": "25",
+          "period": "mois",
+          "price_label": "25 €/mois",
+          "badge": "Individuel",
+          "detail": "Pour kayaks individuels standard avec accès pratique."
+        },
+        "piragua_grande": {
+          "name": "Kayak de grande taille",
+          "amount": "30",
+          "period": "mois",
+          "price_label": "30 €/mois",
+          "badge": "Grande longueur",
+          "detail": "Pour kayaks doubles, surf-skis ou embarcations plus longues."
+        }
+      }
     },
     "closing": {
+      "eyebrow": "PORT DE PLAISANCE DE GETXO",
       "phrase": "Arrivez. Préparez. Naviguez.",
-      "btn": "Écrivez-nous →"
+      "subtitle": "Écrivez-nous pour confirmer la disponibilité pour votre voilier, planche de windsurf ou kayak.",
+      "btn": "Contacter l'école"
     }
   },
   "celebra_dia": {

@@ -11,6 +11,7 @@ interface Collaborator {
     name: string;
     originalFile?: string;
     svgFile: string;
+    webpFile?: string;
 }
 
 export default function CollaboratorsGrid() {
@@ -59,15 +60,37 @@ export default function CollaboratorsGrid() {
 
     useEffect(() => {
         if (isSearching || filteredCollaborators.length === 0) {
-            if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+            if (animFrameRef.current !== null) {
+                cancelAnimationFrame(animFrameRef.current);
+                animFrameRef.current = null;
+            }
             if (trackRef.current) trackRef.current.style.transform = 'none';
             return;
         }
 
+        const reducedMotionQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+
         let lastTime: number | null = null;
+        let isVisible = false;
         const speed = 32; // base pixels per second for auto movement
 
+        const stopLoop = () => {
+            if (animFrameRef.current !== null) {
+                cancelAnimationFrame(animFrameRef.current);
+                animFrameRef.current = null;
+            }
+            lastTime = null;
+        };
+
         const step = (time: number) => {
+            if (!isVisible || document.hidden || reducedMotionQuery?.matches) {
+                animFrameRef.current = null;
+                lastTime = null;
+                return;
+            }
+
             if (lastTime !== null && trackRef.current) {
                 const delta = Math.min((time - lastTime) / 1000, 0.1);
 
@@ -98,12 +121,41 @@ export default function CollaboratorsGrid() {
             animFrameRef.current = requestAnimationFrame(step);
         };
 
-        animFrameRef.current = requestAnimationFrame(step);
+        const syncLoop = () => {
+            if (isVisible && !document.hidden && !reducedMotionQuery?.matches) {
+                if (animFrameRef.current === null) {
+                    lastTime = null;
+                    animFrameRef.current = requestAnimationFrame(step);
+                }
+            } else {
+                stopLoop();
+            }
+        };
+
+        const trackEl = trackRef.current;
+        let observer: IntersectionObserver | null = null;
+        if (trackEl && 'IntersectionObserver' in window) {
+            observer = new IntersectionObserver(
+                ([entry]) => {
+                    isVisible = Boolean(entry?.isIntersecting);
+                    syncLoop();
+                },
+                { rootMargin: '100px', threshold: 0.01 }
+            );
+            observer.observe(trackEl);
+        } else {
+            isVisible = true;
+            syncLoop();
+        }
+
+        document.addEventListener('visibilitychange', syncLoop);
+        reducedMotionQuery?.addEventListener?.('change', syncLoop);
 
         return () => {
-            if (animFrameRef.current) {
-                cancelAnimationFrame(animFrameRef.current);
-            }
+            stopLoop();
+            observer?.disconnect();
+            document.removeEventListener('visibilitychange', syncLoop);
+            reducedMotionQuery?.removeEventListener?.('change', syncLoop);
         };
     }, [isSearching, filteredCollaborators]);
 
@@ -202,10 +254,13 @@ export default function CollaboratorsGrid() {
                                     >
                                         <div className="relative w-full h-16 sm:h-20 flex items-center justify-center">
                                             <Image
-                                                src={collab.svgFile}
+                                                src={collab.webpFile || collab.svgFile}
                                                 alt={collab.name}
                                                 width={160}
                                                 height={80}
+                                                sizes="(max-width: 640px) 144px, 176px"
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="object-contain max-h-full w-auto transition-all duration-300 group-hover:scale-110"
                                             />
                                         </div>

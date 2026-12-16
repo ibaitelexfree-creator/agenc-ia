@@ -1,5 +1,6 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
+import { SHELL_NAMESPACES, pickMessages } from '@/lib/i18n/namespaces';
 import { cormorantGaramond, outfit, jetbrainsMono } from '@/app/fonts';
 import '@/app/globals.css';
 import '@/styles/tokens.css';
@@ -40,31 +41,22 @@ export default async function LocaleLayout({
   params: { locale: string };
 }) {
   const messages = await getMessages({ locale });
-
-  // Comprobar la sesión en el servidor para el Navbar y así evitar cargar el chunk de Supabase en el cliente
-  const { createClient } = await import('@/lib/supabase/server');
-  const supabase = createClient();
-  const { data: { user: authUser } } = await supabase.auth.getUser();
-  let initialUser: any = null;
-  
-  if (authUser) {
-      const { data: profile } = await supabase.from('profiles').select('rol, status_socio').eq('id', authUser.id).single();
-      initialUser = profile ? { ...authUser, ...profile } : authUser;
-  }
+  const shellMessages = pickMessages(messages, SHELL_NAMESPACES);
 
   return (
     <html lang={locale} className={`${cormorantGaramond.variable} ${outfit.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <link rel="preload" href="/images/home/parallax/cielo%20extendido%20v2.webp?v=3" as="image" type="image/webp" fetchPriority="high" />
         <link rel="preload" href="/images/home/parallax/tierra.webp?v=5" as="image" type="image/webp" fetchPriority="high" />
-        <link rel="preload" href="/images/home/parallax/velero_desktop.webp?v=1" as="image" type="image/webp" fetchPriority="high" />
+        <link rel="preload" href="/images/home/parallax/velero_mobile_v2.avif?v=7" as="image" type="image/avif" media="(max-width: 768px)" fetchPriority="high" />
+        <link rel="preload" href="/images/home/parallax/velero_desktop_v2.avif?v=7" as="image" type="image/avif" media="(min-width: 769px)" fetchPriority="high" />
       </head>
       <body suppressHydrationWarning>
-        <NextIntlClientProvider messages={messages} locale={locale} timeZone="Europe/Madrid">
+        <NextIntlClientProvider messages={shellMessages} locale={locale} timeZone="Europe/Madrid">
           <CookieConsentProvider>
             <FramerProvider>
               <div className="min-h-screen flex flex-col relative w-full max-w-[1920px] min-w-0 mx-auto overflow-x-clip bg-[#0D2137]">
-                <Navbar locale={locale} initialUser={initialUser} />
+                <Navbar locale={locale} />
                   <ConditionalLayout>
                     {children}
                   </ConditionalLayout>

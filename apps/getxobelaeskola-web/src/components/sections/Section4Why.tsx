@@ -327,7 +327,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
                 alt="Getxo Bela Eskola Comunidad"
                 fill
                 quality={85}
-                priority
+                sizes="100vw"
                 style={{ 
                   objectFit: 'cover', 
                   objectPosition: currentStrategy.objectPosition 
@@ -401,7 +401,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
                       alt=""
                       fill
                       quality={85}
-                      priority
+                      sizes="100vw"
                       className="object-cover"
                       style={{ objectPosition: currentStrategy.objectPosition }}
                     />

@@ -16,6 +16,7 @@ import dynamic from 'next/dynamic';
 import { User } from '@supabase/supabase-js';
 import { motion, AnimatePresence } from 'framer-motion';
 import { springPopup } from '@/lib/animations/variants';
+import { clearSessionHintCookie, hasSessionHint } from '../../lib/auth/session-hint';
 
 const ThemeToggle = dynamic(() => import('@/components/shared/ThemeToggle'), { ssr: false });
 
@@ -103,12 +104,59 @@ export default function Navbar({ locale: propLocale, initialUser = null }: { loc
         }
     }, [loading]);
 
+    useEffect(() => {
+        if (initialUser || !hasSessionHint()) {
+            return;
+        }
+
+        let cancelled = false;
+
+        const hydrateUser = async () => {
+            try {
+                const { createClient } = await import('@/lib/supabase/client');
+                const supabase = createClient();
+                const { data: { user: authUser }, error } = await supabase.auth.getUser();
+
+                if (error || !authUser) {
+                    await supabase.auth.signOut({ scope: 'local' });
+                    clearSessionHintCookie();
+                    if (!cancelled) {
+                        setUser(null);
+                    }
+                    return;
+                }
+
+                const { data: profile } = await supabase
+                    .from('profiles')
+                    .select('rol, status_socio')
+                    .eq('id', authUser.id)
+                    .single();
+
+                if (!cancelled) {
+                    setUser((profile ? { ...authUser, ...profile } : authUser) as AuthUser);
+                }
+            } catch {
+                clearSessionHintCookie();
+                if (!cancelled) {
+                    setUser(null);
+                }
+            }
+        };
+
+        void hydrateUser();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [initialUser]);
+
     const handleLogout = async () => {
         try {
             const res = await fetch(`/api/auth/logout?locale=${locale}`, {
                 method: 'POST',
             });
             if (res.ok) {
+                clearSessionHintCookie();
                 setUser(null);
                 setIsMenuOpen(false);
                 router.push(`/${locale}`);

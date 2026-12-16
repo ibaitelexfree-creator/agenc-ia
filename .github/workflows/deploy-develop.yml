@@ -6,6 +6,7 @@ on:
     paths:
       - "apps/getxobelaeskola-web/**"
       - "Dockerfile"
+      - "Dockerfile.develop"
       - "docker-compose.develop.yml"
       - ".github/workflows/deploy-develop.yml"
   workflow_dispatch:
@@ -51,11 +52,88 @@ jobs:
             git fetch origin develop
             git checkout develop
             git reset --hard origin/develop
-            # Reuse production env (override by creating ../.env.develop)
-            if [ -f ../.env.develop ]; then ln -sf ../.env.develop .env
-            elif [ -f ../.env.production ]; then ln -sf ../.env.production .env
-            elif [ -f ../.env ]; then ln -sf ../.env .env
-            elif [ ! -f .env ]; then touch .env; fi
+            # Strict production isolation: require ../.env.develop; NEVER fall back to ../.env.production, $PROD_DIR/.env, or ../.env
+            DEV_ENV_FILE="../.env.develop"
+            CANON_DEV_ENV="$(readlink -f "$DEV_ENV_FILE" 2>/dev/null || true)"
+            CANON_PROD_DIR_ENV="$(readlink -f "$PROD_DIR/.env" 2>/dev/null || true)"
+            CANON_PROD_PARENT_ENV="$(readlink -f "../.env.production" 2>/dev/null || true)"
+            CANON_GENERIC_ENV="$(readlink -f "../.env" 2>/dev/null || true)"
+            if [ -L .env ] || [ -e .env ]; then
+              CURRENT_ENV_TARGET="$(readlink -f .env 2>/dev/null || true)"
+              if [ ! -L .env ] || [ -z "$CURRENT_ENV_TARGET" ] || [ "$CURRENT_ENV_TARGET" != "$CANON_DEV_ENV" ] || [ "$CURRENT_ENV_TARGET" = "$CANON_PROD_DIR_ENV" ] || [ "$CURRENT_ENV_TARGET" = "$CANON_PROD_PARENT_ENV" ] || [ "$CURRENT_ENV_TARGET" = "$CANON_GENERIC_ENV" ]; then
+                rm -f .env
+              fi
+            fi
+            if [ ! -f "$DEV_ENV_FILE" ] || [ ! -s "$DEV_ENV_FILE" ]; then
+              echo "ERROR: Isolated develop environment file ../.env.develop is missing or empty. Create an isolated ../.env.develop (non-production Supabase, Stripe test keys, Resend dev key) before deploying." >&2
+              exit 1
+            fi
+            if [ -z "$CANON_DEV_ENV" ] || { [ -n "$CANON_PROD_DIR_ENV" ] && [ "$CANON_DEV_ENV" = "$CANON_PROD_DIR_ENV" ]; } || { [ -n "$CANON_PROD_PARENT_ENV" ] && [ "$CANON_DEV_ENV" = "$CANON_PROD_PARENT_ENV" ]; } || { [ -n "$CANON_GENERIC_ENV" ] && [ "$CANON_DEV_ENV" = "$CANON_GENERIC_ENV" ]; }; then
+              echo "ERROR: ../.env.develop must be isolated and must NOT resolve to production ($PROD_DIR/.env, ../.env.production) or generic ../.env (resolved: $CANON_DEV_ENV)." >&2
+              exit 1
+            fi
+            ln -sf ../.env.develop .env
+            # Pre-flight validation of ../.env.develop WITHOUT sourcing or logging any secret values
+            extract_env_val() {
+              awk -v key="$1" '
+                /^[[:space:]]*#/ || /^[[:space:]]*$/ { next }
+                {
+                  line = $0
+                  sub(/\r$/, "", line)
+                  sub(/^[[:space:]]*export[[:space:]]+/, "", line)
+                  pos = index(line, "=")
+                  if (pos == 0) next
+                  k = substr(line, 1, pos - 1)
+                  gsub(/^[[:space:]]+|[[:space:]]+$/, "", k)
+                  if (k == key) {
+                    v = substr(line, pos + 1)
+                    gsub(/^[[:space:]]+|[[:space:]]+$/, "", v)
+                    if ((substr(v, 1, 1) == "\"" && substr(v, length(v), 1) == "\"") ||
+                        (substr(v, 1, 1) == "\047" && substr(v, length(v), 1) == "\047")) {
+                      v = substr(v, 2, length(v) - 2)
+                    }
+                    val = v
+                  }
+                }
+                END { printf "%s", val }
+              ' "$DEV_ENV_FILE"
+            }
+            DEV_SUPABASE_URL="$(extract_env_val NEXT_PUBLIC_SUPABASE_URL)"
+            DEV_SUPABASE_ANON_KEY="$(extract_env_val NEXT_PUBLIC_SUPABASE_ANON_KEY)"
+            DEV_APP_URL="$(extract_env_val NEXT_PUBLIC_APP_URL)"
+            DEV_SERVICE_ROLE_KEY="$(extract_env_val SUPABASE_SERVICE_ROLE_KEY)"
+            if [ -z "$DEV_SUPABASE_URL" ] || [ -z "$DEV_SUPABASE_ANON_KEY" ] || [ -z "$DEV_APP_URL" ] || [ -z "$DEV_SERVICE_ROLE_KEY" ]; then
+              echo "ERROR: ../.env.develop must define non-empty NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_APP_URL, and SUPABASE_SERVICE_ROLE_KEY." >&2
+              exit 1
+            fi
+            case "$DEV_SUPABASE_URL$DEV_SUPABASE_ANON_KEY$DEV_SERVICE_ROLE_KEY" in
+              *xbledhifomblirxurtyv*)
+                echo "ERROR: Forbidden production Supabase project reference detected in ../.env.develop." >&2
+                exit 1
+                ;;
+            esac
+            DEV_APP_URL_LOWER="$(printf '%s' "$DEV_APP_URL" | tr '[:upper:]' '[:lower:]')"
+            case "$DEV_APP_URL_LOWER" in
+              https://develop.*)
+                ;;
+              *getxobelaeskola.com*|*://getxobelaeskola.cloud*|*://www.getxobelaeskola.cloud*)
+                echo "ERROR: Forbidden production app URL detected in ../.env.develop NEXT_PUBLIC_APP_URL." >&2
+                exit 1
+                ;;
+            esac
+            (
+              export APP_ENV=develop
+              export NEXT_PUBLIC_SUPABASE_URL="$DEV_SUPABASE_URL"
+              export NEXT_PUBLIC_SUPABASE_ANON_KEY="$DEV_SUPABASE_ANON_KEY"
+              export NEXT_PUBLIC_APP_URL="$DEV_APP_URL"
+              export SUPABASE_SERVICE_ROLE_KEY="$DEV_SERVICE_ROLE_KEY"
+              if command -v node >/dev/null 2>&1; then
+                node --input-type=module -e "import { assertValidDevelopSupabaseEnv, assertValidDevelopAppUrl } from './apps/getxobelaeskola-web/src/lib/supabase/env-validation.mjs'; const r = assertValidDevelopSupabaseEnv(process.env); const a = assertValidDevelopAppUrl(process.env, { requireHttps: true }); console.log('Validated isolated DEVELOP Supabase target:', r.projectRef, 'app origin:', a.origin);"
+              else
+                docker run --rm -e APP_ENV -e NEXT_PUBLIC_SUPABASE_URL -e NEXT_PUBLIC_SUPABASE_ANON_KEY -e NEXT_PUBLIC_APP_URL -e SUPABASE_SERVICE_ROLE_KEY -v "$PWD/apps/getxobelaeskola-web/src/lib/supabase/env-validation.mjs:/env-validation.mjs:ro" node:22-alpine node --input-type=module -e "import { assertValidDevelopSupabaseEnv, assertValidDevelopAppUrl } from '/env-validation.mjs'; const r = assertValidDevelopSupabaseEnv(process.env); const a = assertValidDevelopAppUrl(process.env, { requireHttps: true }); console.log('Validated isolated DEVELOP Supabase target:', r.projectRef, 'app origin:', a.origin);"
+              fi
+            )
+            unset DEV_SUPABASE_URL DEV_SUPABASE_ANON_KEY DEV_APP_URL DEV_APP_URL_LOWER DEV_SERVICE_ROLE_KEY
             docker compose -p getxo-develop -f docker-compose.develop.yml up -d --build web-develop
             docker network connect n8n_default getxo-web-develop 2>/dev/null || true
             docker image prune -f >/dev/null 2>&1 || true

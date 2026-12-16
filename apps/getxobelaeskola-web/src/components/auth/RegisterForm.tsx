@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { apiUrl } from '@/lib/api';
 import { sanitizeReturnTo } from '@/lib/security/url-validator';
 import GoogleAuthButton from './GoogleAuthButton';
+import { buildAuthCallbackUrl } from '../../lib/auth/oauth-redirect';
 
 
 export default function RegisterForm() {
@@ -63,22 +64,26 @@ export default function RegisterForm() {
         setLoading(true);
         setError(null);
 
-        const locale = window.location.pathname.split('/')[1] || 'es';
-        // Detect if we are in a Capacitor environment
-        const isCapacitor = window.location.protocol === 'capacitor:' || window.location.protocol === 'file:';
-        const appUrl = isCapacitor
-            ? (process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'https://getxobelaeskola.cloud')
-            : window.location.origin;
-
-        const searchParams = new URLSearchParams(window.location.search);
-        const returnTo = sanitizeReturnTo(searchParams.get('returnTo'), window.location.origin);
-        const nextPath = `/${locale}/auth/register-success` + (returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : '');
+        let emailRedirectTo: string;
+        try {
+            const locale = window.location.pathname.split('/')[1] || 'es';
+            const searchParams = new URLSearchParams(window.location.search);
+            const returnTo = sanitizeReturnTo(searchParams.get('returnTo'), window.location.origin);
+            const nextPath = `/${locale}/auth/register-success` + (returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : '');
+            emailRedirectTo = buildAuthCallbackUrl({ nextPath });
+        } catch (err) {
+            console.error('Error building auth callback URL during registration:', err);
+            setError(err instanceof Error ? err.message : 'Invalid OAuth configuration');
+            setIsEmailNotConfirmed(false);
+            setLoading(false);
+            return;
+        }
 
         const { error: authError } = await supabase.auth.signUp({
             email: data.email,
             password: data.password,
             options: {
-                emailRedirectTo: `${appUrl}/api/auth/callback?next=${encodeURIComponent(nextPath)}`,
+                emailRedirectTo,
                 data: {
                     nombre: data.nombre,
                     apellidos: data.apellidos,

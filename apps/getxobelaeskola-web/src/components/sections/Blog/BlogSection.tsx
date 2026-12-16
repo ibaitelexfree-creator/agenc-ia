@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { staggerContainer, wordContainer, wordItem } from "@/lib/motion-variants";
 import BlogCard from "./BlogCard";
+import BlogThumbnail from "./BlogThumbnail";
 import { blogPosts } from "./blog.data";
 import styles from "./Blog.module.css";
 import MagneticCTA from "@/components/ui/MagneticCTA";
@@ -130,11 +131,13 @@ export default function BlogSection({ layoutVariant = 'default' }: BlogSectionPr
                   href={`/${locale}/blog/noticias${post.slug ? `?article=${post.slug}` : ''}`}
                   className="flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3.5 py-2 shrink-0 transition-all hover:border-[#0A7EC8]/50 max-w-[340px]"
                 >
-                  <img
+                  <BlogThumbnail
                     src={post.image}
                     alt=""
+                    width={44}
+                    height={44}
+                    sizes="44px"
                     className="w-11 h-11 rounded-lg object-cover shrink-0"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp" }}
                   />
                   <div className="flex flex-col min-w-0">
                     <span className="text-[9px] uppercase font-bold text-[#0A7EC8] tracking-wider">
@@ -189,11 +192,12 @@ export default function BlogSection({ layoutVariant = 'default' }: BlogSectionPr
                   href={`/${locale}/blog/noticias${post.slug ? `?article=${post.slug}` : ''}`}
                   className="group relative w-full aspect-[2.4/1] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-white/15 block"
                 >
-                  <img
+                  <BlogThumbnail
                     src={post.image}
                     alt={title}
+                    fill
+                    sizes="(max-width: 640px) 92vw, 420px"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp" }}
                   />
                   {/* Degradado oscuro inferior integrado en la imagen */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#061423]/95 via-[#061423]/50 to-transparent pointer-events-none" />
@@ -247,11 +251,12 @@ export default function BlogSection({ layoutVariant = 'default' }: BlogSectionPr
                 >
                   {/* Miniatura compacta */}
                   <div className="relative w-full aspect-[2.6/1] overflow-hidden">
-                    <img
+                    <BlogThumbnail
                       src={post.image}
                       alt={title}
+                      fill
+                      sizes="(max-width: 640px) 92vw, 420px"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => { (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp" }}
                     />
                   </div>
 
@@ -303,11 +308,12 @@ export default function BlogSection({ layoutVariant = 'default' }: BlogSectionPr
                   className="group relative w-full aspect-[2.4/1] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-white/20 block"
                 >
                   {/* Imagen de fondo */}
-                  <img
+                  <BlogThumbnail
                     src={post.image}
                     alt={title}
+                    fill
+                    sizes="(max-width: 640px) 92vw, 420px"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp" }}
                   />
 
                   {/* Franja blanca sólida abajo ocupando el ancho completo de la miniatura con perfil bajo */}
@@ -358,11 +364,12 @@ export default function BlogSection({ layoutVariant = 'default' }: BlogSectionPr
                   className="group relative w-full aspect-[2.4/1] rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-white/20 block p-2 sm:p-2.5 flex flex-col justify-end"
                 >
                   {/* Imagen luminosa completa */}
-                  <img
+                  <BlogThumbnail
                     src={post.image}
                     alt={title}
+                    fill
+                    sizes="(max-width: 640px) 92vw, 420px"
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp" }}
                   />
 
                   {/* Franja blanca flotante con sombra suave dentro de la imagen ocupando mínimo espacio */}
@@ -418,11 +425,12 @@ export default function BlogSection({ layoutVariant = 'default' }: BlogSectionPr
                   className="group flex flex-col bg-white rounded-xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all overflow-hidden"
                 >
                   <div className="relative w-full aspect-[21/9] overflow-hidden">
-                    <img
+                    <BlogThumbnail
                       src={post.image}
                       alt={title}
+                      fill
+                      sizes="(max-width: 640px) 92vw, 420px"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-400"
-                      onError={(e) => { (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp" }}
                     />
                   </div>
                   <div className="p-3">
@@ -477,11 +485,13 @@ export default function BlogSection({ layoutVariant = 'default' }: BlogSectionPr
                   href={`/${locale}/blog/noticias${post.slug ? `?article=${post.slug}` : ''}`}
                   className="group flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg p-2 transition-all hover:border-[#0A7EC8]/60"
                 >
-                  <img
+                  <BlogThumbnail
                     src={post.image}
                     alt={title}
+                    width={56}
+                    height={48}
+                    sizes="56px"
                     className="w-14 h-12 rounded object-cover shrink-0"
-                    onError={(e) => { (e.target as HTMLImageElement).src = "/images/ai/section4-community.webp" }}
                   />
                   <div className="flex flex-col min-w-0 pr-1">
                     <span className="text-[9px] uppercase font-bold text-[#0A7EC8]">

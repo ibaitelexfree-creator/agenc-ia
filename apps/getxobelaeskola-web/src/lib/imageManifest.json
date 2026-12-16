@@ -632,6 +632,144 @@
    225
   ]
  },
+ "/images/collaborators/alazne1.webp": {
+  "base": "/images/_r/collaborators/alazne1",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/andra-mari.webp": {
+  "base": "/images/_r/collaborators/andra-mari",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/betiko-ikastola-png.webp": {
+  "base": "/images/_r/collaborators/betiko-ikastola-png",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/british-school.webp": {
+  "base": "/images/_r/collaborators/british-school",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/eskola-kirola.webp": {
+  "base": "/images/_r/collaborators/eskola-kirola",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/europa.webp": {
+  "base": "/images/_r/collaborators/europa",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/gobela-ikastola.webp": {
+  "base": "/images/_r/collaborators/gobela-ikastola",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/itsasamezten.webp": {
+  "base": "/images/_r/collaborators/itsasamezten",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/kirolene.webp": {
+  "base": "/images/_r/collaborators/kirolene",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/kirolur-logo-color.webp": {
+  "base": "/images/_r/collaborators/kirolur-logo-color",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/logo-getxo-kirolak-horizontal.webp": {
+  "base": "/images/_r/collaborators/logo-getxo-kirolak-horizontal",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/logo-azkorri-nuevo-1.webp": {
+  "base": "/images/_r/collaborators/logo-azkorri-nuevo-1",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/logo-cifp-nautico-pesquera-de-bermeo-v2-1.webp": {
+  "base": "/images/_r/collaborators/logo-cifp-nautico-pesquera-de-bermeo-v2-1",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/logo-kiroletan-vt.webp": {
+  "base": "/images/_r/collaborators/logo-kiroletan-vt",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/logo-bilbao-kirolak.webp": {
+  "base": "/images/_r/collaborators/logo-bilbao-kirolak",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/mendia.webp": {
+  "base": "/images/_r/collaborators/mendia",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/orza.webp": {
+  "base": "/images/_r/collaborators/orza",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/plentzi.webp": {
+  "base": "/images/_r/collaborators/plentzi",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/romo-eskola.webp": {
+  "base": "/images/_r/collaborators/romo-eskola",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/san-adrian.webp": {
+  "base": "/images/_r/collaborators/san-adrian",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/sorkari.webp": {
+  "base": "/images/_r/collaborators/sorkari",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/zabala.webp": {
+  "base": "/images/_r/collaborators/zabala",
+  "widths": [
+   400
+  ]
+ },
+ "/images/collaborators/zubilleta.webp": {
+  "base": "/images/_r/collaborators/zubilleta",
+  "widths": [
+   400
+  ]
+ },
  "/images/course-detail-header-sailing.webp": {
   "base": "/images/_r/course-detail-header-sailing",
   "widths": [
@@ -1655,6 +1793,12 @@
    400,
    800,
    1080
+  ]
+ },
+ "/images/logo-plan-recuperacion.webp": {
+  "base": "/images/_r/logo-plan-recuperacion",
+  "widths": [
+   400
   ]
  },
  "/images/nautical_history_empty.jpg": {

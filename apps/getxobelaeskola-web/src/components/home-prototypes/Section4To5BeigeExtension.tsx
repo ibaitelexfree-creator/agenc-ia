@@ -22,8 +22,12 @@ export function Section4To5BeigeExtension({ variant = 'none' }: Section4To5Beige
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    let animId: number
+    let animId: number | null = null
     let t = 0
+    let isVisible = false
+    const reducedMotionQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null
 
     // Algoritmo ganador de Home 13 para todas
     const waves = [
@@ -45,8 +49,7 @@ export function Section4To5BeigeExtension({ variant = 'none' }: Section4To5Beige
       ? 'rgba(255, 255, 255, 0.45)'
       : 'rgba(246, 242, 236, 0.42)'
 
-    const renderGerstner = () => {
-      t += speed
+    const drawFrame = () => {
       const w = canvas.width
       const h = canvas.height
       ctx.clearRect(0, 0, w, h)
@@ -90,12 +93,62 @@ export function Section4To5BeigeExtension({ variant = 'none' }: Section4To5Beige
       ctx.closePath()
       ctx.fillStyle = solidFillColor
       ctx.fill()
+    }
 
+    const stopLoop = () => {
+      if (animId !== null) {
+        cancelAnimationFrame(animId)
+        animId = null
+      }
+    }
+
+    const renderGerstner = () => {
+      if (!isVisible || document.hidden || reducedMotionQuery?.matches) {
+        animId = null
+        return
+      }
+      t += speed
+      drawFrame()
       animId = requestAnimationFrame(renderGerstner)
     }
 
-    animId = requestAnimationFrame(renderGerstner)
-    return () => cancelAnimationFrame(animId)
+    const syncLoop = () => {
+      if (isVisible && !document.hidden && !reducedMotionQuery?.matches) {
+        if (animId === null) {
+          animId = requestAnimationFrame(renderGerstner)
+        }
+      } else {
+        stopLoop()
+      }
+    }
+
+    // Render 1 initial frame immediately so the wave is never blank
+    drawFrame()
+
+    let observer: IntersectionObserver | null = null
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = Boolean(entry?.isIntersecting)
+          syncLoop()
+        },
+        { rootMargin: '150px', threshold: 0.01 }
+      )
+      observer.observe(canvas)
+    } else {
+      isVisible = true
+      syncLoop()
+    }
+
+    document.addEventListener('visibilitychange', syncLoop)
+    reducedMotionQuery?.addEventListener?.('change', syncLoop)
+
+    return () => {
+      stopLoop()
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', syncLoop)
+      reducedMotionQuery?.removeEventListener?.('change', syncLoop)
+    }
   }, [variant])
 
   if (variant !== 'home-10' && variant !== 'home-11' && variant !== 'home-12' && variant !== 'home-13') {

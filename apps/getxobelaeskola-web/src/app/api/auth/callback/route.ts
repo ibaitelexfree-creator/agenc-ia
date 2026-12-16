@@ -5,6 +5,17 @@ import { sanitizeReturnTo } from '../../../../lib/security/url-validator';
 import { getPublicOrigin } from '../../../../lib/security/origin-resolver';
 
 export async function GET(request: Request) {
+    let origin: string;
+    try {
+        origin = getPublicOrigin(request);
+    } catch (e) {
+        console.error('Failed to resolve public origin in auth callback:', e);
+        return NextResponse.json(
+            { error: 'Invalid OAuth origin configuration for DEVELOP environment.' },
+            { status: 500, headers: { 'Cache-Control': 'no-store' } }
+        );
+    }
+
     const { searchParams } = new URL(request.url);
     const code = searchParams.get('code');
     
@@ -17,7 +28,6 @@ export async function GET(request: Request) {
         console.error('Failed to read cookies in auth callback:', e);
     }
     
-    const origin = getPublicOrigin(request);
     const rawNext = nextCookie || searchParams.get('next');
     const sanitizedNext = sanitizeReturnTo(rawNext, origin);
     const safeNext = sanitizedNext || '/';
@@ -30,6 +40,13 @@ export async function GET(request: Request) {
             // For now, redirect to the safe sanitized 'next' path
             const response = NextResponse.redirect(`${origin}${safeNext}`);
             response.cookies.set('sb-redirect-to', '', { path: '/', maxAge: 0 });
+            response.cookies.set('gbe_has_session', '1', {
+                path: '/',
+                maxAge: 60 * 60 * 24 * 30,
+                sameSite: 'lax',
+                httpOnly: false,
+                secure: origin.startsWith('https://'),
+            });
             return response;
         }
     }

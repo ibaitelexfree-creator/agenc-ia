@@ -7,6 +7,7 @@ import * as z from 'zod';
 import { createClient } from '@/lib/supabase/client';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { buildAuthCallbackUrl } from '../../../../lib/auth/oauth-redirect';
 
 const forgotPasswordSchema = z.object({
     email: z.string().email('Email no válido'),
@@ -30,13 +31,18 @@ export default function ForgotPasswordClient({ locale }: { locale: string }) {
         setLoading(true);
         setError(null);
 
-        // Detect if we are in a Capacitor environment
-        const isCapacitor = window.location.protocol === 'capacitor:' || window.location.protocol === 'file:';
-        const appUrl = isCapacitor
-            ? (process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'https://getxobelaeskola.cloud')
-            : window.location.origin;
+        let redirectTo: string;
+        try {
+            redirectTo = buildAuthCallbackUrl({ nextPath: `/${locale}/auth/reset-password` });
+        } catch (err) {
+            console.error('Error building auth callback URL during password reset:', err);
+            setError(err instanceof Error ? err.message : 'Invalid OAuth configuration');
+            setLoading(false);
+            return;
+        }
+
         const { error: resetError } = await supabase.auth.resetPasswordForEmail(data.email, {
-            redirectTo: `${appUrl}/api/auth/callback?next=/${locale}/auth/reset-password`,
+            redirectTo,
         });
 
         if (resetError) {

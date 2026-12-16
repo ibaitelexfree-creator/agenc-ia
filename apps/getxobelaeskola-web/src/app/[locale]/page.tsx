@@ -1,8 +1,13 @@
 import { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
 import JsonLd from '@/components/shared/JsonLd';
 import dynamic from 'next/dynamic';
 import { HomePrototypeLayout } from '@/components/home-prototypes/HomePrototypeLayout';
 import { getSeoAlternates, getSiteUrl } from '@/lib/seo';
+import { HOME_NAMESPACES, SHELL_NAMESPACES, pickMessages } from '@/lib/i18n/namespaces';
+
+export const revalidate = 3600;
 
 const NativeAppRedirect = dynamic(() => import('@/components/shared/NativeAppRedirect'), { ssr: false });
 
@@ -33,6 +38,9 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 }
 
 export default async function LandingPage({ params: { locale } }: { params: { locale: string } }) {
+  const messages = await getMessages({ locale });
+  const homeMessages = pickMessages(messages, [...SHELL_NAMESPACES, ...HOME_NAMESPACES]);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsActivityLocation",
@@ -61,19 +69,21 @@ export default async function LandingPage({ params: { locale } }: { params: { lo
   };
 
   return (
-    <div className="w-full">
-      <JsonLd data={jsonLd} />
-      <NativeAppRedirect locale={locale} />
-      <HomePrototypeLayout variant="home-12" waveVariant="animated-organic" blobsElevated={7} />
+    <NextIntlClientProvider messages={homeMessages} locale={locale} timeZone="Europe/Madrid">
+      <div className="w-full">
+        <JsonLd data={jsonLd} />
+        <NativeAppRedirect locale={locale} />
+        <HomePrototypeLayout variant="home-12" waveVariant="animated-organic" blobsElevated={7} />
 
-      {/* SEO Hidden H1 */}
-      <h1 className="sr-only">
-        {locale === 'eu' ? 'Getxo Bela Eskola | Bela Eskola Getxon' :
-          locale === 'en' ? 'Getxo Getxo Bela Eskola | Sailing Lessons in Getxo' :
-            locale === 'fr' ? 'Getxo Getxo Bela Eskola | École de Voile à Getxo' :
-              'Getxo Bela Eskola | Escuela de Vela en Getxo'}
-      </h1>
-    </div>
+        {/* SEO Hidden H1 */}
+        <h1 className="sr-only">
+          {locale === 'eu' ? 'Getxo Bela Eskola | Bela Eskola Getxon' :
+            locale === 'en' ? 'Getxo Getxo Bela Eskola | Sailing Lessons in Getxo' :
+              locale === 'fr' ? 'Getxo Getxo Bela Eskola | École de Voile à Getxo' :
+                'Getxo Bela Eskola | Escuela de Vela en Getxo'}
+        </h1>
+      </div>
+    </NextIntlClientProvider>
   );
 }
 
