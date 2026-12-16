@@ -88,7 +88,7 @@ export default function ChillOutSection() {
         {/* Sofa / Chill Out Image */}
         <div className={styles.chillSceneIllust}>
           <Image
-            src="/images/chill-out.png"
+            src="/images/chill-out-toldo.png"
             alt="Chill Out Zone"
             width={600}
             height={400}
