@@ -194,18 +194,36 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
         overflow: isSupportedWave ? 'visible' : 'hidden' 
       }}
     >
-      {/* ClipPath unificado 1:1 para el fondo marino (coincide con el borde inferior de la ola) */}
-      {isSupportedWave && (
-        <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
-          <defs>
-            <clipPath id="s4-sunset-clip" clipPathUnits="userSpaceOnUse">
-              <path
-                d={`M ${lx(0)},${ly(0.500)} C ${lx(0.28)},${ly(0.270)} ${lx(0.52)},${ly(0.630)} ${lx(0.75)},${ly(0.490)} C ${lx(0.88)},${ly(0.410)} ${lx(0.95)},${ly(0.718)} ${lx(1)},${ly(1)} L ${containerWidth},${hLeft.toFixed(2)} L ${containerWidth},10000 L 0,10000 Z`}
-              />
-            </clipPath>
-          </defs>
-        </svg>
-      )}
+      {/* ClipPath unificado 1:1 para el fondo marino (sincronizado con la animación de la ola) */}
+      {isSupportedWave && (() => {
+        const dotX = (0.447 * containerWidth + 6).toFixed(2)
+        const dotY = (hLeft + (16 / 150) * hRight - 0.21 * hTotal).toFixed(2)
+        const lyTop = (y: number) => (y * hLeft + 4).toFixed(2)
+        const clipTail = `L ${containerWidth},${hLeft.toFixed(2)} L ${containerWidth},10000 L 0,10000 Z`
+        const clipA = `M ${lx(0)},${lyTop(0.290)} C ${lx(0.28)},${lyTop(-0.030)} ${lx(0.52)},${lyTop(0.528)} ${lx(0.75)},${lyTop(0.235)} C ${lx(0.88)},${lyTop(0.128)} ${lx(0.95)},${lyTop(0.654)} ${dotX},${dotY} ${clipTail}`
+        const clipB = `M ${lx(0)},${lyTop(0.290)} C ${lx(0.28)},${lyTop(0.060)} ${lx(0.52)},${lyTop(0.420)} ${lx(0.75)},${lyTop(0.280)} C ${lx(0.88)},${lyTop(0.200)} ${lx(0.95)},${lyTop(0.600)} ${dotX},${dotY} ${clipTail}`
+        const clipC = `M ${lx(0)},${lyTop(0.290)} C ${lx(0.28)},${lyTop(0.159)} ${lx(0.52)},${lyTop(0.339)} ${lx(0.75)},${lyTop(0.325)} C ${lx(0.88)},${lyTop(0.281)} ${lx(0.95)},${lyTop(0.555)} ${dotX},${dotY} ${clipTail}`
+
+        return (
+          <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
+            <defs>
+              <clipPath id="s4-sunset-clip" clipPathUnits="userSpaceOnUse">
+                <path d={clipB}>
+                  <animate
+                    attributeName="d"
+                    dur="5.2s"
+                    repeatCount="indefinite"
+                    values={`${clipB};${clipA};${clipC};${clipB}`}
+                    keyTimes="0;0.35;0.7;1"
+                    calcMode="spline"
+                    keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+                  />
+                </path>
+              </clipPath>
+            </defs>
+          </svg>
+        )
+      })()}
 
       {/* ========================================================================= */}
       {/* CONFIGURACIÓN Y ESTRATEGIAS DE ALINEACIÓN CONTINUA DE IMAGEN ENTRE S3 Y S4  */}
