@@ -1,7 +1,7 @@
 // src/components/sections/Section4Why.tsx
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
@@ -124,6 +124,9 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
 
   const [windowWidth, setWindowWidth] = useState(1440)
 
+  const sectionRef = useRef<HTMLElement>(null)
+  const [containerWidth, setContainerWidth] = useState(1440)
+
   useEffect(() => {
     const checkSize = () => {
       setIsPhone(window.innerWidth < 768)
@@ -131,7 +134,22 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
     }
     checkSize()
     window.addEventListener('resize', checkSize)
-    return () => window.removeEventListener('resize', checkSize)
+
+    const el = sectionRef.current
+    if (!el || typeof ResizeObserver === 'undefined') {
+      return () => window.removeEventListener('resize', checkSize)
+    }
+    const observer = new ResizeObserver((entries) => {
+      const w = entries[0]?.contentRect.width
+      if (w && w > 0) {
+        setContainerWidth(w)
+      }
+    })
+    observer.observe(el)
+    return () => {
+      window.removeEventListener('resize', checkSize)
+      observer.disconnect()
+    }
   }, [])
 
   useEffect(() => {
@@ -159,8 +177,15 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
 
   const isSupportedWave = Boolean(variant && ['home-3', 'home-4', 'home-5', 'home-6', 'home-7', 'home-8', 'home-9', 'home-10', 'home-11', 'home-12', 'home-13'].includes(variant))
 
+  const hLeft = Math.min(188, Math.max(64, 0.13 * containerWidth))
+  const hRight = Math.min(150, Math.max(52, 0.105 * containerWidth))
+  const hTotal = hLeft + hRight
+  const lx = (x: number) => ((-0.14 + x * 0.587) * containerWidth).toFixed(2)
+  const ly = (y: number) => (y * hLeft).toFixed(2)
+
   return (
-    <section 
+    <section
+      ref={sectionRef}
       className="promise" 
       aria-labelledby="promise-heading" 
       style={{ 
@@ -169,17 +194,14 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
         overflow: isSupportedWave ? 'visible' : 'hidden' 
       }}
     >
-      {/* ClipPaths para la ola izquierda con distintas curvaturas y formas */}
+      {/* ClipPath unificado 1:1 para el fondo marino (coincide con el borde inferior de la ola) */}
       {isSupportedWave && (
         <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
           <defs>
-            {/* Forma estándar suave Home 3 */}
-            <clipPath id="s4-left-wave-clip" clipPathUnits="objectBoundingBox">
-              <path d="M 0,1 L 0,0.22 C 0.20,0.08 0.48,0.48 0.72,0.32 C 0.86,0.22 0.94,0.58 1,1 Z" />
-            </clipPath>
-            {/* Forma elegante elegida (procedente de Home 7 anterior) */}
-            <clipPath id="s4-wave-clip-form4" clipPathUnits="objectBoundingBox">
-              <path d="M 0,1 L 0,0.45 C 0.28,0.22 0.52,0.58 0.75,0.44 C 0.88,0.36 0.95,0.68 1,1 Z" />
+            <clipPath id="s4-sunset-clip" clipPathUnits="userSpaceOnUse">
+              <path
+                d={`M ${lx(0)},${ly(0.500)} C ${lx(0.28)},${ly(0.270)} ${lx(0.52)},${ly(0.630)} ${lx(0.75)},${ly(0.490)} C ${lx(0.88)},${ly(0.410)} ${lx(0.95)},${ly(0.718)} ${lx(1)},${ly(1)} L ${containerWidth},${hLeft.toFixed(2)} L ${containerWidth},10000 L 0,10000 Z`}
+              />
             </clipPath>
           </defs>
         </svg>
@@ -220,8 +242,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -229,8 +251,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -238,8 +260,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -247,8 +269,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -256,8 +278,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -265,8 +287,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -274,8 +296,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -283,8 +305,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -292,8 +314,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -301,8 +323,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
             scale: 1.0,
             waveTop: '0px',
             waveX: '5.7%',
-            waveY: '0.8%',
-            containerY: '0.4%',
+            waveY: '0%',
+            containerY: '0%',
             objectPosition: 'center 55%',
             shadowMode: 'pure-clean',
           },
@@ -311,7 +333,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
         const currentStrategy = (variant && strategies[variant]) || strategies['home-3']
 
         const waveConfig = {
-          sizeClass: 'w-[45.7%] md:w-[58.7%] h-[70px] md:h-[188px]',
+          sizeClass: 'w-[58.7%] h-[clamp(64px,13vw,188px)]',
           leftClass: 'left-[-14%]',
           clipId: 's4-wave-clip-form4',
         }
@@ -319,18 +341,25 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
         return (
           <>
             {/* ========================================================================= */}
-            {/* FONDO MARINO DE LA SECCIÓN 4 EXACTO COMO EN SECCIÓN 2 (COMPLETO SIN CORTES)*/}
+            {/* FONDO MARINO UNIFICADO EN UNA SOLA CAPA (SIN DUPLICADOS NI CORTES)        */}
             {/* ========================================================================= */}
-            <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+            <div
+              className="absolute left-0 right-0 bottom-0 z-0 pointer-events-none select-none overflow-hidden"
+              style={{
+                top: isSupportedWave ? `-${hLeft}px` : '0px',
+                clipPath: isSupportedWave ? 'url(#s4-sunset-clip)' : undefined,
+                WebkitClipPath: isSupportedWave ? 'url(#s4-sunset-clip)' : undefined,
+              }}
+            >
               <Image
                 src="/images/ai/cta-sunset.webp"
                 alt="Getxo Bela Eskola Comunidad"
                 fill
                 quality={85}
                 sizes="100vw"
-                style={{ 
-                  objectFit: 'cover', 
-                  objectPosition: currentStrategy.objectPosition 
+                style={{
+                  objectFit: 'cover',
+                  objectPosition: currentStrategy.objectPosition,
                 }}
               />
               {/* Capa de degradado azul marino adaptada según shadowMode */}
@@ -373,92 +402,24 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
               )}
             </div>
 
-            {/* ========================================================================= */}
-            {/* OLA CURVA IZQUIERDA HACIA LA SECCIÓN 3 CON LA MISMA ESCALA Y ENCAJE      */}
-            {/* ========================================================================= */}
-            {isSupportedWave && (
-              <div
-                className={`absolute bottom-[100%] ${waveConfig.leftClass} z-20 pointer-events-none select-none overflow-hidden ${waveConfig.sizeClass} s4-top-wave-container ${currentStrategy.shadowMode === 'negative-overlap' ? 'translate-y-[4px]' : ''}`}
-                style={{
-                  clipPath: `url(#${waveConfig.clipId})`,
-                  WebkitClipPath: `url(#${waveConfig.clipId})`,
-                  transform: `translateY(${currentStrategy.containerY})`,
-                }}
-                aria-hidden="true"
-              >
-                <div className="w-full h-full relative overflow-hidden">
-                  {/* Lienzo del mismo ancho que la pantalla y alineado al 100% con la Sección 4 */}
-                  <div 
-                    className="absolute w-[100vw] h-[1000px] pointer-events-none"
-                    style={{
-                      left: '14%', // Contrarresta waveConfig.leftClass (left: -14%) para alinearse con los bordes de pantalla
-                      top: currentStrategy.waveTop,
-                      transform: `scale(${currentStrategy.scale}) translate(${currentStrategy.waveX}, ${currentStrategy.waveY})`,
-                    }}
-                  >
-                    <Image
-                      src="/images/ai/cta-sunset.webp"
-                      alt=""
-                      fill
-                      quality={85}
-                      sizes="100vw"
-                      className="object-cover"
-                      style={{ objectPosition: currentStrategy.objectPosition }}
-                    />
+            {/* La ola izquierda ahora forma parte del fondo marino unificado superior */}
 
-                    {/* Filtro azul en la ola coordinado con shadowMode */}
-                    {currentStrategy.shadowMode === 'no-top-gradient' ? (
-                      <div 
-                        className="absolute inset-0 pointer-events-none"
-                        style={{ 
-                          background: 'linear-gradient(to bottom, rgba(0, 27, 58, 0) 0%, rgba(11, 61, 99, 0.3) 100%)',
-                        }} 
-                      />
-                    ) : currentStrategy.shadowMode === 'flat-tone' ? (
-                      <div 
-                        className="absolute inset-0 pointer-events-none"
-                        style={{ 
-                          background: 'rgba(0, 27, 58, 0.35)',
-                        }} 
-                      />
-                    ) : currentStrategy.shadowMode === 'pure-clean' ? (
-                      <div 
-                        className="absolute inset-0 pointer-events-none"
-                        style={{ 
-                          background: 'transparent',
-                        }} 
-                      />
-                    ) : (
-                      <>
-                        <div 
-                          className="absolute inset-0 pointer-events-none"
-                          style={{ 
-                            background: 'radial-gradient(circle at center, rgba(0, 27, 58, 0.2) 0%, rgba(0, 27, 58, 0.88) 100%)',
-                          }} 
-                        />
-                        <div 
-                          className="absolute inset-0 pointer-events-none"
-                          style={{ 
-                            background: 'linear-gradient(to bottom, rgba(0, 27, 58, 0.35) 0%, rgba(11, 61, 99, 0.6) 50%, rgba(0, 27, 58, 0.8) 100%)',
-                          }} 
-                        />
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Borde / curvatura beige superior como separador entre la imagen y el vídeo superior (fuera del clipPath para que no se recorte) */}
+            {/* SVG unificado (ola izquierda animada + extensión derecha estática) en coordenadas 1:1 */}
             {isSupportedWave && variant && (
               <div
-                className={`absolute bottom-[100%] ${waveConfig.leftClass} z-30 pointer-events-none select-none overflow-visible ${waveConfig.sizeClass}`}
+                className="absolute left-0 w-full z-30 pointer-events-none select-none overflow-visible"
                 style={{
-                  transform: `translateY(${currentStrategy.containerY})`,
+                  top: `-${hLeft}px`,
+                  height: `${hTotal}px`,
                 }}
                 aria-hidden="true"
               >
-                <Section4TopWaveBorder variant={contentVariant || variant} />
+                <Section4TopWaveBorder
+                  variant={contentVariant || variant}
+                  width={containerWidth}
+                  hLeft={hLeft}
+                  hRight={hRight}
+                />
               </div>
             )}
           </>
@@ -466,7 +427,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
       })()}
 
       {/* Prolongación curva de la zona beige de la Sección 3 en el cuadrante superior derecho de la Sección 4 (a la mitad de entrada, limpia sin línea amarilla) */}
-      {variant && <Section3To4CurvedExtension variant={variant} width={isPhone ? '68.3%' : '55.3%'} />}
+      {variant && <Section3To4CurvedExtension variant={variant} width="55.3%" />}
 
 
       <div 

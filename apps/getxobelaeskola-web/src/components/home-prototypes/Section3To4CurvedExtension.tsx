@@ -9,12 +9,11 @@ interface Section3To4CurvedExtensionProps {
   width?: string
 }
 
-export function Section3To4CurvedExtension({ variant, width }: Section3To4CurvedExtensionProps) {
-  // Se renderiza para las variantes home-3 a home-13
-  const isSupported = ['home-3', 'home-4', 'home-5', 'home-6', 'home-7', 'home-8', 'home-9', 'home-10', 'home-11', 'home-12', 'home-13'].includes(variant)
-  if (!isSupported) {
-    return null
-  }
+export function Section3To4CurvedExtension(_props: Section3To4CurvedExtensionProps) {
+  // La geometría de la extensión derecha ahora se renderiza unificada dentro de Section4TopWaveBorder
+  // para garantizar un sistema de coordenadas 1:1 sin costuras ni desalineaciones.
+  return null
+}
 
   // Estrategias de eliminación de la mini-sombra de 3px entre Sección 3 y la curva beige de Sección 4:
   // Home 4: Base original
@@ -28,7 +27,7 @@ export function Section3To4CurvedExtension({ variant, width }: Section3To4Curved
   const isHome7 = variant === 'home-7'
   const isHome8 = ['home-8', 'home-9', 'home-10', 'home-11', 'home-12', 'home-13'].includes(variant)
 
-  const topOffset = isHome6 ? '-3px' : isHome8 ? '-4px' : '0px'
+  const topOffset = '0px'
   const dropShadowClass = (isHome5 || isHome7 || isHome8) ? '' : 'drop-shadow-[0_8px_18px_rgba(0,18,38,0.18)]'
 
   return (
@@ -43,7 +42,7 @@ export function Section3To4CurvedExtension({ variant, width }: Section3To4Curved
       {/* ========================================================================= */}
       {/* CURVA BEIGE SUPERIOR DERECHA (SECCIÓN 4 PROLONGANDO SECCIÓN 3)            */}
       {/* ========================================================================= */}
-      <div className="w-full relative h-[60px] md:h-[150px]">
+      <div className="w-full relative h-[clamp(52px,10.5vw,150px)]">
         <svg
           viewBox="0 0 600 150"
           preserveAspectRatio="none"
