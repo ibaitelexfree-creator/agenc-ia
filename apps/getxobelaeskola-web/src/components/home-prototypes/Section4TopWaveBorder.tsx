@@ -25,11 +25,11 @@ export function Section4TopWaveBorder({
   const hTotal = hLeft + hRight
   const lx = (x: number) => ((-0.14 + x * 0.587) * width).toFixed(2)
   const ly = (y: number) => (y * hLeft).toFixed(2)
-  const rx = (x: number) => ((0.447 + (x / 600) * 0.553) * width).toFixed(2)
+  const rx = (x: number) => ((0.451 + (x / 600) * 0.549) * width).toFixed(2)
   const ry = (y: number) => (hLeft + (y / 150) * hRight).toFixed(2)
 
   const dotX = ((0.447 + 0.004) * width).toFixed(2)
-  const dotY = (Number(ry(16)) - 0.18 * hTotal).toFixed(2)
+  const dotY = ry(0)
 
   // Ganador Home 1 / home-12: animación 5.2s con punto de unión fijo en el punto rojo
   const pathA = `M ${lx(0)},${ly(0.290)} C ${lx(0.28)},${ly(-0.030)} ${lx(0.52)},${ly(0.528)} ${lx(0.75)},${ly(0.235)} C ${lx(0.88)},${ly(0.128)} ${lx(0.95)},${ly(0.654)} ${dotX},${dotY} L ${dotX},${dotY} C ${lx(0.95)},${ly(0.754)} ${lx(0.88)},${ly(0.365)} ${lx(0.75)},${ly(0.463)} C ${lx(0.52)},${ly(0.702)} ${lx(0.28)},${ly(0.207)} ${lx(0)},${ly(0.500)} Z`
@@ -37,7 +37,7 @@ export function Section4TopWaveBorder({
   const pathC = `M ${lx(0)},${ly(0.290)} C ${lx(0.28)},${ly(0.159)} ${lx(0.52)},${ly(0.339)} ${lx(0.75)},${ly(0.325)} C ${lx(0.88)},${ly(0.281)} ${lx(0.95)},${ly(0.555)} ${dotX},${dotY} L ${dotX},${dotY} C ${lx(0.95)},${ly(0.681)} ${lx(0.88)},${ly(0.464)} ${lx(0.75)},${ly(0.517)} C ${lx(0.52)},${ly(0.576)} ${lx(0.28)},${ly(0.342)} ${lx(0)},${ly(0.500)} Z`
   const duration = '5.2s'
 
-  const rightStaticPath = `M ${rx(0)},0 L ${rx(0)},${ry(0)} C ${rx(25)},${ry(58)} ${rx(105)},${ry(112)} ${rx(230)},${ry(92)} C ${rx(330)},${ry(72)} ${rx(450)},${ry(118)} ${rx(600)},${ry(54)} L ${rx(600)},0 Z`
+  const rightStaticPath = `M ${rx(0)},0 L ${rx(0)},${dotY} C ${rx(25)},${ry(58)} ${rx(105)},${ry(112)} ${rx(230)},${ry(92)} C ${rx(330)},${ry(72)} ${rx(450)},${ry(118)} ${rx(600)},${ry(54)} L ${rx(600)},0 Z`
 
   return (
     <div className="w-full h-full pointer-events-none select-none overflow-visible" aria-hidden="true">
@@ -46,17 +46,7 @@ export function Section4TopWaveBorder({
         preserveAspectRatio="none"
         className="w-full h-full block overflow-visible"
       >
-        <path d={pathB} fill="#F6F2EC">
-          <animate
-            attributeName="d"
-            dur={duration}
-            repeatCount="indefinite"
-            values={`${pathB};${pathA};${pathC};${pathB}`}
-            keyTimes="0;0.35;0.7;1"
-            calcMode="spline"
-            keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
-          />
-        </path>
+        <path d={pathB} fill="#F6F2EC" />
         <path d={rightStaticPath} fill="#F6F2EC" />
       </svg>
     </div>
