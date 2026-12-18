@@ -101,7 +101,6 @@ export function ParchmentWrapper({
               src="/images/parchment/pergamino-superior.webp"
               alt="Pergamino náutico superior"
               fill
-              priority
               sizes="100vw"
               className="object-fill pointer-events-none"
             />
@@ -217,7 +216,6 @@ export function ParchmentWrapper({
               src="/images/parchment/pergamino-inferior.webp"
               alt="Pergamino náutico inferior"
               fill
-              priority
               sizes="100vw"
               className="object-fill pointer-events-none"
             />

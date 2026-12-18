@@ -18,10 +18,30 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
   const [mounted, setMounted] = useState(false)
   const modalRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false)
 
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  // Defer video source loading until near viewport
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || shouldLoadVideo) return
+
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadVideo(true)
+          loadObserver.disconnect()
+        }
+      },
+      { rootMargin: '250px', threshold: 0.01 }
+    )
+    loadObserver.observe(video)
+
+    return () => loadObserver.disconnect()
+  }, [shouldLoadVideo])
 
   // Auto-play and keep playing video with iOS/Android mobile fallback
   useEffect(() => {
@@ -36,8 +56,10 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
     video.setAttribute('autoplay', '')
     video.setAttribute('loop', '')
 
+    if (!shouldLoadVideo) return
+
     const playVideo = () => {
-      if (video) {
+      if (video && video.paused) {
         const promise = video.play()
         if (promise !== undefined) {
           promise.catch(() => {})
@@ -45,22 +67,39 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
       }
     }
 
+    video.load()
     playVideo()
 
-    const handleTouch = () => {
+    const handleInteraction = () => {
       playVideo()
-      window.removeEventListener('touchstart', handleTouch)
-      window.removeEventListener('scroll', handleTouch)
     }
 
-    window.addEventListener('touchstart', handleTouch, { passive: true })
-    window.addEventListener('scroll', handleTouch, { passive: true })
+    const handlePlaying = () => {
+      window.removeEventListener('touchstart', handleInteraction)
+      window.removeEventListener('scroll', handleInteraction)
+    }
+
+    video.addEventListener('playing', handlePlaying)
+    window.addEventListener('touchstart', handleInteraction, { passive: true })
+    window.addEventListener('scroll', handleInteraction, { passive: true })
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          playVideo()
+        }
+      },
+      { threshold: 0.1 }
+    )
+    observer.observe(video)
 
     return () => {
-      window.removeEventListener('touchstart', handleTouch)
-      window.removeEventListener('scroll', handleTouch)
+      observer.disconnect()
+      video.removeEventListener('playing', handlePlaying)
+      window.removeEventListener('touchstart', handleInteraction)
+      window.removeEventListener('scroll', handleInteraction)
     }
-  }, [])
+  }, [shouldLoadVideo])
 
   useScrollLock(modalRef, isModalOpen)
 
@@ -101,7 +140,12 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
       { xPct: 0.74, yPct: 0.23, radius: 65 },
     ]
 
-    let animFrame: number
+    const reducedMotionQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null
+
+    let animFrame: number | null = null
+    let isVisible = false
     let targetOffsets = [
       { x: 0, y: 0 },
       { x: 0, y: 0 },
@@ -114,8 +158,44 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
       { x: 0, y: 0 },
       { x: 0, y: 0 },
     ]
+    const velocities = [
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+    ]
+    const smoothedTargets = [
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+    ]
+
+    const hasPendingMotion = () =>
+      targetOffsets.some((t, i) =>
+        Math.abs(t.x) > 0.01 ||
+        Math.abs(t.y) > 0.01 ||
+        Math.abs(currentOffsets[i].x) > 0.05 ||
+        Math.abs(currentOffsets[i].y) > 0.05 ||
+        Math.abs(velocities[i].x) > 0.01 ||
+        Math.abs(velocities[i].y) > 0.01
+      )
+
+    const stopLoop = () => {
+      if (animFrame !== null) {
+        cancelAnimationFrame(animFrame)
+        animFrame = null
+      }
+    }
+
+    const startLoop = () => {
+      if (animFrame !== null) return
+      if (!isVisible || document.hidden || reducedMotionQuery?.matches) return
+      animFrame = requestAnimationFrame(updatePhysics)
+    }
 
     const handlePointerMove = (clientX: number, clientY: number) => {
+      if (reducedMotionQuery?.matches) return
       const section = sectionRef.current
       if (!section) return
 
@@ -137,6 +217,7 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
           { x: 0, y: 0 },
           { x: 0, y: 0 },
         ]
+        if (hasPendingMotion()) startLoop()
         return
       }
 
@@ -163,6 +244,10 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
         }
         return { x: 0, y: 0 }
       })
+
+      if (hasPendingMotion()) {
+        startLoop()
+      }
     }
 
     const onMouseMove = (e: MouseEvent) => {
@@ -182,24 +267,20 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
         { x: 0, y: 0 },
         { x: 0, y: 0 },
       ]
+      if (hasPendingMotion()) {
+        startLoop()
+      }
     }
-
-    const velocities = [
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-    ]
-    const smoothedTargets = [
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-      { x: 0, y: 0 },
-    ]
 
     // Bucle de física con resorte amortiguado y fluido viscoso (repulsión gradual y suave)
     const updatePhysics = () => {
+      if (!isVisible || document.hidden || reducedMotionQuery?.matches) {
+        animFrame = null
+        return
+      }
+
       let changed = false
+      let anyTargetNonZero = false
       const stiffness = 0.038 // Muelle más suave y gradual
       const damping = 0.88   // Mayor viscosidad / amortiguación para un movimiento suave sin brusquedad
 
@@ -207,6 +288,10 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
         const rawTarget = targetOffsets[i]
         const smoothTarget = smoothedTargets[i]
         const vel = velocities[i]
+
+        if (Math.abs(rawTarget.x) > 0.01 || Math.abs(rawTarget.y) > 0.01) {
+          anyTargetNonZero = true
+        }
 
         // Suavizar la entrada del objetivo para que la aceleración sea lenta y progresiva
         smoothTarget.x += (rawTarget.x - smoothTarget.x) * 0.08
@@ -234,18 +319,46 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
         currentOffsets = newOffsets
         setBubbleOffsets([...newOffsets])
       }
-      animFrame = requestAnimationFrame(updatePhysics)
+
+      if (changed || anyTargetNonZero) {
+        animFrame = requestAnimationFrame(updatePhysics)
+      } else {
+        animFrame = null
+      }
+    }
+
+    const syncVisibility = () => {
+      if (!isVisible || document.hidden || reducedMotionQuery?.matches) {
+        stopLoop()
+      } else if (hasPendingMotion()) {
+        startLoop()
+      }
     }
 
     const sectionEl = sectionRef.current
+    let observer: IntersectionObserver | null = null
     if (sectionEl) {
       sectionEl.addEventListener('mousemove', onMouseMove, { passive: true })
       sectionEl.addEventListener('touchmove', onTouchMove, { passive: true })
       sectionEl.addEventListener('mouseleave', onPointerLeave)
       sectionEl.addEventListener('touchend', onPointerLeave)
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(
+          ([entry]) => {
+            isVisible = Boolean(entry?.isIntersecting)
+            syncVisibility()
+          },
+          { threshold: 0.01 }
+        )
+        observer.observe(sectionEl)
+      } else {
+        isVisible = true
+      }
     }
 
-    animFrame = requestAnimationFrame(updatePhysics)
+    document.addEventListener('visibilitychange', syncVisibility)
+    reducedMotionQuery?.addEventListener?.('change', syncVisibility)
 
     return () => {
       if (sectionEl) {
@@ -254,7 +367,10 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
         sectionEl.removeEventListener('mouseleave', onPointerLeave)
         sectionEl.removeEventListener('touchend', onPointerLeave)
       }
-      cancelAnimationFrame(animFrame)
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', syncVisibility)
+      reducedMotionQuery?.removeEventListener?.('change', syncVisibility)
+      stopLoop()
     }
   }, [variant])
 
@@ -310,6 +426,8 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-[#0D2137]">
             <video
               ref={videoRef}
+              src="/videos/sea-video-s2.mp4"
+              poster="/videos/sea-video-s2-poster.webp"
               autoPlay
               loop
               muted
@@ -317,14 +435,14 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
               preload="auto"
               onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
-            >
-              <source src="/videos/sea-video-s2.mp4" type="video/mp4" />
-            </video>
+            />
           </div>
         ) : (
           <div className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[75%] h-[48vh] lg:h-full z-0 overflow-hidden bg-[#0D2137]">
             <video
               ref={videoRef}
+              src="/videos/sea-video-s2.mp4"
+              poster="/videos/sea-video-s2-poster.webp"
               autoPlay
               loop
               muted
@@ -332,9 +450,7 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
               preload="auto"
               onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
-            >
-              <source src="/videos/sea-video-s2.mp4" type="video/mp4" />
-            </video>
+            />
             <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-transparent via-[#0D2137]/10 to-[#0D2137]/35 pointer-events-none" />
           </div>
         )}
@@ -588,18 +704,23 @@ sentir el mar y disfrutar en equipo.`}
                 {/* Contenido del modal */}
                 <div style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                   <h3 style={{ fontSize: '1.75rem', fontFamily: 'serif', fontWeight: 'bold', color: '#FAF8F5', lineHeight: 1.2 }}>
-                    {_t('modal_title')}
+                    {_t.has('modal_title') ? _t('modal_title') : _t('eyebrow')}
                   </h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', color: '#FAF8F5', opacity: 0.85, lineHeight: 1.6 }}>
                     <p>
-                      {_t('modal_desc1')}
+                      {_t.has('modal_desc1') ? _t('modal_desc1') : _t('modal_p1')}
                     </p>
                     <p>
-                      {_t('modal_desc2')}
+                      {_t.has('modal_desc2') ? _t('modal_desc2') : _t('modal_p2')}
                     </p>
                     <p>
-                      {_t('modal_desc3')}
+                      {_t.has('modal_desc3') ? _t('modal_desc3') : _t('modal_p3')}
                     </p>
+                    {!_t.has('modal_desc1') && _t.has('modal_p4') && (
+                      <p>
+                        {_t('modal_p4')}
+                      </p>
+                    )}
                   </div>
                 </div>
               </motion.div>

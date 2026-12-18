@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import dynamic from 'next/dynamic';
+import FullIntlLayout from '@/components/providers/FullIntlLayout';
 
 const AcademyFeedbackProvider = dynamic(() => import('@/components/academy/AcademyFeedbackProvider'), { ssr: false });
 const PushNotificationInitializer = dynamic(() => import('@/components/academy/notifications/PushNotificationInitializer'), { ssr: false });
@@ -30,10 +31,12 @@ export default async function StudentLayout({
     }
 
     return (
-        <AcademyFeedbackProvider>
-            <PushNotificationInitializer />
-            <OfflineSyncProvider />
-            {children}
-        </AcademyFeedbackProvider>
+        <FullIntlLayout locale={locale}>
+            <AcademyFeedbackProvider>
+                <PushNotificationInitializer />
+                <OfflineSyncProvider />
+                {children}
+            </AcademyFeedbackProvider>
+        </FullIntlLayout>
     );
 }

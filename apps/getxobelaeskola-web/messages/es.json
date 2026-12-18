@@ -264,6 +264,15 @@
       "v3_desc": "Aquí la técnica y el cuidado van juntas, porque entendemos que aprender a navegar es también aprender a confiar."
     },
     "team_section_title": "El Equipo",
+    "team_section_summary": "Un equipo que combina experiencia técnica, sensibilidad social y pasión por la mar. Coordinamos y navegamos acompañándote con calma y cercanía. Aquí la técnica y el cuidado van juntas: aprender es también confiar.",
+    "team_expand_btn": "Conocer al equipo",
+    "team_collapse_btn": "Ver menos",
+    "team_expanded": {
+      "title": "EL EQUIPO",
+      "p1": "Nuestro equipo está formado por personas técnicas con sensibilidad social, apasionadas por la enseñanza y por la mar. Al frente, Angharad y Urko coordinan la eskola y la operativa diaria, mientras ejercen también como técnicas deportivas: acompañan grupos, navegan con las participantes y participan activamente en la actividad diaria en el agua.",
+      "p2": "Junto a ellas y ellos, contamos con monitoras y técnicos especializados: responsables de mantenimiento y windsurf, entrenadores de Optimist, Laser/420 y J80, así como personal de apoyo para la limpieza y el cuidado de los espacios. Todas comparten una metodología cercana, tranquila y basada en el acompañamiento personal.",
+      "p3": "La eskola funciona con una relación sencilla y humana: las monitoras escuchan, observan cada ritmo, acompañan miedos y fomentan la autonomía; el equipo comparte decisiones y la voz de las socias forma parte de la vida del proyecto. Aquí la técnica y el cuidado van juntas, porque aprender a navegar es también aprender a confiar."
+    },
     "team": {
       "member1_name": "Angharad y Urko",
       "member1_role": "Coordinación",
@@ -1495,46 +1504,118 @@
   },
   "guarda_material": {
     "hero": {
-      "eyebrow": "SERVICIO",
+      "eyebrow": "PAÑOL Y EXPLANADA · PUERTO DEPORTIVO DE GETXO",
       "title_line1": "Guarda tu",
       "title_line2": "material",
       "title_line3": "deportivo",
-      "subtitle": "Sin transportes. Sin esperas.\nSolo llegar y navegar."
+      "subtitle": "Sin transportes. Sin esperas.\nLlega al puerto, prepárate en minutos y sal directo al Abra.",
+      "cta_rates": "Ver tarifas",
+      "cta_contact": "Consultar plaza",
+      "badge_access": "Acceso 24/7",
+      "badge_ramp": "Rampa directa al mar"
     },
     "value_props": {
-      "eyebrow": "¿QUÉ INCLUYE?",
-      "storage_title": "Guarda tu embarcación",
-      "storage_desc": "Vela ligera, windsurf o piragua. Siempre en su sitio, siempre lista.",
-      "access_title": "Acceso libre · 24/7",
-      "access_desc": "Cualquier día, a cualquier hora. Sin pedir permiso cada vez.",
-      "facilities_title": "Todo incluido",
-      "facilities_desc": "Rampa, vestuarios y aulas. El precio no esconde sorpresas."
+      "eyebrow": "¿QUÉ INCLUYE EL SERVICIO?",
+      "title": "Todo listo a pie de rampa",
+      "subtitle": "Instalaciones pensadas para que disfrutes del mar sin cargar con tu embarcación en cada salida.",
+      "storage_title": "Espacio reservado",
+      "storage_desc": "Zona dedicada en pañol y explanada para veleros ligeros, tablas de windsurf y piraguas.",
+      "access_title": "Acceso libre 24/7",
+      "access_desc": "Entra y sal cualquier día del año, sin horarios ni avisos previos.",
+      "facilities_title": "Rampa y vestuarios",
+      "facilities_desc": "Uso directo de la rampa, manguera de endulzado, vestuarios con duchas y aulas.",
+      "security_title": "Recinto vigilado",
+      "security_desc": "Almacenamiento controlado dentro del Puerto Deportivo de Getxo."
     },
     "carousel": {
-      "eyebrow": "MATERIAL ACEPTADO",
+      "eyebrow": "CATEGORÍAS DE MATERIAL",
       "title": "Tu embarcación,\nen buenas manos.",
-      "vela_title": "Vela Ligera",
-      "vela_desc": "Optimist, Laser, Pico... Tu barco guarda aquí su sueño hasta la próxima salida.",
-      "windsurf_title": "Windsurf",
-      "windsurf_desc": "Tablas y mástiles almacenados con cuidado. Llega y monta en minutos.",
-      "piragua_title": "Piragua / Kayak",
-      "piragua_desc": "Desde el kayak de travesía al surf-ski. El Abra te espera, sin excusas."
+      "subtitle": "Cuatro modalidades de guarda adaptadas al tamaño y tipo de tu equipo náutico.",
+      "select_label": "Explorar modalidad",
+      "included_label": "Acceso 24/7 · Rampa y vestuarios incluidos",
+      "items": {
+        "velero": {
+          "title": "Velero de vela ligera",
+          "tag": "Explanada exterior",
+          "price_badge": "50 €/mes",
+          "summary": "Optimist, Laser / ILCA, 420, Raquero o embarcaciones ligeras sobre carro de varada.",
+          "specs": "Plaza asignada en explanada junto a la rampa de lanzamiento."
+        },
+        "windsurf": {
+          "title": "Tabla de windsurf",
+          "tag": "Pañol cubierto · Tarifa anual",
+          "price_badge": "300 €/año",
+          "summary": "Estantería específica para tabla, botavara, velas y mástil protegidos.",
+          "specs": "Montaje rápido a pocos metros de la zona de agua."
+        },
+        "piragua_normal": {
+          "title": "Piragua de tamaño normal",
+          "tag": "Rack individual",
+          "price_badge": "25 €/mes",
+          "summary": "Kayak individual de recreo o travesía ligera con espacio para pala y chaleco.",
+          "specs": "Almacenamiento horizontal de fácil carga y bajada directa al pantalán."
+        },
+        "piragua_grande": {
+          "title": "Piragua de tamaño grande",
+          "tag": "Rack doble / travesía larga",
+          "price_badge": "30 €/mes",
+          "summary": "Kayak doble, surf-ski largo o piragua de gran eslora.",
+          "specs": "Anclaje reforzado con amplio margen de maniobra hasta la rampa."
+        }
+      }
     },
     "pricing": {
-      "eyebrow": "TARIFA",
-      "amount": "50",
-      "period": "mes",
+      "eyebrow": "TARIFAS TRANSPARENTES",
+      "title": "Elige la modalidad para tu material",
+      "subtitle": "Precios claros sin permanencia mínima. Todas las tarifas incluyen acceso 24/7, rampa y vestuarios.",
       "currency": "€",
-      "item1": "Espacio para tu material",
-      "item2": "Acceso libre 24/7",
-      "item3": "Uso de la rampa",
-      "item4": "Vestuarios y aulas",
-      "cta": "Consultar disponibilidad",
-      "note": "Sin permanencia mínima · Consúltanos sin compromiso"
+      "cta": "Reservar o consultar plaza",
+      "note": "Sin permanencia mínima · Plazas sujetas a disponibilidad en el Puerto Deportivo de Getxo",
+      "included_heading": "Incluido en todas las tarifas:",
+      "item1": "Espacio asignado para tu material",
+      "item2": "Acceso libre 24/7 todo el año",
+      "item3": "Uso de rampa y pantalán propios",
+      "item4": "Vestuarios, duchas y endulzado",
+      "plans": {
+        "velero": {
+          "name": "Velero de vela ligera",
+          "amount": "50",
+          "period": "mes",
+          "price_label": "50 €/mes",
+          "badge": "Explanada",
+          "detail": "Plaza para vela ligera sobre carro de varada con salida inmediata."
+        },
+        "windsurf": {
+          "name": "Tabla de windsurf",
+          "amount": "300",
+          "period": "año",
+          "price_label": "300 €/año",
+          "badge": "Tarifa anual",
+          "detail": "Guarda completa en pañol cubierto durante todo el año."
+        },
+        "piragua_normal": {
+          "name": "Piragua de tamaño normal",
+          "amount": "25",
+          "period": "mes",
+          "price_label": "25 €/mes",
+          "badge": "Individual",
+          "detail": "Para kayaks individuales estándar con acceso cómodo."
+        },
+        "piragua_grande": {
+          "name": "Piragua de tamaño grande",
+          "amount": "30",
+          "period": "mes",
+          "price_label": "30 €/mes",
+          "badge": "Gran eslora",
+          "detail": "Para piraguas dobles, surf-ski o embarcaciones de mayor longitud."
+        }
+      }
     },
     "closing": {
+      "eyebrow": "PUERTO DEPORTIVO DE GETXO",
       "phrase": "Llega. Prepara. Navega.",
-      "btn": "Escríbenos →"
+      "subtitle": "Escríbenos para confirmar disponibilidad para tu velero, tabla de windsurf o piragua.",
+      "btn": "Contactar con la Eskola"
     }
   },
   "celebra_dia": {
@@ -1688,7 +1769,11 @@
       "escenario_title": "Elige tu escenario",
       "escenario_text": "Abra interior: aguas protegidas para aprender y relajarse. Abra exterior: mar abierto y emocionante. Puedes empezar en uno y explorar el otro cuando quieras.",
       "compania_title": "Elige tu compañía",
-      "compania_text": "Veleros pequeños para 2–6 personas, muy activos y maniobrable. O cruceros para hasta 8 personas, ideales para dinámicas de equipo y grupos que quieran navegarlo juntos."
+      "compania_text": "Veleros pequeños para 2–6 personas, muy activos y maniobrable. O cruceros para hasta 8 personas, ideales para dinámicas de equipo y grupos que quieran navegarlo juntos.",
+      "embarcacion_title": "Elige tu embarcación",
+      "embarcacion_text": "Veleros pequeños y ágiles para 1-2 personas. O cruceros para hasta 6 personas, ofreciendo una navegación emocionante donde el trabajo en equipo y la aventura van de la mano.",
+      "autonomia_title": "Aprende, mejora y gana autonomía",
+      "autonomia_text": "En la vela nunca dejas de aprender: desde descubrir cómo funciona el viento hasta dominar las maniobras, tomar decisiones y patronear tu propio barco."
     },
     "history_eyebrow": "nuestra historia",
     "history_p1": "La vela no es un deporte exclusivamente adrenalínico ni algo reservado para quienes buscan emociones fuertes. También puede ser una práctica suave, meditativa y profundamente relajante.",
@@ -1697,6 +1782,7 @@
     "history_p3": "En Euskal Herria hemos tenido históricamente una relación profunda con la mar. Nuestros pueblos crecieron gracias a ella. Nuestros ancestros pescaban en pequeños veleros de madera, competían por llegar antes a puerto y vender su pescado al mejor precio.",
     "history_p3_highlight": "relación profunda con la mar.",
     "history_p4": "La vela forma parte de nuestra memoria colectiva, aunque a veces la hayamos olvidado. Hoy podemos recuperar esa relación desde lugares muy diferentes, cada una a su manera y según lo que busca en cada momento.",
+    "leer_mas": "LEER MÁS",
     "selector_eyebrow": "elige tu manera",
     "selector_title": "¿Cómo quieres navegar hoy?",
     "selector_calma": "Calma",
@@ -1918,7 +2004,10 @@
         "Funcionamiento de las velas y barco",
         "Meteorología y lectura de la mar",
         "Seguridad a bordo · Flota J80"
-      ]
+      ],
+      "subtitle": "Iniciación",
+      "duration": "3 días",
+      "min_age": "+ de 15 años"
     },
     "entrenamientos-adultas": {
       "name": "Eq. Entren. Adulto",
@@ -1929,7 +2018,10 @@
         "Autonomía y trabajo en equipo",
         "Navegación en diversas condiciones",
         "Puesta a punto y maniobra"
-      ]
+      ],
+      "subtitle": "Equipo de Entrenamiento",
+      "price_text": "100 € / mes",
+      "min_age": "+ de 16 años"
     },
     "crucero-perfeccionamiento": {
       "name": "Crucero perfeccionamiento",
@@ -1940,7 +2032,10 @@
         "Control y gobierno del barco",
         "Maniobras avanzadas",
         "Lectura de viento y mar"
-      ]
+      ],
+      "subtitle": "Avanzado",
+      "duration": "2 días",
+      "min_age": "+ de 16 años"
     },
     "crucero-gennaker": {
       "name": "Gennaker",
@@ -1951,7 +2046,11 @@
         "Rumbos portantes y ángulos de viento",
         "Seguridad y coordinación en equipo",
         "Dinámica en velero J80"
-      ]
+      ],
+      "subtitle": "Avanzado",
+      "price_text": "140 € / 2 días",
+      "duration": "2 días",
+      "min_age": "+ de 16 años"
     },
     "vela-ligera-iniciacion": {
       "name": "Iniciación",
@@ -1962,7 +2061,11 @@
         "Equilibrio y dinámica con el viento",
         "Aparejo y maniobras básicas",
         "Monitores especializados"
-      ]
+      ],
+      "subtitle": "Iniciación",
+      "price_text": "180 € / 3 días",
+      "duration": "3 días",
+      "min_age": "+ de 15 años"
     },
     "entrenamientos-infantiles-continuos": {
       "name": "Eq. Entren. Infantiles",
@@ -1973,7 +2076,10 @@
         "Seguimiento pedagógico y técnico",
         "Progresión en Optimist y flota ligera",
         "Comunidad y deporte formativo"
-      ]
+      ],
+      "subtitle": "Equipo de Entrenamiento",
+      "price_text": "100 € / mes",
+      "min_age": "5 a 12/15 años"
     },
     "entrenamientos-continuos-jovenes": {
       "name": "Eq. Entren. Jóvenes",
@@ -1983,7 +2089,10 @@
         "Perfeccionamiento técnico en flota",
         "Autonomía y toma de decisiones",
         "Navegación deportiva y regatas formativas"
-      ]
+      ],
+      "subtitle": "Equipo de Entrenamiento",
+      "price_text": "100 € / mes",
+      "min_age": "+12/15 años"
     },
     "vela-ligera-avanzado": {
       "name": "Avanzado",
@@ -1994,7 +2103,11 @@
         "Autonomía total a bordo",
         "Táctica de rumbos y trimado fino",
         "Lectura de rachas y corrientes"
-      ]
+      ],
+      "subtitle": "Avanzado",
+      "price_text": "140 € / 2 días",
+      "duration": "2 días",
+      "min_age": "+ de 16 años"
     },
     "udalekuak-campamentos": {
       "name": "Udaleku",
@@ -2005,7 +2118,11 @@
         "Vela, paddle surf, kayak y juegos",
         "Monitores titulados y ratio reducida",
         "Experiencias de vida en el mar"
-      ]
+      ],
+      "subtitle": "Campamentos de vela",
+      "price_text": "130 € / sem",
+      "duration": "Semanal",
+      "min_age": "+3 años"
     },
     "windsurf-iniciacion-perfeccionamiento": {
       "name": "Iniciación",
@@ -2014,7 +2131,11 @@
         "Windsurf: Iniciación y perfeccionamiento",
         "2,5h de duración",
         "Tabla, vela, neopreno y chaleco incluidos"
-      ]
+      ],
+      "subtitle": "Iniciación Windsurf",
+      "price_text": "150 €",
+      "duration": "2,5h",
+      "min_age": "+ de 15 años"
     },
     "mantenimiento-embarcaciones": {
       "name": "Mantenimiento",
@@ -2024,7 +2145,8 @@
         "Casco, fibra, antifouling y gelcoat",
         "Acastillaje, jarcia y cabuyería",
         "Motor y electricidad básica"
-      ]
+      ],
+      "subtitle": "Mantenimiento de embarcaciones"
     },
     "costura-reparacion-velas": {
       "name": "Velas",
@@ -2034,7 +2156,8 @@
         "Puntadas marineras y uso de máquina",
         "Reparación de desgarros y refuerzos",
         "Cuidado y mantenimiento de tejidos náuticos"
-      ]
+      ],
+      "subtitle": "Costura y reparación de velas"
     }
   },
   "rentals_data": {
@@ -2440,23 +2563,43 @@
       "act_01_title": "Navegación en Velero",
       "act_01_subtitle": "Bautismo de vela",
       "act_01_desc": "Salida al mar con instructoras/es titulados. Aprenden cómo funciona un barco, rumbos, maniobras básicas y normas de seguridad, reforzando la autoestima y la toma de decisiones.",
-      "act_01_tags": ["Autonomía", "Seguridad", "Trabajo en equipo"],
+      "act_01_tags": [
+        "Autonomía",
+        "Seguridad",
+        "Trabajo en equipo"
+      ],
       "act_02_title": "Big SUP",
       "act_02_subtitle": "Tabla gigante colectiva",
       "act_02_desc": "Unos 10 alumnos reman de forma coordinada. Se trabajan el equilibrio, la cooperación real y la escucha activa en una actividad muy participativa.",
-      "act_02_tags": ["Coordinación", "Cooperación", "Escucha activa"],
+      "act_02_tags": [
+        "Coordinación",
+        "Cooperación",
+        "Escucha activa"
+      ],
       "act_03_title": "Taller Antártida",
       "act_03_subtitle": "Ciencia y conciencia",
       "act_03_desc": "A través del documental de la travesía a la Antártida, el alumnado descubre el ecosistema polar, la fauna marina y los efectos del cambio climático.",
-      "act_03_tags": ["Medio ambiente", "Ciencia", "Cambio climático"],
+      "act_03_tags": [
+        "Medio ambiente",
+        "Ciencia",
+        "Cambio climático"
+      ],
       "act_04_title": "Taller de Nudos",
       "act_04_subtitle": "Cabuyería marinera",
       "act_04_desc": "Aprendizaje práctico de los nudos esenciales de navegación (as de guía, ballestrinque, ocho...), comprendiendo su utilidad, resistencia y tradición marinera.",
-      "act_04_tags": ["Destreza", "Tradición", "Habilidades prácticas"],
+      "act_04_tags": [
+        "Destreza",
+        "Tradición",
+        "Habilidades prácticas"
+      ],
       "act_05_title": "Visita a Bordo de un Velero",
       "act_05_subtitle": "Exploración náutica",
       "act_05_desc": "Visita guiada por el interior y cubierta de un barco de vela de crucero para conocer su habitabilidad, instrumentación, maniobra y cómo es la vida a bordo.",
-      "act_05_tags": ["Curiosidad", "Cultura marítima", "Espacio y vida a bordo"],
+      "act_05_tags": [
+        "Curiosidad",
+        "Cultura marítima",
+        "Espacio y vida a bordo"
+      ],
       "flex_badge": "DISEÑO A MEDIDA DE TU CENTRO",
       "flex_title": "Estructura flexible según edades, preferencias o meteorología",
       "flex_desc": "Podéis elegir libremente las actividades que mejor encajen con vuestro proyecto pedagógico. Además, adaptamos la jornada a los diferentes ciclos escolares y contamos siempre con alternativas en tierra si las condiciones del mar así lo aconsejan.",

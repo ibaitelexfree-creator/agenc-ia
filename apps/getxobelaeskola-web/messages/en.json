@@ -1444,46 +1444,118 @@
   },
   "guarda_material": {
     "hero": {
-      "eyebrow": "SERVICE",
+      "eyebrow": "BOAT SHED & APRON · GETXO MARINA",
       "title_line1": "Store your",
       "title_line2": "sports",
       "title_line3": "equipment",
-      "subtitle": "No transport. No waiting.\nJust arrive and sail."
+      "subtitle": "No transport. No waiting.\nArrive at the marina, rig up in minutes and head straight out to El Abra.",
+      "cta_rates": "View rates",
+      "cta_contact": "Check availability",
+      "badge_access": "24/7 access",
+      "badge_ramp": "Direct slipway access"
     },
     "value_props": {
-      "eyebrow": "WHAT'S INCLUDED?",
-      "storage_title": "Store your vessel",
-      "storage_desc": "Dinghy sailing, windsurf or kayak. Always in its place, always ready.",
-      "access_title": "Free access · 24/7",
-      "access_desc": "Any day, at any time. Without asking for permission each time.",
-      "facilities_title": "All-inclusive",
-      "facilities_desc": "Ramp, changing rooms and classrooms. The price hides no surprises."
+      "eyebrow": "WHAT IS INCLUDED?",
+      "title": "Everything ready right by the slipway",
+      "subtitle": "Facilities designed so you can enjoy the sea without hauling your boat on every outing.",
+      "storage_title": "Reserved berth",
+      "storage_desc": "Dedicated space in the boat shed and apron for dinghies, windsurf boards and kayaks.",
+      "access_title": "Free 24/7 access",
+      "access_desc": "Come and go any day of the year, with no set hours or prior notice.",
+      "facilities_title": "Slipway and changing rooms",
+      "facilities_desc": "Direct use of the slipway, freshwater rinse hose, changing rooms with showers and classrooms.",
+      "security_title": "Guarded enclosure",
+      "security_desc": "Controlled storage inside the Getxo Marina facilities."
     },
     "carousel": {
-      "eyebrow": "ACCEPTED EQUIPMENT",
+      "eyebrow": "EQUIPMENT CATEGORIES",
       "title": "Your boat,\nin good hands.",
-      "vela_title": "Dinghy Sailing",
-      "vela_desc": "Optimist, Laser, Pico... Your boat rests here until the next trip.",
-      "windsurf_title": "Windsurf",
-      "windsurf_desc": "Boards and masts stored with care. Arrive and rig up in minutes.",
-      "piragua_title": "Kayak / Canoe",
-      "piragua_desc": "From touring kayaks to surf-skis. The Abra awaits you, no excuses."
+      "subtitle": "Four storage options tailored to the size and type of your nautical gear.",
+      "select_label": "Explore option",
+      "included_label": "24/7 access · Slipway and changing rooms included",
+      "items": {
+        "velero": {
+          "title": "Dinghy sailboat",
+          "tag": "Outdoor boat park",
+          "price_badge": "50 €/month",
+          "summary": "Optimist, Laser / ILCA, 420, Raquero or light sailboats on a launching trolley.",
+          "specs": "Assigned berth on the boat park apron right beside the launching slipway."
+        },
+        "windsurf": {
+          "title": "Windsurf board",
+          "tag": "Covered shed · Annual rate",
+          "price_badge": "300 €/year",
+          "summary": "Dedicated racking for board, boom, sails and mast stored under cover.",
+          "specs": "Quick rigging just a few metres from the water entry zone."
+        },
+        "piragua_normal": {
+          "title": "Standard-size kayak",
+          "tag": "Single rack",
+          "price_badge": "25 €/month",
+          "summary": "Single recreational or light touring kayak with room for paddle and buoyancy aid.",
+          "specs": "Horizontal storage for easy loading and direct launch from the pontoon."
+        },
+        "piragua_grande": {
+          "title": "Large-size kayak",
+          "tag": "Double rack / long touring",
+          "price_badge": "30 €/month",
+          "summary": "Double kayak, long surf-ski or oversized canoe.",
+          "specs": "Reinforced racking with generous clearance to manoeuvre to the slipway."
+        }
+      }
     },
     "pricing": {
-      "eyebrow": "PRICING",
-      "amount": "50",
-      "period": "month",
+      "eyebrow": "TRANSPARENT RATES",
+      "title": "Choose the plan for your equipment",
+      "subtitle": "Clear pricing with no minimum commitment. All rates include 24/7 access, slipway and changing rooms.",
       "currency": "€",
-      "item1": "Space for your equipment",
-      "item2": "Free 24/7 access",
-      "item3": "Use of the ramp",
-      "item4": "Changing rooms and classrooms",
-      "cta": "Check availability",
-      "note": "No minimum contract · Ask us without obligation"
+      "cta": "Book or check availability",
+      "note": "No minimum stay · Spaces subject to availability at Getxo Marina",
+      "included_heading": "Included in all rates:",
+      "item1": "Assigned space for your equipment",
+      "item2": "Free 24/7 access all year round",
+      "item3": "Use of our own slipway and pontoon",
+      "item4": "Changing rooms, showers and fresh water rinse",
+      "plans": {
+        "velero": {
+          "name": "Dinghy sailboat",
+          "amount": "50",
+          "period": "month",
+          "price_label": "50 €/month",
+          "badge": "Boat park",
+          "detail": "Berth for a dinghy on a launching trolley with immediate water access."
+        },
+        "windsurf": {
+          "name": "Windsurf board",
+          "amount": "300",
+          "period": "year",
+          "price_label": "300 €/year",
+          "badge": "Annual rate",
+          "detail": "Full year-round storage inside our covered boat shed."
+        },
+        "piragua_normal": {
+          "name": "Standard-size kayak",
+          "amount": "25",
+          "period": "month",
+          "price_label": "25 €/month",
+          "badge": "Single",
+          "detail": "For standard single kayaks with convenient launching access."
+        },
+        "piragua_grande": {
+          "name": "Large-size kayak",
+          "amount": "30",
+          "period": "month",
+          "price_label": "30 €/month",
+          "badge": "Long hull",
+          "detail": "For double kayaks, surf-skis or longer watercraft."
+        }
+      }
     },
     "closing": {
-      "phrase": "Arrive. Prepare. Sail.",
-      "btn": "Write to us →"
+      "eyebrow": "GETXO MARINA",
+      "phrase": "Arrive. Rig up. Sail.",
+      "subtitle": "Write to us to confirm availability for your sailboat, windsurf board or kayak.",
+      "btn": "Contact the School"
     }
   },
   "celebra_dia": {
@@ -1883,7 +1955,10 @@
         "Sails & boat dynamics",
         "Meteorology and weather reading",
         "Safety on board · J80 fleet"
-      ]
+      ],
+      "subtitle": "Initiation",
+      "duration": "3 days",
+      "min_age": "15+ years"
     },
     "crucero-perfeccionamiento": {
       "name": "Cruiser Advanced",
@@ -1893,7 +1968,10 @@
         "Boat control & helm",
         "Advanced maneuvers",
         "Wind and wave reading"
-      ]
+      ],
+      "subtitle": "Advanced",
+      "duration": "2 days",
+      "min_age": "16+ years"
     },
     "crucero-gennaker": {
       "name": "Cruiser with Gennaker",
@@ -1903,7 +1981,11 @@
         "Downwind angles and apparent wind",
         "Safety and crew coordination",
         "J80 sailing dynamics"
-      ]
+      ],
+      "subtitle": "Advanced",
+      "price_text": "140 € / 2 days",
+      "duration": "2 days",
+      "min_age": "16+ years"
     },
     "entrenamientos-adultas": {
       "name": "Adult Training Sessions",
@@ -1913,7 +1995,10 @@
         "Autonomy and teamwork",
         "Sailing in varied conditions",
         "Fine-tuning and precision maneuvers"
-      ]
+      ],
+      "subtitle": "Training Team",
+      "price_text": "100 € / month",
+      "min_age": "16+ years"
     },
     "vela-ligera-iniciacion": {
       "name": "Dinghy Sailing Initiation",
@@ -1923,7 +2008,11 @@
         "Balance and wind dynamics",
         "Rigging and basic maneuvers",
         "Specialized instructors"
-      ]
+      ],
+      "subtitle": "Initiation",
+      "price_text": "180 € / 3 days",
+      "duration": "3 days",
+      "min_age": "15+ years"
     },
     "vela-ligera-avanzado": {
       "name": "Advanced Dinghy Sailing",
@@ -1933,7 +2022,11 @@
         "Total autonomy on board",
         "Course tactics and fine trimming",
         "Wind shifts and current reading"
-      ]
+      ],
+      "subtitle": "Advanced",
+      "price_text": "140 € / 2 days",
+      "duration": "2 days",
+      "min_age": "16+ years"
     },
     "txikigune-sabados": {
       "name": "Txikigune (Saturday Sailing)",
@@ -1953,7 +2046,11 @@
         "Sailing, paddle surf, kayak and games",
         "Certified instructors and small ratios",
         "Lifelong seafaring experiences"
-      ]
+      ],
+      "subtitle": "Sailing Camps",
+      "price_text": "130 € / wk",
+      "duration": "Weekly",
+      "min_age": "3+ years"
     },
     "entrenamientos-infantiles-continuos": {
       "name": "Continuous Junior Training",
@@ -1963,7 +2060,10 @@
         "Pedagogical and technical coaching",
         "Progression in Optimist and dinghies",
         "Community and formative sport"
-      ]
+      ],
+      "subtitle": "Training Team",
+      "price_text": "100 € / month",
+      "min_age": "5 to 12/15 years"
     },
     "entrenamientos-continuos-jovenes": {
       "name": "Continuous Youth Training",
@@ -1973,7 +2073,10 @@
         "Technical refinement across fleet",
         "Autonomy and tactical decisions",
         "Sport sailing and developmental regattas"
-      ]
+      ],
+      "subtitle": "Training Team",
+      "price_text": "100 € / month",
+      "min_age": "12/15+ years"
     },
     "bautismos": {
       "name": "Sea Baptisms",
@@ -2023,7 +2126,11 @@
         "4-session pack (10h): 150 € (37.5 €/session)",
         "Continuous camp (5 fixed 3h sessions, 15h): 250 €",
         "Board, rig, wetsuit and vest included"
-      ]
+      ],
+      "subtitle": "Windsurf: Initiation & Improvement",
+      "price_text": "From 45 €",
+      "duration": "2.5h",
+      "min_age": "15+ years"
     },
     "mantenimiento-embarcaciones": {
       "name": "Boat Maintenance",
@@ -2033,7 +2140,8 @@
         "Hull, fiberglass, antifouling & gelcoat",
         "Rigging, deck fittings and ropes",
         "Basic engine and electrical systems"
-      ]
+      ],
+      "subtitle": "Boat Maintenance"
     },
     "costura-reparacion-velas": {
       "name": "Sailmaking & Canvas Repair",
@@ -2043,7 +2151,8 @@
         "Tears, patches and reinforcements",
         "Care and maintenance of sailcloth",
         "Sailmaker tools and needles"
-      ]
+      ],
+      "subtitle": "Sailmaking & Repair"
     }
   },
   "rentals_data": {
@@ -2453,23 +2562,43 @@
       "act_01_title": "Sailboat Navigation",
       "act_01_subtitle": "Sailing discovery",
       "act_01_desc": "Take to the sea alongside certified instructors. Students learn how a boat works, points of sail, basic maneuvers, and safety protocols, strengthening self-confidence and decision-making.",
-      "act_01_tags": ["Autonomy", "Safety", "Teamwork"],
+      "act_01_tags": [
+        "Autonomy",
+        "Safety",
+        "Teamwork"
+      ],
       "act_02_title": "Big SUP",
       "act_02_subtitle": "Giant collective paddleboard",
       "act_02_desc": "Around 10 students paddle in sync. Balance, authentic cooperation, and active listening are developed in an energetic, engaging group activity.",
-      "act_02_tags": ["Coordination", "Cooperation", "Active Listening"],
+      "act_02_tags": [
+        "Coordination",
+        "Cooperation",
+        "Active Listening"
+      ],
       "act_03_title": "Antarctica Workshop",
       "act_03_subtitle": "Science & environmental awareness",
       "act_03_desc": "Through the documentary of our expedition to Antarctica, students discover polar ecosystems, marine wildlife, and the realities of climate change.",
-      "act_03_tags": ["Environment", "Science", "Climate Change"],
+      "act_03_tags": [
+        "Environment",
+        "Science",
+        "Climate Change"
+      ],
       "act_04_title": "Sailor's Knots Workshop",
       "act_04_subtitle": "Seamanship & cordage",
       "act_04_desc": "Hands-on learning of essential maritime knots (bowline, clove hitch, figure-eight...), understanding their application, safety, and seamanship heritage.",
-      "act_04_tags": ["Dexterity", "Seamanship", "Practical Skills"],
+      "act_04_tags": [
+        "Dexterity",
+        "Seamanship",
+        "Practical Skills"
+      ],
       "act_05_title": "Sailboat Onboard Visit",
       "act_05_subtitle": "Nautical discovery",
       "act_05_desc": "A guided walkthrough inside and across the deck of a cruising sailboat to discover its living quarters, instruments, rigging, and what life at sea is like.",
-      "act_05_tags": ["Curiosity", "Maritime Culture", "Life Aboard"],
+      "act_05_tags": [
+        "Curiosity",
+        "Maritime Culture",
+        "Life Aboard"
+      ],
       "flex_badge": "TAILORED TO YOUR SCHOOL",
       "flex_title": "Flexible structure based on age, preferences, or weather",
       "flex_desc": "You can freely choose the activities that best match your educational goals. In addition, we tailor each session to different age groups and always provide safe shore-based alternatives if sea conditions require.",

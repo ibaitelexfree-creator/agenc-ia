@@ -26,7 +26,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
         openGraph: {
             title,
             description,
-            images: ['/images/ai/hero-deck-getxo.webp']
+            images: ['/images/about-own-pontoon.jpg']
         }
     };
 }

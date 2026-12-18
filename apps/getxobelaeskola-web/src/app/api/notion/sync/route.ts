@@ -2,6 +2,11 @@
 import { NextResponse } from 'next/server';
 import { exec } from 'child_process';
 import path from 'path';
+import {
+    extractSupabaseProjectRef,
+    FORBIDDEN_PROD_SUPABASE_REF,
+    isDevelopTarget,
+} from '../../../../lib/supabase/env-validation.mjs';
 
 export async function POST(req: Request) {
     const { searchParams } = new URL(req.url);
@@ -11,6 +16,18 @@ export async function POST(req: Request) {
 
     if (secret !== 'getxo_notion_sync_2026_pro') {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
+    if (!supabaseUrl) {
+        return NextResponse.json({ error: 'Supabase configuration missing' }, { status: 500 });
+    }
+
+    if (isDevelopTarget(process.env)) {
+        const ref = extractSupabaseProjectRef(supabaseUrl);
+        if (ref === FORBIDDEN_PROD_SUPABASE_REF || supabaseUrl.toLowerCase().includes(FORBIDDEN_PROD_SUPABASE_REF)) {
+            return NextResponse.json({ error: 'Supabase configuration missing' }, { status: 500 });
+        }
     }
 
     try {
@@ -25,7 +42,7 @@ export async function POST(req: Request) {
             env: {
                 ...process.env,
                 // Ensure env vars are passed if not already in process.env
-                SUPABASE_URL: process.env.SUPABASE_URL || 'https://xbledhifomblirxurtyv.supabase.co',
+                SUPABASE_URL: supabaseUrl,
                 SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
                 NOTION_TOKEN: process.env.NOTION_TOKEN
             },

@@ -2,38 +2,17 @@
 'use client'
 
 import { useRef, useContext, useState, useEffect } from 'react'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import Image from 'next/image'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import Link from 'next/link'
 import { useTranslations, useLocale } from 'next-intl'
 import { Seagull } from '@/components/creatures/Seagull'
-import { Fish } from '@/components/creatures/Fish'
 import { GlowButton } from '@/components/ui/GlowButton'
 import { SectionEyebrow } from '@/components/ui/SectionEyebrow'
 import { ScrollContext } from '@/components/layout/ScrollEngine'
 import { BlobCard } from '@/components/blobs/BlobCard'
 import { BLOB_PATHS } from '@/data/blobPaths'
 import { AnimatedText } from '@/components/ui/AnimatedText'
-
-// Variantes de animación de entrada
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.3,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.25, 0.1, 0.25, 1] as const },
-  },
-}
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery'
 
 const BLOB_POSITIONS = [
   { left: '60%', top: '35%' },
@@ -52,36 +31,20 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
   const t = useTranslations('s1')
   const locale = useLocale()
   const scrollCtx = useContext(ScrollContext)
-  
-  const [tierraLoaded, setTierraLoaded] = useState(false)
-  const [nubesLoaded, setNubesLoaded] = useState(false)
-  const [barcoLoaded, setBarcoLoaded] = useState(false)
-  const [videoLoaded, setVideoLoaded] = useState(false)
-  const [isMobile, setIsMobile] = useState(false)
-  const [isTabletPortrait, setIsTabletPortrait] = useState(false)
-  const [isTabletLandscape, setIsTabletLandscape] = useState(false)
+  const prefersReducedMotion = usePrefersReducedMotion()
+
   const [isPhone, setIsPhone] = useState(false)
   const [isLandscape, setIsLandscape] = useState(false)
   const [viewportScale, setViewportScale] = useState(1)
 
-  const [mounted, setMounted] = useState(false)
-
-  // El LCP (el velero y el texto del hero) solo debe esperar a que cargue el barco
-  const allHeroAssetsLoaded = barcoLoaded
-
   useEffect(() => {
-    setMounted(true)
     const checkMobile = () => {
       const w = window.innerWidth
       const h = window.innerHeight
       const landscapeMode = w > h
-      
+
       const effW = Math.min(w, h)
-      const isTabletSize = (effW >= 600 && effW <= 1024)
-      
-      setIsMobile(w < 768)
-      setIsTabletPortrait(isTabletSize && !landscapeMode)
-      setIsTabletLandscape(isTabletSize && landscapeMode)
+
       setIsPhone(effW < 600 && !landscapeMode)
       setIsLandscape(landscapeMode)
 
@@ -104,99 +67,47 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
-  const [aspect, setAspect] = useState({ width: 0, height: 0, left: 0, top: 0 })
-
-  useEffect(() => {
-    const updateSize = () => {
-      if (!heroRef.current) return
-      const containerW = heroRef.current.clientWidth
-      const containerH = heroRef.current.clientHeight
-
-      const imgW = 1920
-      const imgH = 1072
-      const imgRatio = imgW / imgH
-      const bleedLeft = 364
-      const bleedRight = 234
-      const bleedTop = 78
-      const bleedBottom = 78
-      const canvasW = containerW + bleedLeft + bleedRight
-      const canvasH = containerH + bleedTop + bleedBottom
-      const canvasRatio = canvasW / canvasH
-
-      let actualW = 0
-      let actualH = 0
-      let left = 0
-      let top = 0
-
-      if (canvasRatio > imgRatio) {
-        actualW = canvasW
-        actualH = canvasW / imgRatio
-        top = (canvasH - actualH) / 2
-      } else {
-        actualH = canvasH
-        actualW = canvasH * imgRatio
-        // Shift factor for centering alignment: smooth transition for iPad/Tablet screens
-        let shiftFactor = 0.5
-        if (containerW <= 1024 && containerW >= 600) {
-          // Smooth fluid scaling between tablet and desktop aspect ratios
-          const progress = (containerW - 600) / (1024 - 600)
-          shiftFactor = 0.65 - (progress * 0.15)
-        } else if (containerW < 600) {
-          shiftFactor = 0.72
-        }
-        left = (canvasW - actualW) * shiftFactor
-        top = (canvasH - actualH) / 2
-      }
-
-      setAspect({ width: actualW, height: actualH, left: left - bleedLeft, top: top - bleedTop })
-    }
-
-    updateSize()
-    
-    // Add timeouts to correct layout timing shifts on load
-    const t1 = setTimeout(updateSize, 100)
-    const t2 = setTimeout(updateSize, 500)
-    
-    window.addEventListener('resize', updateSize)
-    return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
-      window.removeEventListener('resize', updateSize)
-    }
-  }, [])
-
-  const tierraRef = useRef<HTMLImageElement>(null)
-  const nubesRef = useRef<HTMLImageElement>(null)
-  const boatRef = useRef<HTMLImageElement>(null)
-
-  // Comprobar si las imágenes ya están en caché y cargadas en el montaje
-  useEffect(() => {
-    if (tierraRef.current && tierraRef.current.complete) {
-      setTierraLoaded(true)
-    }
-    if (nubesRef.current && nubesRef.current.complete) {
-      setNubesLoaded(true)
-    }
-    if (boatRef.current && boatRef.current.complete) {
-      setBarcoLoaded(true)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (isMobile) {
-      setVideoLoaded(true)
-      return
-    }
-    // Fallback timer for desktop to reveal content if video takes too long to load
-    const timer = setTimeout(() => {
-      setVideoLoaded(true)
-    }, 2000)
-    return () => clearTimeout(timer)
-  }, [isMobile])
-  
   // Parallax Setup
   const heroRef = useRef<HTMLDivElement>(null)
-  const boatContainerRef = useRef<HTMLDivElement>(null)
+  const cloudVideoRef = useRef<HTMLVideoElement>(null)
+
+  // Gate hero cloud video playback on IntersectionObserver + !document.hidden + !prefersReducedMotion
+  useEffect(() => {
+    const video = cloudVideoRef.current
+    const hero = heroRef.current
+    if (!video) return
+
+    let isVisible = true
+    const syncPlayback = () => {
+      if (isVisible && !document.hidden && !prefersReducedMotion) {
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    }
+
+    let observer: IntersectionObserver | null = null
+    if (hero && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisible = Boolean(entry?.isIntersecting)
+          syncPlayback()
+        },
+        { threshold: 0.05 }
+      )
+      observer.observe(hero)
+    }
+
+    video.addEventListener('canplay', syncPlayback)
+    document.addEventListener('visibilitychange', syncPlayback)
+    syncPlayback()
+
+    return () => {
+      observer?.disconnect()
+      video.removeEventListener('canplay', syncPlayback)
+      document.removeEventListener('visibilitychange', syncPlayback)
+    }
+  }, [prefersReducedMotion])
 
   const { scrollYProgress: localHeroScroll } = useScroll({
     target: heroRef,
@@ -374,12 +285,10 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
           }}
         >
           <img
-            ref={nubesRef}
             src="/images/home/parallax/cielo%20extendido%20v2.webp?v=3"
             alt="Cielo Abra de Getxo"
             fetchPriority="high"
             decoding="sync"
-            onLoad={() => setNubesLoaded(true)}
             style={{
               position: 'absolute',
               inset: 0,
@@ -393,13 +302,11 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
 
           {/* Step 2: Video de nubes */}
           <video
-            autoPlay
+            ref={cloudVideoRef}
             loop
             muted
             playsInline
-            preload="auto"
-            onCanPlay={() => setVideoLoaded(true)}
-            onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
+            preload="metadata"
             style={{
               position: 'absolute',
               top: '0%',
@@ -446,12 +353,10 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
           }}
         >
           <img
-            ref={tierraRef}
             src="/images/home/parallax/tierra.webp?v=5"
             alt="Costa y mar del Abra de Getxo"
             fetchPriority="high"
             decoding="sync"
-            onLoad={() => setTierraLoaded(true)}
             style={{
               position: 'absolute',
               inset: 0,
@@ -478,7 +383,7 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
       >
         <motion.div
           style={{ width: '100%', height: '100%', position: 'relative' }}
-          animate={{
+          animate={prefersReducedMotion ? undefined : {
             y: [0, 18, 0, -18, 0],
             x: [0, -5, 0, 5, 0],
             rotate: [0, 0.5, 0, -0.5, 0],
@@ -489,50 +394,46 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
             ease: 'easeInOut',
           }}
         >
-          {aspect.width > 0 && (
-            <div
-              className="hero-boat-layer"
-              style={{
-                position: 'absolute',
-                left: `${aspect.left}px`,
-                top: `${aspect.top}px`,
-                width: `${aspect.width}px`,
-                height: `${aspect.height}px`,
-                transform: 'translateX(0px)',
-                transformOrigin: 'top center',
-              }}
-            >
-              <picture>
-                {/* AVIF Sources */}
-                <source
-                  type="image/avif"
-                  srcSet="/images/home/parallax/velero_mobile.avif?v=1 768w, /images/home/parallax/velero_desktop.avif?v=1 1920w"
-                  sizes="(max-width: 768px) 768px, 1920px"
-                />
-                {/* WebP Sources */}
-                <source
-                  type="image/webp"
-                  srcSet="/images/home/parallax/velero_mobile.webp?v=1 768w, /images/home/parallax/velero_desktop.webp?v=1 1920w"
-                  sizes="(max-width: 768px) 768px, 1920px"
-                />
-                <img
-                  ref={boatRef}
-                  src="/images/home/parallax/velero_desktop.webp?v=1"
-                  alt="Velero navegando en Getxo"
-                  fetchPriority="high"
-                  decoding="sync"
-                  onLoad={() => setBarcoLoaded(true)}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center',
-                  }}
-                />
-              </picture>
-              <SailboatAccesoButton />
-            </div>
-          )}
+          <div className="hero-boat-layer">
+            <picture style={{ display: 'block', width: '100%', height: '100%' }}>
+              {/* AVIF Sources (matched 1:1 to head preload media queries) */}
+              <source
+                type="image/avif"
+                media="(max-width: 768px)"
+                srcSet="/images/home/parallax/velero_mobile_v2.avif?v=7"
+              />
+              <source
+                type="image/avif"
+                media="(min-width: 769px)"
+                srcSet="/images/home/parallax/velero_desktop_v2.avif?v=7"
+              />
+              {/* WebP Sources */}
+              <source
+                type="image/webp"
+                media="(max-width: 768px)"
+                srcSet="/images/home/parallax/velero_mobile_v2.webp?v=7"
+              />
+              <source
+                type="image/webp"
+                media="(min-width: 769px)"
+                srcSet="/images/home/parallax/velero_desktop_v2.webp?v=7"
+              />
+              <img
+                src="/images/home/parallax/velero_desktop_v2.webp?v=7"
+                alt="Velero navegando en Getxo"
+                fetchPriority="high"
+                decoding="sync"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  maxWidth: 'none',
+                  objectFit: 'cover',
+                  objectPosition: 'center',
+                }}
+              />
+            </picture>
+            <SailboatAccesoButton />
+          </div>
         </motion.div>
       </motion.div>
 
@@ -549,9 +450,6 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
 
       {/* Contenido principal — Título, Subtítulo y CTA */}
       <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate={mounted ? 'visible' : 'hidden'}
         className="hero-text-container"
         style={{
           position: 'relative',
@@ -563,9 +461,53 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
           margin: '0 auto',
           color: 'var(--white)',
           y: layer3Y,
+          opacity: 1,
         }}
       >
         <style jsx global>{`
+          .hero-boat-layer {
+            position: absolute;
+            --boat-shift: 0.5;
+            left: calc((100% + 598px) * var(--boat-shift) - 364px);
+            top: 50%;
+            transform: translate(calc(-100% * var(--boat-shift)), -50%);
+            width: max(calc(min(100vw, 1920px) + 598px), calc((100dvh + 156px) * 1920 / 1072));
+            height: auto;
+            aspect-ratio: 1920 / 1072;
+            transform-origin: top center;
+          }
+          @media (max-width: 599px) {
+            .hero-boat-layer {
+              --boat-shift: 0.72;
+            }
+          }
+          @media (min-width: 600px) and (max-width: 719px) {
+            .hero-boat-layer {
+              --boat-shift: 0.63;
+            }
+          }
+          @media (min-width: 720px) and (max-width: 839px) {
+            .hero-boat-layer {
+              --boat-shift: 0.59;
+            }
+          }
+          @media (min-width: 840px) and (max-width: 949px) {
+            .hero-boat-layer {
+              --boat-shift: 0.55;
+            }
+          }
+          @media (min-width: 950px) and (max-width: 1024px) {
+            .hero-boat-layer {
+              --boat-shift: 0.51;
+            }
+          }
+          @media (min-width: 600px) and (max-width: 1024px) {
+            @supports (opacity: calc(100vw / 1px)) {
+              .hero-boat-layer {
+                --boat-shift: calc(0.65 - 0.15 * ((100vw - 600px) / 424px));
+              }
+            }
+          }
           .hero-text-container {
             margin-top: -10vh !important;
           }
@@ -617,19 +559,20 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
                 color: 'var(--white)',
                 marginBottom: isLandscape ? '0.1rem' : isPhone ? '0.15rem' : '0.85rem',
                 textAlign: 'left',
+                opacity: 1,
               }}
             >
-              {t('title').split('|').map((part, index) => {
-                return (
-                  <span key={index} style={{ display: 'block', whiteSpace: 'nowrap' }}>
-                    <AnimatedText
-                      text={part.trim()}
-                      effect="falling"
-                      delay={0.6 + index * 0.45}
-                    />
-                  </span>
-                );
-              })}
+              {t('title').split('|').map((part, index) => (
+                <motion.span
+                  key={index}
+                  initial={prefersReducedMotion ? false : { y: -8 }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.45, delay: index * 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+                  style={{ display: 'block', whiteSpace: 'nowrap', opacity: 1 }}
+                >
+                  {part.trim()}
+                </motion.span>
+              ))}
             </h1>
     
             {/* Subtítulo */}
@@ -701,25 +644,17 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
           zIndex: 15,
         }}
       >
-        <AnimatePresence>
-          {mounted && (
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="hero-blobs-grid"
-              style={{
-                width: '100%',
-                transformOrigin: 'center bottom',
-              }}
-            >
-              {CARDS.map((card, idx) => (
-                <BlobCard key={typeof card.title === 'string' ? card.title : idx} {...card} index={idx} />
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div
+          className="hero-blobs-grid"
+          style={{
+            width: '100%',
+            transformOrigin: 'center bottom',
+          }}
+        >
+          {CARDS.map((card, idx) => (
+            <BlobCard key={typeof card.title === 'string' ? card.title : idx} {...card} index={idx} />
+          ))}
+        </div>
       </div>
 
       {/* Criaturas animadas — pasan detrás del contenido */}

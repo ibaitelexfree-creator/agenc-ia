@@ -37,18 +37,18 @@ export async function generateMetadata({
         'crucero-gennaker': { nombre_es: 'Crucero con gennaker', nombre_eu: 'Gurutzaontzia gennakerrarekin', imagen_url: '/images/J80.webp' },
         'entrenamientos-adultas': { nombre_es: 'Entrenamientos para adultas', nombre_eu: 'Helduentzako entrenamenduak', imagen_url: '/images/courses/entrenamientos-adultas.jpg' },
         'vela-ligera-iniciacion': { nombre_es: 'Vela ligera iniciación', nombre_eu: 'Bela arina hastapena', imagen_url: '/images/courses/CursodeVelaLigera.webp' },
-        'vela-ligera-avanzado': { nombre_es: 'Vela ligera avanzado', nombre_eu: 'Bela arina aurreratua', imagen_url: '/images/alquiler-laser.webp' },
+        'vela-ligera-avanzado': { nombre_es: 'Vela ligera avanzado', nombre_eu: 'Bela arina aurreratua', imagen_url: '/images/courses/vela-ligera-avanzado.jpg' },
         'txikigune-sabados': { nombre_es: 'Txikigune (Sábados de navegación)', nombre_eu: 'Txikigune (Larunbateko nabigazioa)', imagen_url: '/images/courses/Txikigune.webp' },
-        'udalekuak-campamentos': { nombre_es: 'Udalekuak (Campamentos)', nombre_eu: 'Udalekuak (Campamentos)', imagen_url: '/images/course-raquero-students.webp' },
-        'entrenamientos-infantiles-continuos': { nombre_es: 'Entrenamientos infantiles continuos', nombre_eu: 'Haurrentzako entrenamendu jarraituak', imagen_url: '/images/courses/CursodeVelaLigera.webp' },
+        'udalekuak-campamentos': { nombre_es: 'Udalekuak (Campamentos)', nombre_eu: 'Udalekuak (Campamentos)', imagen_url: '/images/courses/udalekuak-campamentos.jpg' },
+        'entrenamientos-infantiles-continuos': { nombre_es: 'Entrenamientos infantiles continuos', nombre_eu: 'Haurrentzako entrenamendu jarraituak', imagen_url: '/images/courses/entrenamientos-infantiles-continuos.jpg' },
         'entrenamientos-continuos-jovenes': { nombre_es: 'Entrenamientos continuos para jóvenes', nombre_eu: 'Gazteentzako entrenamendu jarraituak', imagen_url: '/images/course-detail-header-sailing.webp' },
         'bautismos': { nombre_es: 'Bautismos', nombre_eu: 'Bataioak', imagen_url: '/images/ai/section2-calm-bay.webp' },
         'familia': { nombre_es: 'Familia', nombre_eu: 'Familia', imagen_url: '/images/course-raquero-students.webp' },
         'cursos-personalizados': { nombre_es: 'Cursos personalizados', nombre_eu: 'Neurrira egindako ikastaroak', imagen_url: '/images/ai/section2-action-sea.webp' },
         'regata-corporativa': { nombre_es: 'Regata corporativa', nombre_eu: 'Enpresa estropada', imagen_url: '/images/ai/section4-community.webp' },
         'windsurf-iniciacion-perfeccionamiento': { nombre_es: 'Windsurf: Iniciación y perfeccionamiento', nombre_eu: 'Windsurfa: Hastapena eta hobekuntza', imagen_url: '/images/experiences/windsurf-mooring.jpg' },
-        'mantenimiento-embarcaciones': { nombre_es: 'Mantenimiento de embarcaciones', nombre_eu: 'Ontzien mantentzea', imagen_url: '/images/facilities-hero-desktop.webp' },
-        'costura-reparacion-velas': { nombre_es: 'Costura y reparación de velas', nombre_eu: 'Belen jostura eta konponketa', imagen_url: '/images/about-own-pontoon.webp' }
+        'mantenimiento-embarcaciones': { nombre_es: 'Mantenimiento de embarcaciones', nombre_eu: 'Ontzien mantentzea', imagen_url: '/images/mantenimiento-embarcaciones.jpg' },
+        'costura-reparacion-velas': { nombre_es: 'Costura y reparación de velas', nombre_eu: 'Belen jostura eta konponketa', imagen_url: '/images/costura-reparacion-velas.jpg' }
     };
 
     const displayCourse = (course || fallbacks[slug]) as any;
@@ -291,7 +291,7 @@ export default async function CourseDetailPage({
             precio: 100,
             duracion_h: 12,
             nivel: 'intermedio',
-            imagen_url: '/images/courses/CursodeVelaLigera.webp',
+            imagen_url: '/images/courses/entrenamientos-infantiles-continuos.jpg',
             detalles: {
                 es: ['Equipo de Entrenamiento · 5 a 12/15 años', 'Entrenamientos regulares escolares', 'Seguimiento pedagógico y técnico', 'Progresión en Optimist y flota ligera', 'Comunidad y deporte formativo'],
                 eu: ['Equipo de Entrenamiento · 5 a 12/15 años', 'Eskola-urteko ohiko entrenamenduak', 'Jarraipen pedagogiko eta teknikoa', 'Garapena Optimist eta ontzi arinetan', 'Komunitatea eta heziketa-kirola']
@@ -306,7 +306,7 @@ export default async function CourseDetailPage({
             precio: 100,
             duracion_h: 12,
             nivel: 'intermedio',
-            imagen_url: '/images/course-detail-header-sailing.webp',
+            imagen_url: '/images/courses/entrenamientos-continuos-jovenes.jpg',
             detalles: {
                 es: ['Equipo de Entrenamiento · +12/15 años', 'Perfeccionamiento técnico en flota', 'Autonomía y toma de decisiones', 'Navegación deportiva y regatas formativas'],
                 eu: ['Equipo de Entrenamiento · +12/15 años', 'Hobekuntza teknikoa flotan', 'Autonomia eta erabaki-hartzea', 'Kirol-nabigazioa eta heziketa-estropadak']
@@ -321,7 +321,7 @@ export default async function CourseDetailPage({
             precio: 180,
             duracion_h: 12,
             nivel: 'avanzado',
-            imagen_url: '/images/alquiler-laser.webp',
+            imagen_url: '/images/courses/vela-ligera-avanzado.jpg',
             detalles: {
                 es: ['Avanzado · 3 días · + de 16 años', 'Maniobras de precisión y velocidad', 'Autonomía total a bordo', 'Táctica de rumbos y trimado fino', 'Lectura de rachas y corrientes'],
                 eu: ['Avanzado · 3 días · + de 16 años', 'Doitasunezko eta abiadurazko maniobrak', 'Autonomia osoa ontzian', 'Norabide taktika eta trimatze fina', 'Hodeiertzaren eta korronteen irakurketa']
@@ -336,7 +336,7 @@ export default async function CourseDetailPage({
             precio: 130,
             duracion_h: 20,
             nivel: 'iniciacion',
-            imagen_url: '/images/course-raquero-students.webp',
+            imagen_url: '/images/courses/udalekuak-campamentos.jpg',
             detalles: {
                 es: ['+3 años · Semanal', 'Campamentos estivales semanales', 'Vela, paddle surf, kayak y juegos', 'Monitores titulados y ratio reducida', 'Experiencias de vida en el mar'],
                 eu: ['+3 años · Semanal', 'Udako asteroko kanpamentuak', 'Bela, paddle surf, kayak eta jolasak', 'Monitore tituludunak eta talde txikiak', 'Itsasoko bizipen ahaztezinak']
@@ -351,7 +351,7 @@ export default async function CourseDetailPage({
             precio: 45,
             duracion_h: 2.5,
             nivel: 'iniciacion',
-            imagen_url: '/images/experiences/windsurf-mooring.jpg',
+            imagen_url: '/images/experiences/windsurf-iniciacion.jpg',
             detalles: {
                 es: ['Windsurf: Iniciación y perfeccionamiento', 'Duración: 2,5h', 'Tabla, vela, neopreno y chaleco incluidos'],
                 eu: ['Windsurf: Iniciación y perfeccionamiento', 'Iraupena: 2,5h', 'Ohola, bela, neoprenoa eta salbagailua barne']
@@ -366,7 +366,7 @@ export default async function CourseDetailPage({
             precio: 0,
             duracion_h: 8,
             nivel: 'iniciacion',
-            imagen_url: '/images/facilities-hero-desktop.webp',
+            imagen_url: '/images/mantenimiento-embarcaciones.jpg',
             detalles: {
                 es: ['Mantenimiento de embarcaciones', 'Casco, fibra, antifouling y gelcoat', 'Acastillaje, jarcia y cabuyería', 'Motor y electricidad básica'],
                 eu: ['Mantenimiento de embarcaciones', 'Kaskoa, zuntza, antifouling-a eta gelcoata', 'Herdoil-kontrakoak, aparejua eta sokak', 'Oinarrizko motorra eta elektrizitatea']
@@ -381,7 +381,7 @@ export default async function CourseDetailPage({
             precio: 0,
             duracion_h: 6,
             nivel: 'iniciacion',
-            imagen_url: '/images/about-own-pontoon.webp',
+            imagen_url: '/images/costura-reparacion-velas.jpg',
             detalles: {
                 es: ['Costura y reparación de velas', 'Puntadas marineras y uso de máquina', 'Reparación de desgarros y refuerzos', 'Cuidado y mantenimiento de tejidos náuticos'],
                 eu: ['Costura y reparación de velas', 'Itsas puntadak eta josteko makina', 'Urraturak konpontzea eta errefortzuak', 'Ehungintza nautikoaren zaintza']

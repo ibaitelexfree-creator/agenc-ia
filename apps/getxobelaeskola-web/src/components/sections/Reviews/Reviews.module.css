@@ -8,7 +8,7 @@
   background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.85)), url('/images/sailing_testimonials_bg.jpg');
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
+  background-attachment: scroll;
   padding: clamp(16px, 3vh, 40px) 24px;
   display: flex;
   flex-direction: column;

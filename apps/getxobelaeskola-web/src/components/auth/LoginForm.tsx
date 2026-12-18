@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 
 import Link from 'next/link';
 import GoogleAuthButton from './GoogleAuthButton';
+import { setSessionHintCookie } from '../../lib/auth/session-hint';
 
 const loginSchema = z.object({
     email: z.string().email('Email no válido'),
@@ -88,6 +89,7 @@ export default function LoginForm({ locale = 'es' }: { locale?: string }) {
             setLoading(false);
         } else {
             setIsCredsError(false);
+            setSessionHintCookie();
             // Get current locale from URL or default to 'es'
             const locale = window.location.pathname.split('/')[1] || 'es';
 

@@ -1,14 +1,51 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { apiUrl } from '@/lib/api';
+import { hasSessionHint } from '../../lib/auth/session-hint';
 
 
 export default function Newsletter({ locale }: { locale: string }) {
     const t = useTranslations('newsletter');
     const [email, setEmail] = useState('');
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+    const [subscribed, setSubscribed] = useState(false);
+
+    useEffect(() => {
+        if (!hasSessionHint()) {
+            return;
+        }
+
+        let cancelled = false;
+
+        const checkStatus = async () => {
+            try {
+                const res = await fetch(apiUrl('/api/newsletter/status'), {
+                    cache: 'no-store',
+                });
+                if (res.status === 401 || !res.ok) {
+                    return;
+                }
+                const data = await res.json();
+                if (!cancelled && data?.subscribed === true) {
+                    setSubscribed(true);
+                }
+            } catch {
+                // Gracefully ignore transient errors so the form remains usable
+            }
+        };
+
+        void checkStatus();
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    if (subscribed) {
+        return null;
+    }
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();

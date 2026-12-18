@@ -1,15 +1,11 @@
 'use client';
-import React, { useMemo } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { sanitizeReturnTo } from '@/lib/security/url-validator';
 
-export default function RegisterSuccessPage({
-    params: { locale }
-}: {
-    params: { locale: string }
-}) {
+function RegisterSuccessContent({ locale }: { locale: string }) {
     const t = useTranslations('register_success');
     const tAuth = useTranslations('auth_form');
     const searchParams = useSearchParams();
@@ -72,5 +68,17 @@ export default function RegisterSuccessPage({
                 </div>
             </div>
         </main>
+    );
+}
+
+export default function RegisterSuccessPage({
+    params: { locale }
+}: {
+    params: { locale: string }
+}) {
+    return (
+        <Suspense fallback={<main className="min-h-[80vh] bg-white" />}>
+            <RegisterSuccessContent locale={locale} />
+        </Suspense>
     );
 }

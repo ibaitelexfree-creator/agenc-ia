@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import { getTranslations } from 'next-intl/server';
@@ -188,7 +189,7 @@ export default async function CoursesPage({
             nivel: 'intermedio',
             categoria_id: 'cat-vela-ligera',
             categoria: { id: 'cat-vela-ligera', slug: 'vela-ligera', nombre_es: 'Vela ligera', nombre_eu: 'Bela arina' },
-            imagen_url: '/images/courses/CursodeVelaLigera.webp'
+            imagen_url: '/images/courses/entrenamientos-infantiles-continuos.jpg'
         },
         {
             id: 'c-entrenamientos-continuos-jovenes',
@@ -206,7 +207,7 @@ export default async function CoursesPage({
             nivel: 'intermedio',
             categoria_id: 'cat-vela-ligera',
             categoria: { id: 'cat-vela-ligera', slug: 'vela-ligera', nombre_es: 'Vela ligera', nombre_eu: 'Bela arina' },
-            imagen_url: '/images/course-detail-header-sailing.webp'
+            imagen_url: '/images/courses/entrenamientos-continuos-jovenes.jpg'
         },
         {
             id: 'c-vela-ligera-avanzado',
@@ -225,7 +226,7 @@ export default async function CoursesPage({
             nivel: 'avanzado',
             categoria_id: 'cat-vela-ligera',
             categoria: { id: 'cat-vela-ligera', slug: 'vela-ligera', nombre_es: 'Vela ligera', nombre_eu: 'Bela arina' },
-            imagen_url: '/images/alquiler-laser.webp'
+            imagen_url: '/images/courses/vela-ligera-avanzado.jpg'
         },
         {
             id: 'c-udalekuak-campamentos',
@@ -244,10 +245,10 @@ export default async function CoursesPage({
             nivel: 'iniciacion',
             categoria_id: 'cat-vela-ligera',
             categoria: { id: 'cat-vela-ligera', slug: 'vela-ligera', nombre_es: 'Vela ligera', nombre_eu: 'Bela arina' },
-            imagen_url: '/images/course-raquero-students.webp'
+            imagen_url: '/images/courses/udalekuak-campamentos.jpg'
         },
 
-        // 3. CURSO DE WINDSURF
+        // 3. CURSOS DE WINDSURF
         {
             id: 'c-windsurf-iniciacion-perfeccionamiento',
             slug: 'windsurf-iniciacion-perfeccionamiento',
@@ -257,14 +258,32 @@ export default async function CoursesPage({
             subtitulo_eu: 'Windsurfa: Hastapena eta hobekuntza',
             descripcion_es: 'Windsurf: Iniciación y perfeccionamiento. Aprendizaje progresivo para quien empieza desde cero o quiere avanzar en técnica.',
             descripcion_eu: 'Windsurf: Iniciación y perfeccionamiento. Aprendizaje progresivo para quien empieza desde cero o quiere avanzar en técnica.',
-            precio: 45,
-            precio_texto: 'Desde 45 €',
+            precio: 150,
+            precio_texto: '150 €',
             duracion_h: 2.5,
             duracion_h_texto: '2,5h',
             nivel: 'iniciacion',
             categoria_id: 'cat-windsurf',
             categoria: { id: 'cat-windsurf', slug: 'windsurf', nombre_es: 'Windsurf', nombre_eu: 'Windsurf' },
-            imagen_url: '/images/experiences/windsurf-mooring.jpg'
+            imagen_url: '/images/experiences/windsurf-iniciacion.jpg'
+        },
+        {
+            id: 'c-bautismo-windsurf',
+            slug: 'bautismo-windsurf',
+            nombre_es: 'Bautismo de windsurf',
+            nombre_eu: 'Windsurf bataioa',
+            subtitulo_es: 'Iniciación en 1 día',
+            subtitulo_eu: 'Egun bakarreko hastapen jarduera',
+            descripcion_es: 'Bautismo de windsurf. Actividad de iniciación de un solo día.',
+            descripcion_eu: 'Windsurf bataioa. Egun bakarreko hastapen jarduera.',
+            precio: 45,
+            precio_texto: '45 €',
+            duracion_h: 2.5,
+            duracion_h_texto: '2,5h',
+            nivel: 'iniciacion',
+            categoria_id: 'cat-windsurf',
+            categoria: { id: 'cat-windsurf', slug: 'windsurf', nombre_es: 'Windsurf', nombre_eu: 'Windsurf' },
+            imagen_url: '/images/experiences/windsurf-iniciacion.jpg'
         },
 
         // 4. CURSOS DE MANTENIMIENTO
@@ -283,7 +302,7 @@ export default async function CoursesPage({
             nivel: 'iniciacion',
             categoria_id: 'cat-mantenimiento',
             categoria: { id: 'cat-mantenimiento', slug: 'mantenimiento', nombre_es: 'Mantenimiento', nombre_eu: 'Mantentzea' },
-            imagen_url: '/images/facilities-hero-desktop.webp'
+            imagen_url: '/images/mantenimiento-embarcaciones.jpg'
         },
         {
             id: 'c-costura-reparacion-velas',
@@ -300,7 +319,7 @@ export default async function CoursesPage({
             nivel: 'iniciacion',
             categoria_id: 'cat-mantenimiento',
             categoria: { id: 'cat-mantenimiento', slug: 'mantenimiento', nombre_es: 'Mantenimiento', nombre_eu: 'Mantentzea' },
-            imagen_url: '/images/about-own-pontoon.webp'
+            imagen_url: '/images/costura-reparacion-velas.jpg'
         }
     ];
 
@@ -332,11 +351,13 @@ export default async function CoursesPage({
             </section>
 
             {/* Client-side Course List Area */}
-            <CoursesListClient
-                initialCourses={displayCourses}
-                categories={displayCategories}
-                locale={locale}
-            />
+            <Suspense fallback={<div className="min-h-[40vh]" />}>
+                <CoursesListClient
+                    initialCourses={displayCourses}
+                    categories={displayCategories}
+                    locale={locale}
+                />
+            </Suspense>
 
             {/* Minimal Background Decoration */}
             <div className="fixed inset-0 bg-mesh opacity-10 pointer-events-none z-0" />

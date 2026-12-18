@@ -1,129 +1,209 @@
-// C:\Users\User\Desktop\agenc-ia\apps\getxobelaeskola-web\src\components\sections\GuardaMaterial\components\MaterialCarousel.tsx
 'use client';
 
-import { useState, useRef } from 'react';
-import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import Image from 'next/image';
+import { AnimatePresence, motion, type Variants } from 'framer-motion';
 import { useTranslations } from 'next-intl';
+import { Anchor, ArrowDown, Sailboat, Waves, Wind, type LucideIcon } from 'lucide-react';
+import { usePrefersReducedMotion } from '@/hooks/useMediaQuery';
 import styles from '../GuardaMaterial.module.css';
 
-export default function MaterialCarousel() {
-  const t = useTranslations('guarda_material.carousel') as any;
-  const [activeIdx, setActiveIdx] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: false, margin: '-80px' });
+const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-  const materialItems = [
-    {
-      id: 'vela-ligera',
-      title: t('vela_title'),
-      description: t('vela_desc'),
-      emoji: '⛵',
-      bgColor: '#E8F4F8',
-      accentColor: '#1A7EA8'
+type MaterialId = 'velero' | 'windsurf' | 'piragua_normal' | 'piragua_grande';
+
+interface MaterialCategoryConfig {
+  id: MaterialId;
+  image: string;
+  Icon: LucideIcon;
+}
+
+const MATERIAL_CATEGORIES: MaterialCategoryConfig[] = [
+  {
+    id: 'velero',
+    image: '/images/420.jpg',
+    Icon: Sailboat,
+  },
+  {
+    id: 'windsurf',
+    image: '/images/windsurf-board-mooring.jpg',
+    Icon: Wind,
+  },
+  {
+    id: 'piragua_normal',
+    image: '/images/kayak-1-person.webp',
+    Icon: Waves,
+  },
+  {
+    id: 'piragua_grande',
+    image: '/images/double-canoe-mooring.jpg',
+    Icon: Anchor,
+  },
+];
+
+const gridVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.08,
     },
-    {
-      id: 'windsurf',
-      title: t('windsurf_title'),
-      description: t('windsurf_desc'),
-      emoji: '💨',
-      bgColor: '#F5EDD6',
-      accentColor: '#C85A2A'
-    },
-    {
-      id: 'piragua',
-      title: t('piragua_title'),
-      description: t('piragua_desc'),
-      emoji: '🛶',
-      bgColor: '#E8F4F8',
-      accentColor: '#2C4A3E'
-    }
-  ];
+  },
+};
+
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+  },
+};
+
+export default function MaterialCarousel() {
+  const t = useTranslations('guarda_material.carousel');
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [activeId, setActiveId] = useState<MaterialId>('velero');
+
+  const categories = MATERIAL_CATEGORIES.map((category) => ({
+    ...category,
+    title: t(`items.${category.id}.title`),
+    tag: t(`items.${category.id}.tag`),
+    priceBadge: t(`items.${category.id}.price_badge`),
+    summary: t(`items.${category.id}.summary`),
+    specs: t(`items.${category.id}.specs`),
+  }));
+
+  const activeCategory = categories.find((item) => item.id === activeId) ?? categories[0];
+  const ActiveIcon = activeCategory.Icon;
 
   return (
-    <section ref={ref} className={styles.materialCarousel}>
-      <motion.p
-        className={styles.sectionEyebrow}
-        initial={{ opacity: 0, y: 10 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5 }}
-      >
-        {t('eyebrow')}
-      </motion.p>
+    <section className={styles.materialCarousel} aria-labelledby="material-carousel-heading">
+      <div className={styles.sectionInner}>
+        <motion.div
+          className={styles.sectionHeaderCentered}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+        >
+          <p className={styles.sectionEyebrow}>{t('eyebrow')}</p>
+          <h2 id="material-carousel-heading" className={styles.sectionTitle}>
+            {t('title')}
+          </h2>
+          <p className={styles.sectionSubtitle}>{t('subtitle')}</p>
+        </motion.div>
 
-      <motion.h2
-        className={styles.carouselTitle}
-        initial={{ opacity: 0, y: 20 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.6, delay: 0.1 }}
-      >
-        {t('title')}
-      </motion.h2>
+        <motion.div
+          className={styles.materialGrid}
+          variants={prefersReducedMotion ? undefined : gridVariants}
+          initial={prefersReducedMotion ? false : 'hidden'}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+          role="group"
+          aria-label={t('select_label')}
+        >
+          {categories.map((item) => {
+            const isActive = item.id === activeCategory.id;
+            const CategoryIcon = item.Icon;
 
-      <motion.div
-        className={styles.carouselTabs}
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : {}}
-        transition={{ duration: 0.5, delay: 0.25 }}
-      >
-        {materialItems.map((item, i) => (
-          <button
-            key={item.id}
-            className={`${styles.carouselTab} ${i === activeIdx ? styles.isActive : ''}`}
-            onClick={() => setActiveIdx(i)}
-          >
-            <span aria-hidden="true">{item.emoji}</span>
-            {item.title}
+            return (
+              <motion.button
+                key={item.id}
+                type="button"
+                className={`${styles.materialCardBtn} ${isActive ? styles.materialCardActive : ''}`}
+                variants={prefersReducedMotion ? undefined : cardVariants}
+                whileHover={
+                  prefersReducedMotion
+                    ? undefined
+                    : { y: -4, transition: { type: 'spring', stiffness: 320, damping: 24 } }
+                }
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                onClick={() => setActiveId(item.id)}
+                aria-pressed={isActive}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="material-active-ring"
+                    className={styles.materialActiveRing}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 380, damping: 30 }
+                    }
+                    aria-hidden="true"
+                  />
+                )}
 
-            {i === activeIdx && (
-              <motion.span
-                className={styles.carouselTabIndicator}
-                layoutId="tab-indicator"
-                transition={{ type: 'spring' as const, stiffness: 400, damping: 30 }}
-              />
-            )}
-          </button>
-        ))}
-      </motion.div>
+                <div className={styles.materialImageWrap}>
+                  <div className={styles.materialImageInner}>
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1100px) 50vw, 25vw"
+                      className={`${styles.fillImage} object-cover object-center`}
+                    />
+                  </div>
+                  <span className={styles.materialPricePill}>{item.priceBadge}</span>
+                </div>
 
-      <div className={styles.carouselPanelWrapper}>
+                <div className={styles.materialCardBody}>
+                  <span className={styles.materialCategoryTag}>
+                    <CategoryIcon size={14} aria-hidden="true" />
+                    <span>{item.tag}</span>
+                  </span>
+                  <h3 className={styles.materialCardTitle}>{item.title}</h3>
+                  <p className={styles.materialCardSummary}>{item.summary}</p>
+                </div>
+              </motion.button>
+            );
+          })}
+        </motion.div>
+
         <AnimatePresence mode="wait">
-          <motion.div
-            key={activeIdx}
-            className={styles.carouselPanel}
-            style={{ backgroundColor: materialItems[activeIdx].bgColor }}
-            initial={{ opacity: 0, x: 40, scale: 0.98 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -40, scale: 0.98 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] as const }}
+          <motion.article
+            key={activeCategory.id}
+            className={styles.spotlightPanel}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+            transition={{ duration: 0.32, ease: EASE_OUT_EXPO }}
+            aria-live="polite"
           >
-            <motion.div
-              className={styles.carouselEmoji}
-              initial={{ scale: 0.5, rotate: -10 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: 'spring' as const, stiffness: 260, damping: 18, delay: 0.1 }}
-            >
-              {materialItems[activeIdx].emoji}
-            </motion.div>
+            <div className={styles.spotlightGrid}>
+              <div className={styles.spotlightMedia}>
+                <Image
+                  src={activeCategory.image}
+                  alt={activeCategory.title}
+                  fill
+                  sizes="(max-width: 1100px) 100vw, 52vw"
+                  className={`${styles.fillImage} object-cover object-center`}
+                />
+              </div>
 
-            <motion.h3
-              className={styles.carouselPanelTitle}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.15 }}
-              style={{ color: materialItems[activeIdx].accentColor }}
-            >
-              {materialItems[activeIdx].title}
-            </motion.h3>
+              <div className={styles.spotlightContent}>
+                <div className={styles.spotlightMetaRow}>
+                  <span className={styles.spotlightTag}>
+                    <ActiveIcon size={15} aria-hidden="true" />
+                    <span>{activeCategory.tag}</span>
+                  </span>
+                  <span className={styles.spotlightPriceBadge}>{activeCategory.priceBadge}</span>
+                </div>
 
-            <motion.p
-              className={styles.carouselPanelBody}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.22 }}
-            >
-              {materialItems[activeIdx].description}
-            </motion.p>
-          </motion.div>
+                <h3 className={styles.spotlightTitle}>{activeCategory.title}</h3>
+                <p className={styles.spotlightSummary}>{activeCategory.summary}</p>
+                <p className={styles.spotlightSpecs}>{activeCategory.specs}</p>
+
+                <div className={styles.spotlightFooter}>
+                  <span className={styles.spotlightIncluded}>{t('included_label')}</span>
+                  <a href="#tarifas" className={styles.spotlightLink}>
+                    <span>{t('select_label')}</span>
+                    <ArrowDown size={15} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </motion.article>
         </AnimatePresence>
       </div>
     </section>

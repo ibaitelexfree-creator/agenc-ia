@@ -1,6 +1,15 @@
 # GLOBAL STATE - Getxo Bela Eskola
 
 ## Recent Activity
+- **Agent:** Antigravity / @[debugger] + @[devops-engineer]
+- **Task:** Diagnose `https://getxobelaeskola.com/` `ERR_CONNECTION_TIMED_OUT` & Enable `.com` Domain Routing in Project Configs
+  1. **Root Cause Identified (External Infrastructure):** DNS for `getxobelaeskola.com` / `www.getxobelaeskola.com` (Hostinger DNS, serial `2026112704`) points to Hostinger VPS `76.13.52.6` (`srv1368175.hstgr.cloud`), which times out on ports 443, 80, 22, and ICMP ping. Secondary Vercel domain `getxobelaeskola.cloud` returns HTTP `402 Payment Required` (`X-Vercel-Error: DEPLOYMENT_DISABLED`).
+  2. **Project Config Fixes Applied:**
+     - Updated `docker-compose.yml` Traefik HTTP/HTTPS router rules (`getxo-http`, `getxo`) to route `getxobelaeskola.com` and `www.getxobelaeskola.com` alongside `getxobelaeskola.cloud`.
+     - Updated `apps/getxobelaeskola-web/next.config.mjs` and root `next.config.mjs` to allow `getxobelaeskola.com` and `www.getxobelaeskola.com` in `images.remotePatterns` and `Content-Security-Policy` `frame-ancestors`.
+  3. **Remaining External Action:** User must restore/start Hostinger VPS `srv1368175.hstgr.cloud` (and open ports 80/443 in hPanel firewall) or resolve Vercel billing and repoint Hostinger DNS.
+- **Status:** CODE CONFIGS UPDATED & VERIFIED (Awaiting External VPS/DNS Recovery).
+
 - **Agent:** Antigravity / @[frontend-specialist]
 - **Task:** Rental Card Pricing & Deposit Typography Calibration on Small Screens
   1. **Price & Duration Styling:** Increased text size for price and duration (e.g. `180 € / 4h`) on small displays (`text-[9.5px] min-[360px]:text-[10px] min-[480px]:text-[11px]`), strengthened font weight (`font-extrabold`) and added subtle optical weight `[text-shadow:_0_0_0.2px_currentColor]`.

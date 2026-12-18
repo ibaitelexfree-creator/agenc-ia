@@ -6,6 +6,14 @@ import { useMagneticCursor } from '@/hooks/useMagneticCursor'
 function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { videoSrc: string; imageSrc: string; paths: string[]; color: string; isHovered: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const videoRef = useRef<HTMLVideoElement | null>(null)
+  const isHoveredRef = useRef(isHovered)
+  const drawFrameRef = useRef<((now: number) => void) | null>(null)
+
+  useEffect(() => {
+    isHoveredRef.current = isHovered
+    // Redraw immediately when hover state changes while animation loop is paused (e.g. reduced motion)
+    drawFrameRef.current?.(performance.now())
+  }, [isHovered])
 
   // Pre-tokenize SVG path numbers once on mount/props update to eliminate regex overhead in 60fps loop
   const parsedPaths = useRef<{ d: string; nums: number[] }[]>([])
@@ -19,17 +27,24 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
   useEffect(() => {
     if (typeof window === 'undefined') return
 
+    const reducedMotionQuery = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null
+
+    let animationFrameId: number | null = null
+    let isVisible = false
+    const startTime = performance.now()
+    let lastRender = 0
+    const frameInterval = 1000 / 30 // Throttle loop to 30fps max for fluid rendering without main thread strain
+
     const fallbackImg = new Image()
-    if (imageSrc) {
-      fallbackImg.src = imageSrc
-    }
 
     const video = document.createElement('video')
     const canPlayWebm = video.canPlayType('video/webm')
     video.src = (canPlayWebm && videoSrc.endsWith('.webm')) ? videoSrc : (videoSrc.endsWith('.webm') ? videoSrc.replace('.webm', '.mp4') : videoSrc)
-    video.autoplay = true
     video.loop = true
     video.muted = true
+    video.defaultMuted = true
     // @ts-ignore
     video.playsInline = true
     // @ts-ignore
@@ -38,51 +53,12 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
     video.setAttribute('muted', '')
     video.setAttribute('playsinline', '')
     video.setAttribute('webkit-playsinline', '')
-    video.setAttribute('autoplay', '')
     video.setAttribute('loop', '')
     video.style.display = 'none'
     document.body.appendChild(video)
     videoRef.current = video
 
-    let isVisible = true
-    const startPlay = () => {
-      if (isVisible) {
-        video.play().catch(() => {})
-      }
-    }
-    video.addEventListener('canplay', startPlay, { once: true })
-
-    // IntersectionObserver: Pause video and animation frame loop when off-screen
-    const canvasEl = canvasRef.current
-    let observer: IntersectionObserver | null = null
-    if (canvasEl && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(([entry]) => {
-        isVisible = entry.isIntersecting
-        if (isVisible) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      }, { threshold: 0.1 })
-      observer.observe(canvasEl)
-    } else {
-      video.play().catch(() => {})
-    }
-
-    let animationFrameId: number
-    const startTime = performance.now()
-    let lastRender = 0
-    const frameInterval = 1000 / 30 // Throttle loop to 30fps max for fluid rendering without main thread strain
-
-    const render = (now: number) => {
-      animationFrameId = requestAnimationFrame(render)
-
-      if (!isVisible) return
-
-      const elapsed = now - lastRender
-      if (elapsed < frameInterval) return
-      lastRender = now - (elapsed % frameInterval)
-
+    const drawFrame = (now: number) => {
       const canvas = canvasRef.current
       if (!canvas) return
       const ctx = canvas.getContext('2d', { alpha: true })
@@ -146,7 +122,7 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
 
         // LAYER 2: MORPHING STROKE BORDER
         ctx.save()
-        if (isHovered) {
+        if (isHoveredRef.current) {
           ctx.fillStyle = `${color}33`
           ctx.fill(p)
         }
@@ -157,18 +133,105 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
       }
     }
 
-    animationFrameId = requestAnimationFrame(render)
+    drawFrameRef.current = drawFrame
+
+    const stopLoop = () => {
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId)
+        animationFrameId = null
+      }
+    }
+
+    const render = (now: number) => {
+      if (!isVisible || document.hidden || reducedMotionQuery?.matches) {
+        animationFrameId = null
+        return
+      }
+
+      animationFrameId = requestAnimationFrame(render)
+
+      const elapsed = now - lastRender
+      if (elapsed < frameInterval) return
+      lastRender = now - (elapsed % frameInterval)
+
+      drawFrame(now)
+    }
+
+    const syncState = () => {
+      if (isVisible && !document.hidden) {
+        if (!reducedMotionQuery?.matches) {
+          video.play().catch(() => {})
+          if (animationFrameId === null) {
+            lastRender = 0
+            animationFrameId = requestAnimationFrame(render)
+          }
+        } else {
+          video.pause()
+          stopLoop()
+          drawFrame(performance.now())
+        }
+      } else {
+        video.pause()
+        stopLoop()
+      }
+    }
+
+    fallbackImg.onload = () => {
+      if (animationFrameId === null) {
+        drawFrame(performance.now())
+      }
+    }
+    if (imageSrc) {
+      fallbackImg.src = imageSrc
+    }
+
+    const handleLoadedData = () => {
+      if (animationFrameId === null) {
+        drawFrame(performance.now())
+      }
+    }
+    const handleCanPlay = () => {
+      if (isVisible && !document.hidden && !reducedMotionQuery?.matches) {
+        video.play().catch(() => {})
+      }
+    }
+    video.addEventListener('loadeddata', handleLoadedData)
+    video.addEventListener('canplay', handleCanPlay)
+
+    // Render 1 initial canvas frame immediately so blobs are never blank while paused/offscreen
+    drawFrame(startTime)
+
+    // IntersectionObserver: Pause video and animation frame loop when off-screen
+    const canvasEl = canvasRef.current
+    let observer: IntersectionObserver | null = null
+    if (canvasEl && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        isVisible = Boolean(entry?.isIntersecting)
+        syncState()
+      }, { threshold: 0.1 })
+      observer.observe(canvasEl)
+    } else {
+      isVisible = true
+      syncState()
+    }
+
+    document.addEventListener('visibilitychange', syncState)
+    reducedMotionQuery?.addEventListener?.('change', syncState)
 
     return () => {
-      cancelAnimationFrame(animationFrameId)
-      if (observer && canvasEl) {
-        observer.unobserve(canvasEl)
-      }
+      drawFrameRef.current = null
+      stopLoop()
+      observer?.disconnect()
+      document.removeEventListener('visibilitychange', syncState)
+      reducedMotionQuery?.removeEventListener?.('change', syncState)
+      video.removeEventListener('loadeddata', handleLoadedData)
+      video.removeEventListener('canplay', handleCanPlay)
+      video.pause()
       if (video.parentNode) {
         video.parentNode.removeChild(video)
       }
     }
-  }, [videoSrc, imageSrc, color, isHovered])
+  }, [videoSrc, imageSrc, color])
 
   return (
     <canvas
