@@ -28,7 +28,7 @@ export function Section4TopWaveBorder({
   const rx = (x: number) => ((0.447 + (x / 600) * 0.553) * width).toFixed(2)
   const ry = (y: number) => (hLeft + (y / 150) * hRight).toFixed(2)
 
-  const dotX = (Number(rx(0)) + 6).toFixed(2)
+  const dotX = ((0.447 + 0.004) * width).toFixed(2)
   const dotY = (Number(ry(16)) - 0.18 * hTotal).toFixed(2)
 
   // Ganador Home 1 / home-12: animación 5.2s con punto de unión fijo en el punto rojo
@@ -58,7 +58,6 @@ export function Section4TopWaveBorder({
           />
         </path>
         <path d={rightStaticPath} fill="#F6F2EC" />
-        <circle cx={(Number(rx(0)) + 6).toFixed(2)} cy={(Number(ry(16)) - 0.18 * hTotal).toFixed(2)} r={6} fill="#EF4444" />
       </svg>
     </div>
   )
