@@ -25,7 +25,7 @@ export function Section4TopWaveBorder({
   const hTotal = hLeft + hRight
   const lx = (x: number) => ((-0.14 + x * 0.587) * width).toFixed(2)
   const ly = (y: number) => (y * hLeft).toFixed(2)
-  const rx = (x: number) => ((0.450 + (x / 600) * 0.550) * width).toFixed(2)
+  const rx = (x: number) => ((0.447 + (x / 600) * 0.553) * width).toFixed(2)
   const ry = (y: number) => (hLeft + (y / 150) * hRight).toFixed(2)
 
   const dotX = ((0.447 + 0.003) * width).toFixed(2)
@@ -46,7 +46,17 @@ export function Section4TopWaveBorder({
         preserveAspectRatio="none"
         className="w-full h-full block overflow-visible"
       >
-        <path d={pathB} fill="#F6F2EC" />
+        <path d={pathB} fill="#F6F2EC">
+          <animate
+            attributeName="d"
+            dur={duration}
+            repeatCount="indefinite"
+            values={`${pathB};${pathA};${pathC};${pathB}`}
+            keyTimes="0;0.35;0.7;1"
+            calcMode="spline"
+            keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1"
+          />
+        </path>
         <path d={rightStaticPath} fill="#F6F2EC" />
       </svg>
     </div>
