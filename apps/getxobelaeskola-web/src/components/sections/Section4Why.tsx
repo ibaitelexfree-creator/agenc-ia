@@ -180,7 +180,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
   const hLeft = Math.min(188, Math.max(64, 0.13 * containerWidth))
   const hRight = Math.min(150, Math.max(52, 0.105 * containerWidth))
   const hTotal = hLeft + hRight
-  const lx = (x: number) => ((-0.14 + x * 0.587) * containerWidth).toFixed(2)
+  const splitX = containerWidth < 768 ? 0.317 : 0.447
+  const lx = (x: number) => ((-0.14 + x * (splitX + 0.14)) * containerWidth).toFixed(2)
   const ly = (y: number) => (y * hLeft).toFixed(2)
 
   return (
@@ -196,7 +197,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
     >
       {/* ClipPath unificado 1:1 para el fondo marino (sincronizado con la animación de la ola) */}
       {isSupportedWave && (() => {
-        const dotX = ((0.447 + 0.003 + 0.030) * containerWidth).toFixed(2)
+        const dotX = ((splitX + 0.003 + 0.030) * containerWidth).toFixed(2)
         const dotY = hLeft.toFixed(2)
         const lyTop = (y: number) => ((y + 0.01) * hLeft).toFixed(2)
         const clipTail = `L 10000,${hLeft.toFixed(2)} L 10000,10000 L 0,10000 Z`

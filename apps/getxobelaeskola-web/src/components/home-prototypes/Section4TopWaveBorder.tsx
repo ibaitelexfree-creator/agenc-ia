@@ -23,12 +23,13 @@ export function Section4TopWaveBorder({
   }
 
   const hTotal = hLeft + hRight
-  const lx = (x: number) => ((-0.14 + x * 0.587) * width).toFixed(2)
+  const splitX = width < 768 ? 0.317 : 0.447
+  const lx = (x: number) => ((-0.14 + x * (splitX + 0.14)) * width).toFixed(2)
   const ly = (y: number) => (y * hLeft).toFixed(2)
-  const rx = (x: number) => ((0.447 + (x / 600) * 0.553) * width).toFixed(2)
+  const rx = (x: number) => ((splitX + (x / 600) * (1 - splitX)) * width).toFixed(2)
   const ry = (y: number) => (hLeft + (y / 150) * hRight).toFixed(2)
 
-  const dotX = ((0.447 + 0.003) * width).toFixed(2)
+  const dotX = ((splitX + 0.003) * width).toFixed(2)
   const dotY = ry(0)
 
   // Ganador Home 1 / home-12: animación 5.2s con punto de unión fijo en el punto rojo
