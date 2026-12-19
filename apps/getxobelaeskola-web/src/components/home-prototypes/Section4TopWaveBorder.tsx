@@ -38,7 +38,7 @@ export function Section4TopWaveBorder({
   const pathC = `M ${lx(0)},${ly(0.290)} C ${lx(0.28)},${ly(0.159)} ${lx(0.52)},${ly(0.339)} ${lx(0.75)},${ly(0.325)} C ${lx(0.88)},${ly(0.281)} ${lx(0.95)},${ly(0.555)} ${dotX},${dotY} L ${dotX},${dotY} C ${lx(0.95)},${ly(0.681)} ${lx(0.88)},${ly(0.464)} ${lx(0.75)},${ly(0.517)} C ${lx(0.52)},${ly(0.576)} ${lx(0.28)},${ly(0.342)} ${lx(0)},${ly(0.500)} Z`
   const duration = '5.2s'
 
-  const rightStaticPath = `M ${dotX},-200 L ${dotX},${dotY} C ${rx(25)},${ry(58)} ${rx(105)},${ry(112)} ${rx(230)},${ry(92)} C ${rx(330)},${ry(72)} ${rx(450)},${ry(118)} ${rx(600)},${ry(54)} L ${rx(600)},-200 Z`
+  const rightStaticPath = `M ${dotX},0 L ${dotX},${dotY} C ${rx(25)},${ry(58)} ${rx(105)},${ry(112)} ${rx(230)},${ry(92)} C ${rx(330)},${ry(72)} ${rx(450)},${ry(118)} ${rx(600)},${ry(54)} L ${rx(600)},0 Z`
 
   return (
     <div className="w-full h-full pointer-events-none select-none overflow-visible" aria-hidden="true">

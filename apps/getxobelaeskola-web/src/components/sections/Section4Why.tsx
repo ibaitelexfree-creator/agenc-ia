@@ -199,7 +199,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
       aria-labelledby="promise-heading" 
       style={{ 
         position: 'relative', 
-        zIndex: 20, 
+        zIndex: 1, 
         overflow: isSupportedWave ? 'visible' : 'hidden' 
       }}
     >
