@@ -1,5 +1,7 @@
 'use client';
 
+import { sanitizeHtml } from '@/lib/security/privacy-sanitizer';
+
 import UnitSkeleton from '@/components/academy/UnitSkeleton';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -428,7 +430,7 @@ export default function UnitReaderMain({
                                     <div className="space-y-8">
                                         <div className="bg-white/5 border border-white/10 rounded-sm p-8">
                                             <div className="text-white/90 leading-relaxed whitespace-pre-wrap"
-                                                dangerouslySetInnerHTML={{ __html: params.locale === 'eu' ? unidad.contenido_teorico_eu || '' : unidad.contenido_teorico_es || '' }}
+                                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(params.locale === 'eu' ? unidad.contenido_teorico_eu || '' : unidad.contenido_teorico_es || '') }}
                                             />
                                         </div>
                                     </div>
@@ -446,7 +448,7 @@ export default function UnitReaderMain({
                                 {activeTab === 'practica' && (
                                     <div className="bg-accent/5 border border-accent/20 rounded-sm p-8">
                                         <div className="text-white/90 leading-relaxed whitespace-pre-wrap"
-                                            dangerouslySetInnerHTML={{ __html: params.locale === 'eu' ? unidad.contenido_practico_eu || '' : unidad.contenido_practico_es || '' }}
+                                            dangerouslySetInnerHTML={{ __html: sanitizeHtml(params.locale === 'eu' ? unidad.contenido_practico_eu || '' : unidad.contenido_practico_es || '') }}
                                         />
                                     </div>
                                 )}
