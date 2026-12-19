@@ -197,7 +197,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
     >
       {/* ClipPath unificado 1:1 para el fondo marino (sincronizado con la animación de la ola) */}
       {isSupportedWave && (() => {
-        const dotX = ((splitX + 0.003 + 0.030) * containerWidth).toFixed(2)
+        const dotX = ((splitX + 0.003 + 0.04) * containerWidth).toFixed(2)
         const dotY = hLeft.toFixed(2)
         const lyTop = (y: number) => ((y + 0.01) * hLeft).toFixed(2)
         const clipTail = `L 10000,${hLeft.toFixed(2)} L 10000,10000 L 0,10000 Z`
