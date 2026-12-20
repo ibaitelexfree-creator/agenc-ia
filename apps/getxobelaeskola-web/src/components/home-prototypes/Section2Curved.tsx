@@ -426,13 +426,13 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-[#0D2137]">
             <video
               ref={videoRef}
-              src={shouldLoadVideo ? '/videos/sea-video-s2.mp4' : undefined}
+              src="/videos/sea-video-s2.mp4"
               poster="/videos/sea-video-s2-poster.webp"
               autoPlay
               loop
               muted
               playsInline
-              preload="none"
+              preload="auto"
               onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
             />
@@ -441,13 +441,13 @@ export function Section2Curved({ variant }: Section2CurvedProps) {
           <div className="relative lg:absolute lg:right-0 lg:top-0 lg:bottom-0 w-full lg:w-[75%] h-[48vh] lg:h-full z-0 overflow-hidden bg-[#0D2137]">
             <video
               ref={videoRef}
-              src={shouldLoadVideo ? '/videos/sea-video-s2.mp4' : undefined}
+              src="/videos/sea-video-s2.mp4"
               poster="/videos/sea-video-s2-poster.webp"
               autoPlay
               loop
               muted
               playsInline
-              preload="none"
+              preload="auto"
               onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
             />
