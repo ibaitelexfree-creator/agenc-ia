@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { LazySeaVideo } from './LazySeaVideo'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { useTranslations } from 'next-intl'
@@ -432,31 +433,19 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
         {/* ===================== VÍDEO DE FONDO ===================== */}
         {variant !== 'home-1' && variant !== 'home-2' ? (
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-[#0D2137]">
-            <video
-              ref={videoRef}
+            <LazySeaVideo
+              videoRef={videoRef}
               src="/videos/sea-video-s3.mp4"
               poster="/videos/sea-video-s3-poster.webp"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
             />
           </div>
         ) : (
           <div className="relative lg:absolute lg:left-0 lg:top-0 lg:bottom-0 w-full lg:w-[75%] h-[48vh] lg:h-full z-0 overflow-hidden bg-[#0D2137]">
-            <video
-              ref={videoRef}
+            <LazySeaVideo
+              videoRef={videoRef}
               src="/videos/sea-video-s3.mp4"
               poster="/videos/sea-video-s3-poster.webp"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
             />
             <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-transparent via-[#0D2137]/10 to-[#0D2137]/35 pointer-events-none" />
