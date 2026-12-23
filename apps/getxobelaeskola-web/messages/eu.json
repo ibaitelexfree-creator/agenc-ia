@@ -2697,5 +2697,61 @@
     "whatsapp_btn": "WhatsApp Zuzena",
     "contact_btn": "Harremanetarako Formularioa",
     "back_home": "Hasierara itzuli"
+  },
+  "team_page": {
+    "back": "Itzuli Getxo Bela Eskolara",
+    "eyebrow": "GETXO BELA ESKOLA TALDEA",
+    "title": "Getxo Bela Eskolako taldea",
+    "members": {
+      "angharad": {
+        "name": "Angharad Arambalza Bernaola",
+        "role": "Klubeko presidentea | Lurreko eta mantentze-lanetako koordinatzailea | Patroia eta begiralea",
+        "bio1": "Gizarte-erakundeetan eta haur, gazte zein talde anitzentzako hezkuntza-jardueretan esperientzia duela, Angharadek ikuspegi pedagogiko eta metodologikoa ekartzen dio bela eskolari.",
+        "bio2": "Belako Kirol Teknikari (TD1) titulua du eta etengabe ari da prestakuntza zabaltzen. Gaur egun, eskolako koordinazioa eta kudeaketa nabigazioarekin, irakaskuntzarekin eta kirol-, hezkuntza- eta gizarte-proiektu berriekin uztartzen ditu.",
+        "bio3": "Energiaz betea, sortzailea eta itsasoaren maitale sutsua da; bela kirol hutsa baino askoz gehiago dela uste du: ikasteko, autonomia garatzeko, esperientziak partekatzeko eta norberaren gaitasunak deskubritzeko tresna."
+      },
+      "urko": {
+        "name": "Urko Santillán Soriano",
+        "role": "Klubeko idazkaria | Lurreko koordinatzailea | Patroia eta begiralea",
+        "bio1": "Belako Kirol Teknikari (TD1, TD2 eta TD3) tituluduna da, eta esperientzia zabala du nabigazioan, irakaskuntzan eta ontzien mantentze-lanetan.",
+        "bio2": "Eskolako eguneroko koordinazioa eta gainbegiratzea estropadalarien entrenamenduarekin eta klubeko idazkari lanekin uztartzen ditu.",
+        "bio3": "Itsasoaren eta bere lanbidearen zale amorratua da, eta gozatzen du ezagutza partekatzen eta ikasleei lehorrean zein uretan nabigazio-trebetasunak garatzen laguntzen."
+      },
+      "eneko": {
+        "name": "Eneko Paternain",
+        "role": "ILCA (Laser) taldeko entrenatzailea eta bela begiralea",
+        "bio1": "Enekoren ibilbidea Getxo Bela Eskolan Laser eta 420 estropada-taldeetan hasi zen. Urteetan ikasi, entrenatu eta lehiatu ondoren, ikasle eta estropadalari izatetik entrenatzaile izatera igaro zen.",
+        "bio2": "TD1 titulua du, eta nabarmena da bere jakin-mina, nabigazioaren xehetasun teknikoekiko arreta eta etengabe ikasteko eta hobetzeko gogoa.",
+        "bio3": "Bela eta lehiaketa maite ditu, eta eskolan jasotako esperientzia ikasleekin partekatzea gustatzen zaio, nabigatzaile gisa hazten laguntzeko."
+      },
+      "ander": {
+        "name": "Ander Zubizarreta",
+        "role": "Optimist taldeko entrenatzailea eta bela begiralea",
+        "bio1": "Ander txikitatik dago eskolari lotuta. Optimist taldean hasi zen, eta han garatu zen nabigatzaile gisa, estropadetan esperientzia pilatuz.",
+        "bio2": "TD1 titulua du, eta gaur egun Getxo Bela Eskolako belaunaldi berriak entrenatzeaz eta laguntzeaz arduratzen da.",
+        "bio3": "Eskolan bertan hazi denez, oso ondo daki ingurune honetan ikasteak zer esan nahi duen. Itsasoarekiko maitasuna gazteenei transmititzea gustatzen zaio, autonomia, konfiantza eta nabigatzeko gogoa sustatuz."
+      },
+      "alejandro": {
+        "name": "Alejandro Guisan (Chiruca)",
+        "role": "Tailerreko eta mantentze-lanetako arduraduna | Patroia eta bela begiralea",
+        "bio1": "Gure eskolako denetarako gizona!",
+        "bio2": "Alejandrok eskolako ontziak, ekipamendua, instalazioak eta materialak beti prest egotea zaintzen du.",
+        "bio3": "Bela begirale tituluduna da, moldakorra eta ezustekoei erantzuten trebea. Bere lana tailerrean zein uretan garatzen da, patroi gisa eta Windsurf eskolak emanez. Egunero nabigatu ahal izateko atzeko lan isilaren zutabe garrantzitsua da."
+      },
+      "ibon": {
+        "name": "Ibon Basañez Allende",
+        "role": "Bela begiralea eta J80 taldeko entrenatzailea",
+        "bio1": "Ibon txikitatik egon da itsasoari lotuta, eta bere bizitzaren zati handi bat nabigazioari eskaini dio.",
+        "bio2": "Esperientzia zabala du nabigatzaile, estropadalari eta baita ontzigile gisa ere, urteetan zehar itsas ezagutza sakona pilatuz.",
+        "bio3": "Gaur egun J80 ontzietako teknifikazio aurreratua zuzentzen du eta Getxo Bela Eskolako helduen bela taldea gidatzen du. Berarekin nabigatzea beti da ikasteko eta teknika hobetzeko aukera."
+      },
+      "rafael": {
+        "name": "Rafael Peralta",
+        "role": "Klubeko diruzaina eta boluntarioa",
+        "bio1": "Eskolako lagun handia eta beti kontatu daitekeen pertsona horietako bat.",
+        "bio2": "Rafael zuzendaritza-batzordeko kidea da diruzain gisa, eta bere denbora modu altruistan eskaintzen du klubaren egunerokoan behar den guztian laguntzeko.",
+        "bio3": "Gainera, gure sukaldari nagusia da ekitaldi eta topaketetan, Barakaldoko tortilla ospetsuagatik ezaguna den La Forja Berria jatetxearekin elkarlanean. Bere gertutasuna, eskuzabaltasuna eta dedikazioa Getxo Bela Eskolaren arimaren parte dira."
+      }
+    }
   }
 }

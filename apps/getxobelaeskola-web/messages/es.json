@@ -2646,5 +2646,61 @@
     "whatsapp_btn": "WhatsApp Directo",
     "contact_btn": "Formulario de Contacto",
     "back_home": "Volver al inicio"
+  },
+  "team_page": {
+    "back": "Volver a Getxo Bela Eskola",
+    "eyebrow": "EQUIPO GETXO BELA ESKOLA",
+    "title": "El equipo de Getxo Bela Eskola",
+    "members": {
+      "angharad": {
+        "name": "Angharad Arambalza Bernaola",
+        "role": "Presidenta del club | Coordinadora de tierra y mantenimiento | Patrona e instructora",
+        "bio1": "Con experiencia en organizaciones sociales y actividades educativas para infancia, juventud y colectivos diversos, Angharad aporta una mirada pedagógica y metodológica a la escuela de vela.",
+        "bio2": "Cuenta con la titulación de Técnica Deportiva de Vela (TD1) y sigue ampliando su formación profesional. Actualmente compagina la coordinación y gestión de la escuela con la navegación, la enseñanza y el desarrollo de nuevos proyectos deportivos, educativos y sociales.",
+        "bio3": "Enérgica, creativa y apasionada del mar, cree firmemente que la vela es más que un deporte: es una herramienta para aprender, ganar autonomía, compartir experiencias y descubrir el potencial personal."
+      },
+      "urko": {
+        "name": "Urko Santillán Soriano",
+        "role": "Secretario del club | Coordinador de tierra | Patrón e instructor",
+        "bio1": "Titulado como Técnico Deportivo de Vela (TD1, TD2 y TD3), Urko cuenta con una amplia trayectoria en navegación, enseñanza y mantenimiento de embarcaciones.",
+        "bio2": "Compagina la coordinación y supervisión diaria de la escuela con el entrenamiento de regatistas y sus funciones como secretario del club.",
+        "bio3": "Apasionado del mar y de su profesión, disfruta transmitiendo conocimientos y acompañando al alumnado para que desarrolle sus habilidades tanto en tierra como en el agua."
+      },
+      "eneko": {
+        "name": "Eneko Paternain",
+        "role": "Entrenador del equipo ILCA (Laser) e instructor de vela",
+        "bio1": "El camino de Eneko en Getxo Bela Eskola comenzó como miembro de los equipos de regata de Laser y 420. Tras años de aprendizaje, entrenamiento y competición, dio el paso de alumno y regatista a entrenador.",
+        "bio2": "Cuenta con la titulación TD1 y destaca por su curiosidad, su atención al detalle técnico de la navegación y sus ganas constantes de aprender y mejorar.",
+        "bio3": "Apasionado de la vela y la competición, disfruta compartiendo lo aprendido en la escuela para ayudar a sus alumnos a crecer como navegantes."
+      },
+      "ander": {
+        "name": "Ander Zubizarreta",
+        "role": "Entrenador del equipo Optimist e instructor de vela",
+        "bio1": "Ander está vinculado a la escuela desde niño. Comenzó en el equipo de Optimist, donde fue creciendo como navegante mientras acumulaba experiencia en regatas.",
+        "bio2": "Cuenta con la titulación TD1 y actualmente se encarga de entrenar y acompañar a las nuevas generaciones de navegantes de Getxo Bela Eskola.",
+        "bio3": "Habiendo crecido dentro de la propia escuela, entiende de primera mano lo que significa aprender en este entorno. Disfruta transmitiendo su amor por el mar a los más jóvenes, fomentando su autonomía, confianza y entusiasmo por navegar."
+      },
+      "alejandro": {
+        "name": "Alejandro Guisan (Chiruca)",
+        "role": "Responsable de taller y mantenimiento | Patrón e instructor de vela",
+        "bio1": "¡El todoterreno de nuestra escuela!",
+        "bio2": "Alejandro se encarga de que las embarcaciones, equipos, instalaciones y materiales de la escuela estén siempre listos para navegar.",
+        "bio3": "Titulado como instructor de vela, es polivalente y resolutivo ante cualquier imprevisto. Su labor abarca tanto el taller como el agua, ejerciendo de patrón e impartiendo clases de Windsurf. Es una pieza clave del trabajo silencioso que permite salir a navegar cada día."
+      },
+      "ibon": {
+        "name": "Ibon Basañez Allende",
+        "role": "Instructor de vela y entrenador del equipo J80",
+        "bio1": "Ibon ha estado ligado al mar desde niño y ha dedicado gran parte de su vida a la navegación.",
+        "bio2": "Cuenta con una trayectoria muy variada como navegante, regatista e incluso constructor de embarcaciones, acumulando un profundo conocimiento náutico.",
+        "bio3": "Actualmente dirige la tecnificación avanzada en embarcaciones J80 y acompaña al equipo de vela de adultos de Getxo Bela Eskola. Navegar con él es siempre una oportunidad para aprender y perfeccionar la técnica."
+      },
+      "rafael": {
+        "name": "Rafael Peralta",
+        "role": "Tesorero del club y voluntario",
+        "bio1": "Un gran amigo de la escuela y una de esas personas con las que siempre se puede contar.",
+        "bio2": "Rafael forma parte de la junta directiva como tesorero y dedica su tiempo de forma altruista a apoyar el día a día del club en todo lo que haga falta.",
+        "bio3": "Además, es nuestro cocinero estrella en eventos y encuentros, colaborando con La Forja Berria, famosa por su tortilla de Barakaldo. Su cercanía, generosidad y entrega forman parte del alma de Getxo Bela Eskola, donde la vida del club se construye tanto en el agua como alrededor de la mesa."
+      }
+    }
   }
 }

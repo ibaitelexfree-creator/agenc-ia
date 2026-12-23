@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import HoverVideoOrImage from '@/components/shared/HoverVideoOrImage';
 import StaggeredEntrance from '@/components/shared/StaggeredEntrance';
@@ -16,6 +17,7 @@ interface AboutTeamSectionProps {
         p2: string;
         p3: string;
     };
+    teamPageHref?: string;
 }
 
 export default function AboutTeamSection({
@@ -23,7 +25,8 @@ export default function AboutTeamSection({
     summary,
     expandButtonText,
     collapseButtonText,
-    expandedContent
+    expandedContent,
+    teamPageHref
 }: AboutTeamSectionProps) {
     const [isExpanded, setIsExpanded] = useState(false);
 
@@ -94,39 +97,59 @@ export default function AboutTeamSection({
                             )}
                         </AnimatePresence>
 
-                        {/* Toggle button matching the nautical button styling */}
+                        {/* Action button matching the nautical button styling */}
                         <div className="pt-2 sm:pt-4">
-                            <button
-                                type="button"
-                                onClick={() => setIsExpanded((prev) => !prev)}
-                                aria-expanded={isExpanded}
-                                className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 text-white hover:scale-105"
-                                style={{
-                                    backgroundColor: 'var(--gbe-navy-900, #002B49)',
-                                    color: '#ffffff',
-                                    border: '1px solid rgba(242, 169, 59, 0.4)',
-                                    padding: '0.875rem 2.25rem',
-                                    fontSize: '0.875rem',
-                                    borderRadius: '50px',
-                                    letterSpacing: '0.12em',
-                                    boxShadow: '0 4px 15px rgba(0, 43, 73, 0.3)',
-                                }}
-                                onMouseOver={(e) => {
-                                    e.currentTarget.style.backgroundColor = 'var(--gbe-navy-800, #0A436D)';
-                                }}
-                                onMouseOut={(e) => {
-                                    e.currentTarget.style.backgroundColor = 'var(--gbe-navy-900, #002B49)';
-                                }}
-                            >
-                                <span>{isExpanded ? collapseButtonText : expandButtonText}</span>
-                                <motion.span
-                                    animate={{ rotate: isExpanded ? 180 : 0 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="inline-block text-accent text-xs"
+                            {teamPageHref ? (
+                                <Link
+                                    href={teamPageHref}
+                                    className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 text-white hover:scale-105"
+                                    style={{
+                                        backgroundColor: 'var(--gbe-navy-900, #002B49)',
+                                        color: '#ffffff',
+                                        border: '1px solid rgba(242, 169, 59, 0.4)',
+                                        padding: '0.875rem 2.25rem',
+                                        fontSize: '0.875rem',
+                                        borderRadius: '50px',
+                                        letterSpacing: '0.12em',
+                                        boxShadow: '0 4px 15px rgba(0, 43, 73, 0.3)',
+                                    }}
                                 >
-                                    ▼
-                                </motion.span>
-                            </button>
+                                    <span>{expandButtonText}</span>
+                                    <span className="inline-block text-accent text-xs">→</span>
+                                </Link>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => setIsExpanded((prev) => !prev)}
+                                    aria-expanded={isExpanded}
+                                    className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 text-white hover:scale-105"
+                                    style={{
+                                        backgroundColor: 'var(--gbe-navy-900, #002B49)',
+                                        color: '#ffffff',
+                                        border: '1px solid rgba(242, 169, 59, 0.4)',
+                                        padding: '0.875rem 2.25rem',
+                                        fontSize: '0.875rem',
+                                        borderRadius: '50px',
+                                        letterSpacing: '0.12em',
+                                        boxShadow: '0 4px 15px rgba(0, 43, 73, 0.3)',
+                                    }}
+                                    onMouseOver={(e) => {
+                                        e.currentTarget.style.backgroundColor = 'var(--gbe-navy-800, #0A436D)';
+                                    }}
+                                    onMouseOut={(e) => {
+                                        e.currentTarget.style.backgroundColor = 'var(--gbe-navy-900, #002B49)';
+                                    }}
+                                >
+                                    <span>{isExpanded ? collapseButtonText : expandButtonText}</span>
+                                    <motion.span
+                                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                                        transition={{ duration: 0.3 }}
+                                        className="inline-block text-accent text-xs"
+                                    >
+                                        ▼
+                                    </motion.span>
+                                </button>
+                            )}
                         </div>
                     </div>
                 </StaggeredEntrance>

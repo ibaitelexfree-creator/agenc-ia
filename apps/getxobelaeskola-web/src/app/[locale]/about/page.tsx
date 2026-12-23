@@ -100,6 +100,7 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
                 summary={t('team_section_summary')}
                 expandButtonText={t('team_expand_btn')}
                 collapseButtonText={t('team_collapse_btn')}
+                teamPageHref={`/${locale}/club/conocenos/team`}
                 expandedContent={{
                     title: t('team_expanded.title'),
                     p1: t('team_expanded.p1'),
