@@ -28,15 +28,67 @@ jobs:
           audience: ${{ secrets.TS_AUDIENCE }}
           tags: tag:ci
 
-      - name: Verify Tailscale connectivity
+      - name: Verify Tailscale connectivity (accepting DERP relay)
         id: tailscale-ping
+        env:
+          VPS_HOST: ${{ vars.VPS_TAILSCALE_HOST }}
         run: |
           set -euo pipefail
           echo "OIDC authentication: SUCCEEDED"
+          tailscale version
           tailscale status
-          echo "Tailscale connection: SUCCEEDED"
-          tailscale ping --c 1 100.101.178.57
-          echo "VPS Tailscale reachability: SUCCEEDED"
+          echo "Tailscale daemon status: SUCCEEDED"
+
+          set +e
+          PING_OUT="$(tailscale ping --c 1 --until-direct=false "$VPS_HOST" 2>&1)"
+          PING_RC=$?
+          set -e
+          printf '%s\n' "$PING_OUT"
+
+          if printf '%s\n' "$PING_OUT" | grep -q "pong from"; then
+            if printf '%s\n' "$PING_OUT" | grep -qi "via DERP"; then
+              echo "VPS Tailscale reachability: SUCCEEDED (via DERP relay; exit_code=$PING_RC)"
+            elif printf '%s\n' "$PING_OUT" | grep -qi "via peer-relay"; then
+              echo "VPS Tailscale reachability: SUCCEEDED (via peer-relay; exit_code=$PING_RC)"
+            elif printf '%s\n' "$PING_OUT" | grep -qiE "via ([0-9]{1,3}\.){3}[0-9]{1,3}:[0-9]+|via \[?[0-9a-f:]+\]?:[0-9]+"; then
+              echo "VPS Tailscale reachability: SUCCEEDED (direct; exit_code=$PING_RC)"
+            else
+              echo "VPS Tailscale reachability: SUCCEEDED (transport not identified; exit_code=$PING_RC)"
+            fi
+          else
+            echo "VPS Tailscale reachability: FAILED (no pong response; exit_code=$PING_RC)" >&2
+            exit 1
+          fi
+
+      - name: Verify TCP/22 port reachability
+        id: tcp-22
+        env:
+          VPS_HOST: ${{ vars.VPS_TAILSCALE_HOST }}
+        run: |
+          set -euo pipefail
+          if command -v nc >/dev/null 2>&1; then
+            set +e
+            NC_OUT="$(nc -vz -w 5 "$VPS_HOST" 22 2>&1)"
+            NC_RC=$?
+            set -e
+            printf '%s\n' "$NC_OUT"
+            if [ "$NC_RC" -eq 0 ]; then
+              echo "TCP/22 OPEN"
+            elif printf '%s\n' "$NC_OUT" | grep -qiE "timed out|timeout"; then
+              echo "TCP/22 TIMEOUT" >&2
+              exit 1
+            else
+              echo "TCP/22 CLOSED" >&2
+              exit 1
+            fi
+          else
+            if timeout 5 bash -c "cat < /dev/null > /dev/tcp/${VPS_HOST}/22" 2>/dev/null; then
+              echo "TCP/22 OPEN"
+            else
+              echo "TCP/22 CLOSED or TIMEOUT" >&2
+              exit 1
+            fi
+          fi
 
       - name: Verify OpenSSH connectivity (read-only)
         env:
