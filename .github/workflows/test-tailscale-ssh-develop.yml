@@ -1,0 +1,78 @@
+name: "Test Tailscale SSH — DEVELOP"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: test-tailscale-ssh-develop
+  cancel-in-progress: true
+
+jobs:
+  test-connectivity:
+    name: "Verify Tailscale OIDC + OpenSSH Connectivity (develop)"
+    runs-on: ubuntu-latest
+    environment: develop
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Connect to Tailscale (OIDC)
+        id: tailscale-oidc
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+
+      - name: Verify Tailscale connectivity
+        id: tailscale-ping
+        run: |
+          set -euo pipefail
+          echo "OIDC authentication: SUCCEEDED"
+          tailscale status
+          echo "Tailscale connection: SUCCEEDED"
+          tailscale ping --c 1 100.101.178.57
+          echo "VPS Tailscale reachability: SUCCEEDED"
+
+      - name: Verify OpenSSH connectivity (read-only)
+        env:
+          VPS_HOST: ${{ vars.VPS_TAILSCALE_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$VPS_HOST" ] || [ -z "$VPS_USER" ] || [ -z "$VPS_SSH_KEY" ]; then
+            echo "ERROR: Required VPS_TAILSCALE_HOST, VPS_USER, or VPS_SSH_KEY is missing." >&2
+            exit 1
+          fi
+
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          chmod 700 "$TMP_DIR"
+
+          printf '%s\n' "$VPS_SSH_KEY" > "$TMP_DIR/id_key"
+          chmod 600 "$TMP_DIR/id_key"
+
+          # Verified ED25519 host key (SHA256:ri2ZYMdeU26iVpHX1LTxOVBpL6OOvfSMMcPKFrgQjVY)
+          printf '%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILEFZwqzEGg2fO/gYcFFqyUYxfA58jFTt3seud3OWfXB\n' "$VPS_HOST" > "$TMP_DIR/known_hosts"
+          chmod 600 "$TMP_DIR/known_hosts"
+
+          if ssh \
+            -i "$TMP_DIR/id_key" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$TMP_DIR/known_hosts" \
+            -o ConnectTimeout=15 \
+            "${VPS_USER}@${VPS_HOST}" "true"; then
+            echo "VPS TCP/SSH connectivity: SUCCEEDED"
+            echo "SSH host-key verification: SUCCEEDED"
+            echo "SSH public-key authentication: SUCCEEDED"
+          else
+            echo "OpenSSH connectivity/authentication: FAILED" >&2
+            exit 1
+          fi
