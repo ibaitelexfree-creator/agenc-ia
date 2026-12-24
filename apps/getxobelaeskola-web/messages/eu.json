@@ -2207,6 +2207,12 @@
         "Belagilearen tresnak eta materialak"
       ],
       "subtitle": "Belen joskintza eta konponketa"
+    },
+    "bautismo-windsurf": {
+      "name": "Windsurf Bataioa",
+      "subtitle": "Hastapena",
+      "price_text": "45 €",
+      "duration": "2,5h"
     }
   },
   "rentals_data": {

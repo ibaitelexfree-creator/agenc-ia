@@ -1768,6 +1768,12 @@
         "Outils et matériel de voilier"
       ],
       "subtitle": "Couture et réparation de voiles"
+    },
+    "bautismo-windsurf": {
+      "name": "Baptême de Windsurf",
+      "subtitle": "Initiation",
+      "price_text": "45 €",
+      "duration": "2,5h"
     }
   },
   "rentals_data": {

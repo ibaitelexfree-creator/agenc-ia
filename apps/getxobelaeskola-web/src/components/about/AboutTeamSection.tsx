@@ -38,19 +38,13 @@ export default function AboutTeamSection({
                     <div className="lg:col-span-6 order-2 lg:order-1">
                         <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/11] max-w-md sm:max-w-lg mx-auto lg:max-w-none group border border-sea-foam/20 shadow-2xl overflow-hidden rounded-lg sm:rounded-none">
                             <HoverVideoOrImage
-                                src="/images/socias-angharad-wa0084.webp"
+                                src="/images/about-team.jpg"
                                 alt={expandedContent.title || title}
                                 fill
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
                                 containerClassName="w-full h-full relative"
                                 imageClassName="object-cover object-center w-full h-full"
                             />
-                            {/* Decorative Badge */}
-                            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-nautical-deep/95 backdrop-blur-md px-2.5 py-1.5 sm:px-3 sm:py-2 border border-sea-foam/15 shadow-2xl z-20">
-                                <span className="text-[9px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-accent font-bold whitespace-nowrap">
-                                    {title}
-                                </span>
-                            </div>
                         </div>
                     </div>
 

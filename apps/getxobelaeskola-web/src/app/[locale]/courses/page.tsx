@@ -6,12 +6,21 @@ import CoursesListClient from '@/components/courses/CoursesListClient';
 import { getSeoAlternates } from '@/lib/seo';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
-    const isEu = locale === 'eu';
+    const titles: Record<string, string> = {
+        es: 'Cursos',
+        en: 'Courses',
+        eu: 'Ikastaroak',
+        fr: 'Cours',
+    };
+    const descriptions: Record<string, string> = {
+        es: 'En Getxo Bela Eskola ofrecemos cursos para todas las edades y niveles, siempre desde un enfoque cercano, progresivo y adaptado a cada persona.',
+        en: 'At Getxo Bela Eskola we offer courses for all ages and levels, always from a close, progressive approach adapted to each person.',
+        eu: 'Ezagutu gure bela, kayak eta nabigazio lizentzia ikastaroak Getxon. Formazio praktikoa eta teorikoa.',
+        fr: 'Chez Getxo Bela Eskola, nous proposons des cours pour tous les âges et tous les niveaux, toujours selon une approche proche, progressive et adaptée à chaque personne.',
+    };
 
-    const title = isEu ? 'Ikastaroak' : 'Cursos';
-    const description = isEu
-        ? 'Ezagutu gure bela, kayak eta nabigazio lizentzia ikastaroak Getxon. Formazio praktikoa eta teorikoa.'
-        : 'En Getxo Bela Eskola ofrecemos cursos para todas las edades y niveles, siempre desde un enfoque cercano, progresivo y adaptado a cada persona.';
+    const title = titles[locale] || titles.es;
+    const description = descriptions[locale] || descriptions.es;
 
     return {
         title,

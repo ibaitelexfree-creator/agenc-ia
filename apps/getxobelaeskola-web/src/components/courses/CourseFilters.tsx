@@ -85,9 +85,17 @@ export default function CourseFilters({ categories, locale }: CourseFiltersProps
                                 : 'bg-sea-foam/[0.02] text-sea-foam/50 border-sea-foam/10 hover:border-sea-foam/20 hover:text-sea-foam'
                                 }`}
                         >
-                            {locale === 'eu' ? 'Guztiak' : (locale === 'en' ? 'All' : 'Todos')}
+                            {isEu ? 'Guztiak' : isEn ? 'All' : isFr ? 'Tous' : 'Todos'}
                         </button>
-                        {categories.map((cat) => (
+                        {categories.map((cat) => {
+                            const categoryLabels: Record<string, Record<string, string>> = {
+                                'cat-crucero': { es: 'Crucero', en: 'Keelboat', eu: 'Gurutzaontzia', fr: 'Voilier Habitable' },
+                                'cat-vela-ligera': { es: 'Vela ligera', en: 'Dinghy Sailing', eu: 'Bela arina', fr: 'Dériveur' },
+                                'cat-windsurf': { es: 'Windsurf', en: 'Windsurf', eu: 'Windsurf', fr: 'Planche à voile' },
+                                'cat-mantenimiento': { es: 'Mantenimiento', en: 'Maintenance', eu: 'Mantentzea', fr: 'Maintenance' },
+                            };
+                            const catLabel = categoryLabels[cat.id]?.[locale] || (isEu ? cat.nombre_eu : cat.nombre_es);
+                            return (
                             <button
                                 key={cat.id}
                                 onClick={() => handleCategoryChange(cat.id)}
@@ -96,9 +104,10 @@ export default function CourseFilters({ categories, locale }: CourseFiltersProps
                                     : 'bg-sea-foam/[0.02] text-sea-foam/50 border-sea-foam/10 hover:border-sea-foam/20 hover:text-sea-foam'
                                     }`}
                             >
-                                {locale === 'eu' ? cat.nombre_eu : cat.nombre_es}
+                                {catLabel}
                             </button>
-                        ))}
+                            );
+                        })}
                     </div>
 
                     {/* Interactive Left / Right Scroll Buttons */}

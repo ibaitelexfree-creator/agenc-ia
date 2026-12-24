@@ -1,7 +1,9 @@
 import React from 'react';
 import { createClient } from '@/lib/supabase/server';
 import RentalClient from '@/components/rental/RentalClient';
-import { getTranslations } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
+import { pickMessages } from '@/lib/i18n/namespaces';
 import { Metadata } from 'next';
 import { getSeoAlternates, siteUrl } from '@/lib/seo';
 
@@ -64,6 +66,7 @@ interface Service {
 export default async function RentalPage({ params: { locale } }: { params: { locale: string } }) {
     const t = await getTranslations({ locale, namespace: 'rental_page' });
     const tData = await getTranslations({ locale, namespace: 'rentals_data' });
+    const messages = await getMessages({ locale });
     const supabase = createClient();
     let services: Service[] = [];
     const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://getxobelaeskola.cloud';
@@ -249,16 +252,18 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
                 <div className="absolute top-[20%] left-0 w-[400px] h-[400px] bg-brass-gold/5 blur-[100px] rounded-full -translate-x-1/2 pointer-events-none" />
 
                 <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-                    <RentalClient
-                        services={(services as any[]) || []}
-                        locale={locale}
-                        headerData={{
-                            eyebrow: t('header_eyebrow'),
-                            titlePrefix: t('title_prefix'),
-                            titleHighlight: t('title_highlight'),
-                            description: t('description')
-                        }}
-                    />
+                    <NextIntlClientProvider messages={pickMessages(messages, ['rental_page', 'rentals_data'])} locale={locale}>
+                        <RentalClient
+                            services={(services as any[]) || []}
+                            locale={locale}
+                            headerData={{
+                                eyebrow: t('header_eyebrow'),
+                                titlePrefix: t('title_prefix'),
+                                titleHighlight: t('title_highlight'),
+                                description: t('description')
+                            }}
+                        />
+                    </NextIntlClientProvider>
 
                     {/* Bottom Note / Disclosure */}
                     <div className="w-full max-w-7xl mx-auto mt-8 sm:mt-16 md:mt-20 landscape:mt-8 pb-12 sm:pb-20">

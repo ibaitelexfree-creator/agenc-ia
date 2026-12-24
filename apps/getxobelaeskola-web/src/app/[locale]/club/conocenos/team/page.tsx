@@ -72,11 +72,6 @@ export default async function TeamPage({
                                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 45vw, 40vw"
                                         className="object-cover object-top"
                                     />
-                                    <div className="absolute top-4 left-4 bg-nautical-deep/90 backdrop-blur-md px-3 py-1.5 border border-sea-foam/15">
-                                        <span className="text-xs tracking-[0.25em] text-accent font-bold">
-                                            {member.number}
-                                        </span>
-                                    </div>
                                 </div>
                             </div>
 

@@ -55,14 +55,10 @@ export default function AboutStorySection({
         <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden flex items-center min-h-0 sm:min-h-[85vh] lg:min-h-[100dvh] w-full">
             <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
                 <StaggeredEntrance className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                    {/* Decorative Quote Mark */}
-                    <div className="lg:col-span-1 hidden lg:block self-start pt-4">
-                        <span className="font-display text-7xl xl:text-8xl text-accent/10 italic leading-none">&quot;</span>
-                    </div>
-
-                    <div className="lg:col-span-5 space-y-4 sm:space-y-6 relative">
+                    <div className="lg:col-span-6 space-y-4 sm:space-y-6 relative">
                         <div className="space-y-2 md:space-y-3">
-                            <h2 className="text-[clamp(1.5rem,3.2vw,2.75rem)] font-display leading-tight tracking-tight text-sea-foam font-bold uppercase">
+                            <h2 className="relative text-[clamp(1.5rem,3.2vw,2.75rem)] font-display leading-tight tracking-tight text-sea-foam font-bold uppercase">
+                                <span aria-hidden="true" className="hidden lg:inline-block font-display text-5xl xl:text-6xl text-accent/20 italic leading-none mr-2 align-top -mt-2">&quot;</span>
                                 {title}
                             </h2>
                         </div>
@@ -117,12 +113,6 @@ export default function AboutStorySection({
                                 containerClassName="w-full h-full relative"
                                 imageClassName="object-cover object-center sm:object-[5%_20%] w-full h-full"
                             />
-                            {/* Image Badge */}
-                            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-nautical-deep/95 backdrop-blur-md px-2.5 py-1.5 sm:px-3 sm:py-2 border border-sea-foam/15 shadow-2xl z-20 transition-transform duration-300">
-                                <span className="text-[9px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-accent font-bold whitespace-nowrap">
-                                    EST. 1993
-                                </span>
-                            </div>
                         </div>
                     </div>
                 </StaggeredEntrance>

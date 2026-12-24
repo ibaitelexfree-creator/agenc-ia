@@ -291,13 +291,13 @@
     "cta_title": "Ready to set sail?",
     "cta_desc": "Join our school and discover why we are the sailing reference in the Cantabrian Sea.",
     "cta_button": "View Available Courses",
-    "short_desc1": "More than 15 years bringing the sea closer to everyone through a social, human, and accessible project. We are a non-profit association that reinvests all revenue back into the eskola, and our approach stems from a simple premise: people first.",
-    "short_desc2": "The Eskola remains a welcoming, grounded space shaped by people who believe in the value of learning together on the water.",
+    "short_desc1": "For over 15 years, we have been bringing the sea closer to everyone through an accessible, community-driven project. As a non-profit association, all revenue is reinvested directly into the school, guided by a simple principle: people first.",
+    "short_desc2": "The school remains a welcoming, down-to-earth space shaped by people who believe in the value of learning together on the water.",
     "read_more": "READ MORE",
     "modal": {
       "title": "HISTORY OF THE CLUB",
       "p1": "More than 15 years ago we were born in Getxo with a clear goal: to bring the sea closer to everyone from a human, educational and accessible approach. We are a non-profit association and a social project that understands sailing as a tool for learning, coexistence and personal transformation.",
-      "p2": "Over the years we have grown, professionalized and expanded activities, always with the same foundation: putting people at the center. The Eskola remains a close, simple place built from the community, and our path remains focused on accompanying people to experience the sea in a simple, safe and authentic way.",
+      "p2": "Over the years we have grown, professionalized, and expanded our activities, always with the same foundation: putting people first. The school remains a welcoming, community-built space focused on helping people experience the sea in a simple, safe, and authentic way.",
       "p3": "We are not a company, and we do not act as such. As a non-profit association, everything that comes in is reinvested in improving the project: renewing boats, training instructors, maintaining the facilities and expanding activities."
     }
   },
@@ -2153,6 +2153,12 @@
         "Sailmaker tools and needles"
       ],
       "subtitle": "Sailmaking & Repair"
+    },
+    "bautismo-windsurf": {
+      "name": "Windsurf Baptism",
+      "subtitle": "Beginner",
+      "price_text": "45 €",
+      "duration": "2.5h"
     }
   },
   "rentals_data": {

@@ -330,6 +330,13 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
       </motion.div>
 
       {/* Capa 2: Costa,ภูเขา และทะเล */}
+      <style>{`
+        @media (min-width: 1024px) {
+          .hero-tierra-layer {
+            transform: translateY(20%);
+          }
+        }
+      `}</style>
       <motion.div
         style={{
           position: 'absolute',
@@ -403,12 +410,6 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
                 srcSet="/images/home/parallax/velero_mobile_v2.avif?v=7"
               />
               <source
-                type="image/avif"
-                media="(min-width: 769px)"
-                srcSet="/images/home/parallax/velero_desktop_v2.avif?v=7"
-              />
-              {/* WebP Sources */}
-              <source
                 type="image/webp"
                 media="(max-width: 768px)"
                 srcSet="/images/home/parallax/velero_mobile_v2.webp?v=7"
@@ -416,10 +417,10 @@ export function Section1Hero({ blobsElevated = false, blobsVariant }: Section1He
               <source
                 type="image/webp"
                 media="(min-width: 769px)"
-                srcSet="/images/home/parallax/velero_desktop_v2.webp?v=7"
+                srcSet="/images/home/parallax/velero_desktop_v2_fixed.webp?v=8"
               />
               <img
-                src="/images/home/parallax/velero_desktop_v2.webp?v=7"
+                src="/images/home/parallax/velero_desktop_v2_fixed.webp?v=8"
                 alt="Velero navegando en Getxo"
                 fetchPriority="high"
                 decoding="sync"

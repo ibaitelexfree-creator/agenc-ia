@@ -2158,6 +2158,12 @@
         "Cuidado y mantenimiento de tejidos náuticos"
       ],
       "subtitle": "Costura y reparación de velas"
+    },
+    "bautismo-windsurf": {
+      "name": "Bautismo Windsurf",
+      "subtitle": "Iniciación",
+      "price_text": "45 €",
+      "duration": "2,5h"
     }
   },
   "rentals_data": {
