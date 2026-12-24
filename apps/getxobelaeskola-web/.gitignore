@@ -1,1 +1,23 @@
 .vercel
+
+# critical security
+.env
+.env.*
+!.env.example
+!.env.production.example
+
+# local databases
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# backups & archives
+*.bak
+*.tar.gz
+*.zip
+staging_bundle.tar.gz
+
+# local toolings & debug
+.n8n_local/
+debug_getxo_*.js

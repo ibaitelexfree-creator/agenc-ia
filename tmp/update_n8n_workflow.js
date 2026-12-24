@@ -1,6 +1,11 @@
 import fs from 'fs';
 
 const filePath = 'c:/Users/User/Desktop/getxobelaeskola/orchestration/n8n-workflows/Pipeline_5_Agentes.json';
+const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
+if (!OPENROUTER_API_KEY) {
+    throw new Error('Missing required environment variable: OPENROUTER_API_KEY');
+}
+
 const workflow = JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
 const qdrantNode = {
@@ -31,7 +36,7 @@ const auditorNode = {
             "parameters": [
                 {
                     "name": "Authorization",
-                    "value": "Bearer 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"
+                    "value": `Bearer ${OPENROUTER_API_KEY}`
                 },
                 {
                     "name": "HTTP-Referer",

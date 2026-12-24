@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1719 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.3 - GATE RESULT \(UPDATED AFTER PRE-FLIGHT\)) Tj T*
+(Timestamp: 2026-12-20 22:10 +07 \(pre-flight run 2026-12-20T15:01:47Z\)) Tj T*
+(Mode: READ-ONLY pre-flight \(BEGIN READ ONLY\). Evidence: phase05_reports/phase05c3/phase05c) Tj T*
+(3-preflight.json) Tj T*
+() Tj T*
+(## Decision: CONDITIONAL PASS - technically ready; waiting for backup evidence and your ex) Tj T*
+(plicit approval.) Tj T*
+() Tj T*
+(| Item | Status |) Tj T*
+(|---|---|) Tj T*
+(| Pre-flight executed, JSON complete | PASS |) Tj T*
+(| Tables absent / roles / privileges / locks / event triggers | PASS |) Tj T*
+(| Default privileges confirmed \(arwdDxtm to anon/authenticated/service_role by postgres\) |) Tj T*
+( CONFIRMED - mitigated by REVOKE in the SQL |) Tj T*
+(| SQL updated to v3 \(adds MAINTAIN to post-checks; otherwise = v2: postgres all, service_r) Tj T*
+(ole SELECT only, no policies, atomic, idempotent\) | PASS |) Tj T*
+(| Backup/PITR usable | NOT CONFIRMED \(wal-g archiving active, 0 failures: indicator only\) ) Tj T*
+(|) Tj T*
+(| euskalmet_alerts script fix | prepared and tested locally; NOT deployed \(needs separate ) Tj T*
+(authorization\) |) Tj T*
+(| Changes to Supabase/VPS config/script/.env/cron/services | NONE |) Tj T*
+() Tj T*
+(## To proceed you must provide) Tj T*
+(1. Backup evidence \(completed backup in last 24 h or PITR recovery range, plus confirmatio) Tj T*
+(n a restore is possible on your plan; or your own logical dump stored off the VPS\).) Tj T*
+(2. Explicit approval of PHASE_05C3_FINAL_v3.sql.) Tj T*
+(Then the plan is: stage a runner that executes the file in one transaction, you launch it ) Tj T*
+(once with the hidden prompt, I verify read-only. Stopped.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2080
+%%EOF

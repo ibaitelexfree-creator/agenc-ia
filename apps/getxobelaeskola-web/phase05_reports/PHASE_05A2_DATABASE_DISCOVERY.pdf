@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1736 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05A.2 ? SUPABASE POSTGRESQL CONNECTION DISCOVERY) Tj T*
+() Tj T*
+(## 1. Architecture Discovery) Tj T*
+(Getxo Bela Eskola uses **Remote Supabase Cloud** \(Option B\):) Tj T*
+(- **Production \(`getxo-web`\)**: `NEXT_PUBLIC_SUPABASE_URL=https://xbledhifomblirxurtyv.sup) Tj T*
+(abase.co`) Tj T*
+(- **DEVELOP \(`getxo-web-develop`\)**: `NEXT_PUBLIC_SUPABASE_URL=https://xbledhifomblirxurty) Tj T*
+(v.supabase.co`) Tj T*
+(- Both Production and DEVELOP share the same Supabase Cloud project \(`xbledhifomblirxurtyv) Tj T*
+(`\) and connect via Supabase REST/JS APIs, not direct PostgreSQL \(`pg`\).) Tj T*
+() Tj T*
+(## 2. Secret Discovery) Tj T*
+(Inspected `getxo-web`, `getxo-web-develop`, `getxo-web-staging`, `/opt/getxo-sailing/.env*) Tj T*
+(`, `/opt/getxo-production/`, and `/opt/getxo-staging/`:) Tj T*
+(- **No `DATABASE_URL`, `POSTGRES_URL`, `SUPABASE_DB_URL`, or `POSTGRES_PASSWORD` is stored) Tj T*
+( on the VPS** for project `xbledhifomblirxurtyv`.) Tj T*
+(- `/opt/getxo-sailing/.env` has `NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:3000` \(a local ) Tj T*
+(placeholder\) and no `DATABASE_URL`.) Tj T*
+() Tj T*
+(## 3. Unresolved Questions & Recommended Next Action) Tj T*
+(- **Unresolved:** The Supabase PostgreSQL database password \(and preferred pooler/direct h) Tj T*
+(ost\) for project `xbledhifomblirxurtyv` is not present on the VPS.) Tj T*
+(- **Recommended Action:** Provide the authentic Supabase PostgreSQL `DATABASE_URL` from th) Tj T*
+(e Supabase Dashboard \(Project `xbledhifomblirxurtyv` -> Settings -> Database -> Connection) Tj T*
+( string\) to proceed with Phase 05B/05C.) Tj T*
+() Tj T*
+(## 4. Acceptance Decision) Tj T*
+(**PARTIALLY IDENTIFIED ? USER INPUT REQUIRED.**) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2097
+%%EOF

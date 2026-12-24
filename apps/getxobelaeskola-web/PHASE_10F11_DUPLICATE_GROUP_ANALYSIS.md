@@ -1,0 +1,5 @@
+# PHASE 10F-11 — DUPLICATE GROUP ANALYSIS
+
+8 duplicate timestamp groups across 116 migrations:
+- `20240101000003` (2), `20240101000004` (2), `20240101000032` (2), `20240101000050` (2), `20240523000000` (13), `20260219000000` (2), `20260222` (14, 8-digit), `20260222000000` (4).
+- **Total affected files:** 41 / 116.

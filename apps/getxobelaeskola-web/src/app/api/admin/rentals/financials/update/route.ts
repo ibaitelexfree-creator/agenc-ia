@@ -1,6 +1,15 @@
 
 import { requireAdmin } from '@/lib/auth-guard';
+import { isValidUuid } from '@/lib/security/validation';
 import { NextResponse } from 'next/server';
+
+const ALLOWED_FINANCIAL_FIELDS = [
+    'precio_total',
+    'estado_pago',
+    'descuento',
+    'notas_financieras',
+    'metodo_pago',
+] as const;
 
 export async function POST(request: Request) {
     try {
@@ -9,8 +18,12 @@ export async function POST(request: Request) {
 
         const { id, field, newValue, oldValue } = await request.json();
 
-        if (!id || !field) {
-            return NextResponse.json({ error: 'Missing ID or field' }, { status: 400 });
+        if (!isValidUuid(id) || typeof field !== 'string') {
+            return NextResponse.json({ error: 'Invalid ID or field' }, { status: 400 });
+        }
+
+        if (!ALLOWED_FINANCIAL_FIELDS.includes(field as any)) {
+            return NextResponse.json({ error: 'Field not allowed' }, { status: 400 });
         }
 
         // 1. Update the record

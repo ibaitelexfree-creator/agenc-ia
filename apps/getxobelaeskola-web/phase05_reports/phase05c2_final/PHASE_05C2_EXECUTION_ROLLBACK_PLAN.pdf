@@ -1,0 +1,94 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 3754 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.2 - EXECUTION AND ROLLBACK PLAN) Tj T*
+(Timestamp: 2026-12-20 22:00 +07) Tj T*
+(Mode: documentation/code review only. NO SQL executed, NO database connection made in this) Tj T*
+( phase.) Tj T*
+(Evidence base: Phase 05B/05C.1 live results, repo migration 20260218203000, src/app/api/we) Tj T*
+(ather/route.ts, src/app/api/tools/wind/route.ts, sync-environmental-data.js.) Tj T*
+() Tj T*
+(## Important finding about environments) Tj T*
+(The repo guard \(src/lib/supabase/env-validation.mjs\) declares xbledhifomblirxurtyv a FORBI) Tj T*
+(DDEN production ref for DEVELOP builds, yet in Phase 05A.2 the running getxo-web-develop c) Tj T*
+(ontainer had NEXT_PUBLIC_SUPABASE_URL with exactly this ref. So DEVELOP appears to be usin) Tj T*
+(g the PRODUCTION Supabase project \(container image may predate the guard, or the guard is ) Tj T*
+(bypassed\). Either way this SQL changes the production database, which is the intended targ) Tj T*
+(et; DEVELOP is affected identically. Report this to the project owner.) Tj T*
+() Tj T*
+(## Preconditions \(all must be true\)) Tj T*
+(1. You approve the final SQL \(PHASE_05C2_FINAL.sql\) and the two open decisions: \(a\) weathe) Tj T*
+(r_history read policy: service_role only \(default\) or public read; \(b\) euskalmet_alerts ar) Tj T*
+(ray/jsonb risk handling.) Tj T*
+(2. Supabase backup/PITR confirmed in the dashboard by you.) Tj T*
+(3. Read-only pre-flight \(single run, same hidden-password method\): tables still absent; pg) Tj T*
+(_default_acl for schema public; roles anon/authenticated/service_role exist; no long locks) Tj T*
+(.) Tj T*
+() Tj T*
+(## Execution \(after approval, never automatic\)) Tj T*
+(1. Stage a script on the VPS that reads the approved SQL file and runs it as ONE transacti) Tj T*
+(on \(it already contains BEGIN/COMMIT and self-verification\). Password via hidden prompt, m) Tj T*
+(emory only.) Tj T*
+(2. You run it once in the interactive Hostinger terminal. Expected duration under 5 second) Tj T*
+(s \(lock_timeout 5s, statement_timeout 30s\).) Tj T*
+(3. Read-only post-check: columns, PK, index, RLS flags, effective privileges, zero rows.) Tj T*
+(4. Only then, Phase 05C.3 \(separate authorization\): backup .env as root, add DATABASE_URL,) Tj T*
+( observe one cron cycle, verify rows with SELECT.) Tj T*
+() Tj T*
+(## Idempotence) Tj T*
+(Re-running changes nothing: IF NOT EXISTS, REVOKE/GRANT idempotent, no policy creation, gu) Tj T*
+(ards validate pre-existing structure.) Tj T*
+() Tj T*
+(## Rollback) Tj T*
+(- Before any cron write: BEGIN; DROP TABLE IF EXISTS public.weather_history; DROP TABLE IF) Tj T*
+( EXISTS public.api_cache; COMMIT; \(both are new and empty; no other object depends on them) Tj T*
+(\).) Tj T*
+(- After the cron has written: first export the rows \(read-only SELECT to a root-only file\)) Tj T*
+(, then drop. Or restore from backup. Not executed.) Tj T*
+(- Failure during execution: the transaction rolls back automatically; nothing persists.) Tj T*
+() Tj T*
+(## Migration history synchronization \(documentation only; do NOT run automatically\)) Tj T*
+(State: repo has 20260218203000_weather_history.sql unapplied remotely; remote has migratio) Tj T*
+(ns not in the repo \(20260315153235, 20260315170000, 20260315170001\), so history already dr) Tj T*
+(ifts. 'supabase db push' would reject out-of-order versions and, with --include-all, would) Tj T*
+( re-run 20260218203000 and fail on CREATE POLICY if objects exist.) Tj T*
+(Recommended after a verified manual execution:) Tj T*
+(1. Add a new migration file \(for example supabase/migrations/20261220120000_api_cache_and_) Tj T*
+(weather_history.sql\) containing the approved SQL. Keep the legacy 20260218203000 file unto) Tj T*
+(uched for history.) Tj T*
+ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 763 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(2. Review manually, then record both as applied WITHOUT executing them: supabase migration) Tj T*
+( repair --status applied 20260218203000 and supabase migration repair --status applied 202) Tj T*
+(61220120000 \(run by you, with CLI linked to the project, after verifying the live schema m) Tj T*
+(atches\).) Tj T*
+(3. Run supabase migration list to confirm local and remote match; do not run db push until) Tj T*
+( the 3 remote-only versions are pulled \(supabase db pull\) or reconciled.) Tj T*
+(Alternative: apply via 'supabase db push --include-all' only after editing the legacy file) Tj T*
+(; not recommended because it changes the policy semantics.) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Plan complete. Nothing executed.) Tj T*
+ET
+endstream endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000315 00000 n 
+0000004121 00000 n 
+0000004247 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+5061
+%%EOF

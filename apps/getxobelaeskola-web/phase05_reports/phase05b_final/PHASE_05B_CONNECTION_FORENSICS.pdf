@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2427 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05B - CONNECTION FORENSICS) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Authentication succeeded in the one-shot run. Connection facts come from the live server, ) Tj T*
+(not from assumptions.) Tj T*
+() Tj T*
+(## Evidence) Tj T*
+(- auth: AUTHENTICATION SUCCESSFUL) Tj T*
+(- current_database\(\): postgres | current_user: postgres | current_schema\(\): public) Tj T*
+(- search_path: "$user", public, extensions) Tj T*
+(- Server: PostgreSQL 17.6 on aarch64-unknown-linux-gnu) Tj T*
+(- Client used host aws-1-eu-west-1.pooler.supabase.com:5432, user postgres.xbledhifomblirx) Tj T*
+(urtyv, TLS with rejectUnauthorized:false \(encrypted, certificate chain NOT validated\).) Tj T*
+(- Role flags: rolbypassrls=true, rolsuper=false.) Tj T*
+() Tj T*
+(## Diagnosis of the earlier 28P01) Tj T*
+(- The audit and schema scripts had identical host/port/db/user/TLS/password source \(see ea) Tj T*
+(rlier forensics\).) Tj T*
+(- This run used the same parameters and succeeded. The pooler reports current_user as "pos) Tj T*
+(tgres" \(tenant suffix stripped\), which confirms the earlier error text user "postgres" was) Tj T*
+( NOT evidence of a wrong username.) Tj T*
+(- Therefore the earlier 28P01 is consistent with a different password value typed at that ) Tj T*
+(prompt. Not provable retroactively. Verdict: WARNING \(probable, unproven\).) Tj T*
+(- The project ref in the pooler username matches the intended project \(the server accepted) Tj T*
+( tenant xbledhifomblirxurtyv\). Whether this is the very project behind https://xbledhifomb) Tj T*
+(lirxurtyv.supabase.co used by prod/DEV is supported by the matching ref, not by a separate) Tj T*
+( DB-side check.) Tj T*
+() Tj T*
+(## Queries) Tj T*
+(identity: SELECT current_database\(\), current_user, current_schema\(\), current_setting\('sear) Tj T*
+(ch_path'\), version\(\)) Tj T*
+(rolemeta: SELECT rolname, rolbypassrls, rolsuper FROM pg_roles WHERE rolname=current_user) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Authentication: PASS. TLS certificate validation: NOT VERIFIED \(disabled\). Earlier 28P01 r) Tj T*
+(oot cause: WARNING.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2788
+%%EOF

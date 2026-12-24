@@ -1,15 +1,16 @@
-import { requireInstructor } from '@/lib/auth-guard';
+import { requireAdmin } from '@/lib/auth-guard';
+import { isValidUuid } from '@/lib/security/validation';
 import { NextResponse } from 'next/server';
 
 export async function POST(request: Request) {
     try {
-        const { supabaseAdmin, error: authError } = await requireInstructor();
+        const { supabaseAdmin, error: authError } = await requireAdmin();
         if (authError) return authError;
 
         const body = await request.json();
         const { id, estado_pago, log_seguimiento } = body;
 
-        if (!id) return NextResponse.json({ error: 'Falta ID de inscripción' }, { status: 400 });
+        if (!isValidUuid(id)) return NextResponse.json({ error: 'ID de inscripción inválido' }, { status: 400 });
 
         const updateData: Record<string, unknown> = {};
         if (estado_pago !== undefined) updateData.estado_pago = estado_pago;

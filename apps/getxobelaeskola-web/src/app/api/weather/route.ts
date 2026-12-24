@@ -7,10 +7,10 @@ import { fetchSeaState } from '@/lib/puertos-del-estado';
 export const dynamic = 'force-dynamic';
 
 // In-memory cache for weather data (expires in 5 minutes)
-let cachedWeather: any = null;
-let cachedAlerts: any = null;
-let cachedSeaState: any = null;
-let lastFetchTime: number = 0;
+const cachedWeather: any = null;
+const cachedAlerts: any = null;
+const cachedSeaState: any = null;
+const lastFetchTime: number = 0;
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
 export async function GET(request: NextRequest) {

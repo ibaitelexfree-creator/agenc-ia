@@ -7,15 +7,8 @@ services:
         APP_ENV: develop
         NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:?NEXT_PUBLIC_SUPABASE_URL must be set and non-empty in .env.develop}
         NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:?NEXT_PUBLIC_SUPABASE_ANON_KEY must be set and non-empty in .env.develop}
-        SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
-        STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
-        NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+        NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY:-}
         NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?NEXT_PUBLIC_APP_URL must be set and non-empty in .env.develop}
-        GOOGLE_CALENDAR_ID: ${GOOGLE_CALENDAR_ID}
-        GOOGLE_SERVICE_ACCOUNT_EMAIL: ${GOOGLE_SERVICE_ACCOUNT_EMAIL}
-        GOOGLE_PRIVATE_KEY: ${GOOGLE_PRIVATE_KEY}
-        STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
-        RESEND_API_KEY: ${RESEND_API_KEY}
     image: getxo-web-develop:latest
     container_name: getxo-web-develop
     restart: unless-stopped
@@ -36,7 +29,7 @@ services:
       - "traefik.http.routers.getxo-dev.middlewares=getxo-dev-noindex,getxo-dev-compress"
       - "traefik.http.services.getxo-dev.loadbalancer.server.port=3000"
     env_file:
-      - .env
+      - ${DEVELOP_ENV_FILE:-../.env.develop}
     environment:
       - NODE_ENV=production
       - APP_ENV=develop
@@ -44,6 +37,10 @@ services:
       - PORT=3000
       - HOSTNAME=0.0.0.0
       - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:?NEXT_PUBLIC_APP_URL must be set and non-empty in .env.develop}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     networks:
       - n8n_default
 

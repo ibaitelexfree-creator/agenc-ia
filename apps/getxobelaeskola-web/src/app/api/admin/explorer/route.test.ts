@@ -1,10 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { GET } from './route';
 import { createClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/auth-guard';
 
 // Mock Supabase client
 vi.mock('@/lib/supabase/server', () => ({
     createClient: vi.fn(),
+}));
+
+vi.mock('@/lib/auth-guard', () => ({
+    requireAdmin: vi.fn(),
 }));
 
 vi.mock('next/headers', () => ({
@@ -44,6 +49,7 @@ describe('Admin Explorer API', () => {
             single: vi.fn().mockReturnThis(),
         };
         (createClient as any).mockReturnValue(mockSupabase);
+        (requireAdmin as any).mockResolvedValue({ supabaseAdmin: mockSupabase, error: null });
     });
 
     it('should use efficient batching and avoid N+1 queries for profiles', async () => {

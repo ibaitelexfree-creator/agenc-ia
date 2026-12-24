@@ -1,66 +1,51 @@
-
 import { NextResponse } from 'next/server';
-import { exec } from 'child_process';
-import path from 'path';
-import {
-    extractSupabaseProjectRef,
-    FORBIDDEN_PROD_SUPABASE_REF,
-    isDevelopTarget,
-} from '../../../../lib/supabase/env-validation.mjs';
+import { requireAdmin } from '@/lib/auth-guard';
+import { NotionSyncService } from '@/lib/services/notion-sync';
+
+const ALLOWED_MODES = ['pull', 'push'] as const;
+const ALLOWED_TABLES = [
+    'profiles',
+    'cursos',
+    'ediciones_curso',
+    'inscripciones',
+    'embarcaciones',
+    'reservas_alquiler',
+    'mantenimiento_logs',
+] as const;
 
 export async function POST(req: Request) {
-    const { searchParams } = new URL(req.url);
-    const secret = searchParams.get('secret');
-    const mode = searchParams.get('mode') || 'pull'; // 'pull' or 'push'
-    const table = searchParams.get('table');
-
-    if (secret !== 'getxo_notion_sync_2026_pro') {
-        return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const supabaseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim();
-    if (!supabaseUrl) {
-        return NextResponse.json({ error: 'Supabase configuration missing' }, { status: 500 });
-    }
-
-    if (isDevelopTarget(process.env)) {
-        const ref = extractSupabaseProjectRef(supabaseUrl);
-        if (ref === FORBIDDEN_PROD_SUPABASE_REF || supabaseUrl.toLowerCase().includes(FORBIDDEN_PROD_SUPABASE_REF)) {
-            return NextResponse.json({ error: 'Supabase configuration missing' }, { status: 500 });
-        }
-    }
-
     try {
-        const scriptPath = path.join(process.cwd(), 'scripts', 'supabase-notion-bridge.js');
+        const { error: authError } = await requireAdmin();
+        if (authError) return authError;
 
-        // We run it as a background process to avoid timing out the request
-        const command = `node ${scriptPath} ${mode} ${table || ''}`;
+        const { searchParams } = new URL(req.url);
+        let mode = searchParams.get('mode') || 'pull';
+        let table = searchParams.get('table');
 
-        console.log(`Executing sync command: ${command}`);
-
-        exec(command, {
-            env: {
-                ...process.env,
-                // Ensure env vars are passed if not already in process.env
-                SUPABASE_URL: supabaseUrl,
-                SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
-                NOTION_TOKEN: process.env.NOTION_TOKEN
-            },
-            windowsHide: true
-        }, (error, stdout, stderr) => {
-            if (error) {
-                console.error(`Sync script error: ${error.message}`);
-                return;
+        if (req.headers.get('content-type')?.includes('application/json')) {
+            try {
+                const body = await req.json();
+                if (typeof body?.mode === 'string') mode = body.mode;
+                if (typeof body?.table === 'string') table = body.table;
+            } catch {
+                return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
             }
-            if (stderr) {
-                console.error(`Sync script stderr: ${stderr}`);
-                return;
-            }
-            console.log(`Sync script output: ${stdout}`);
-        });
+        }
 
-        return NextResponse.json({ message: 'Sync started successfully', mode });
-    } catch (err: any) {
-        return NextResponse.json({ error: err.message }, { status: 500 });
+        if (!ALLOWED_MODES.includes(mode as (typeof ALLOWED_MODES)[number])) {
+            return NextResponse.json({ error: 'Invalid sync mode' }, { status: 400 });
+        }
+
+        if (!table || !ALLOWED_TABLES.includes(table as (typeof ALLOWED_TABLES)[number])) {
+            return NextResponse.json({ error: 'Invalid or missing table' }, { status: 400 });
+        }
+
+        const syncService = new NotionSyncService();
+        const result = await syncService.syncTable(table, mode as 'pull' | 'push');
+
+        return NextResponse.json({ message: 'Sync completed successfully', mode, table, result });
+    } catch (err: unknown) {
+        console.error('[notion/sync] Error:', err);
+        return NextResponse.json({ error: 'Notion sync failed' }, { status: 500 });
     }
 }

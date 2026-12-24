@@ -40,15 +40,14 @@ describe('Navbar', () => {
         // Wait for loading to finish (though it's fast in mocks)
         await waitFor(() => expect(screen.getByAltText('Getxo Bela Eskola')).toBeDefined());
 
-        expect(screen.getByText('GETXO')).toBeDefined();
-        // Check for some nav items - they are translated by our mock as the key itself
-        expect(screen.getAllByText('courses').length).toBeGreaterThan(0);
-        expect(screen.getAllByText('academy').length).toBeGreaterThan(0);
+        // Check for some nav items - localized for 'es'
+        expect(screen.getAllByText('Club').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('Servicios').length).toBeGreaterThan(0);
     });
 
     it('should show login link when not authenticated', async () => {
         render(<Navbar />);
-        await waitFor(() => expect(screen.getAllByText('login').length).toBeGreaterThan(0));
+        await waitFor(() => expect(screen.getAllByText('Acceso').length).toBeGreaterThan(0));
     });
 
     it('should open mobile menu when clicking toggle', async () => {

@@ -1,6 +1,9 @@
 import fs from 'fs';
 const N8N_URL = 'https://n8n.srv1368175.hstgr.cloud/api/v1';
-const N8N_API_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJlYmY3NGMyNS0yMTNjLTQ2YjktYTYzYi1lMzQ5ZGUwMjE5NWYiLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwianRpIjoiNmJiMDEyMWUtNDc0Yi00NTIyLWI3MWMtMWJhZTZkZGRmYmMzIiwiaWF0IjoxNzcyMDkxNjE3fQ.sXFkMQMerkFpR6cnmliYVR25yumpL92A8Yy_6Pu9rnI';
+const N8N_API_KEY = process.env.N8N_API_KEY;
+if (!N8N_API_KEY) {
+    throw new Error('Missing required environment variable: N8N_API_KEY');
+}
 
 async function getExecutionDetails(executionId) {
     const url = `${N8N_URL}/executions/${executionId}?includeData=true`;

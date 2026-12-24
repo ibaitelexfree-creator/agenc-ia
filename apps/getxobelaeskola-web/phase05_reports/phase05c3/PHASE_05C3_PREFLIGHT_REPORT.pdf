@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 3992 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.3 - PRE-FLIGHT REPORT) Tj T*
+(Timestamp: 2026-12-20 22:10 +07 \(pre-flight run 2026-12-20T15:01:47Z\)) Tj T*
+(Mode: READ-ONLY pre-flight \(BEGIN READ ONLY\). Evidence: phase05_reports/phase05c3/phase05c) Tj T*
+(3-preflight.json) Tj T*
+() Tj T*
+(## Completeness) Tj T*
+(JSON present \(root 600 on VPS\) with all 16 keys: ts, auth, identity, roles, role_membershi) Tj T*
+(ps, default_acl, targets_absent, create_privs, gen_random_uuid, event_triggers, other_sess) Tj T*
+(ions, blocked_sessions, long_idle_in_tx, locks_on_public, wal_settings, archiver. No query) Tj T*
+( returned an error. Auth: SUCCESSFUL.) Tj T*
+() Tj T*
+(## Findings) Tj T*
+(| Check | Evidence | Verdict |) Tj T*
+(|---|---|---|) Tj T*
+(| Identity | db postgres, user postgres, PostgreSQL 17.6 \(MAINTAIN privilege exists in PG1) Tj T*
+(7\) | PASS |) Tj T*
+(| Targets still absent | to_regclass api_cache = null, weather_history = null | PASS \(noth) Tj T*
+(ing to collide\) |) Tj T*
+(| Roles | anon, authenticated \(NOLOGIN, no BYPASSRLS\); service_role \(NOLOGIN, BYPASSRLS\); ) Tj T*
+(postgres \(BYPASSRLS, not superuser\); authenticator, supabase_admin present | PASS |) Tj T*
+(| Memberships | postgres is a member of anon, authenticated, service_role, authenticator, ) Tj T*
+(supabase_privileged_role, others | NOTE: harmless for the SQL \(checks are per target role\)) Tj T*
+( but postgres inherits those roles' rights; no effect on REVOKEs |) Tj T*
+(| Default ACL \(schema public, creator postgres\) | tables: postgres, anon, authenticated, s) Tj T*
+(ervice_role each get arwdDxtm \(a,r,w,d,D,x,t,m = INSERT, SELECT, UPDATE, DELETE, TRUNCATE,) Tj T*
+( REFERENCES, TRIGGER, MAINTAIN\) granted BY postgres | CONFIRMED: new tables would be wide ) Tj T*
+(open; the SQL's REVOKE \(run by postgres, the grantor\) removes them; verification now also ) Tj T*
+(checks MAINTAIN \(v3\) |) Tj T*
+(| Default ACL creator supabase_admin | applies only to objects created by supabase_admin; ) Tj T*
+(our tables are created by postgres | not applicable |) Tj T*
+(| Privileges | CREATE on schema public: yes; USAGE: yes; CREATE on database: yes | PASS |) Tj T*
+(| gen_random_uuid | 2 matching functions found \(pg_catalog and an extensions-schema copy\);) Tj T*
+( unqualified call resolves via search_path \("$user", public, extensions\) - pg_catalog is s) Tj T*
+(earched first implicitly | PASS |) Tj T*
+(| Event triggers \(8\) | graphql_watch_ddl, graphql_watch_drop, issue_graphql_placeholder, i) Tj T*
+(ssue_pg_cron_access, issue_pg_graphql_access, issue_pg_net_access, pgrst_ddl_watch, pgrst_) Tj T*
+(drop_watch \(all enabled\) | PASS/NOTE: standard Supabase; pgrst_ddl_watch will make PostgRE) Tj T*
+(ST reload its schema cache; PostgREST notification is delivered at COMMIT, after the REVOK) Tj T*
+(Es, so anon sees nothing exposed; pg_graphql honours the final privileges |) Tj T*
+(| Locks / sessions | 0 blocked sessions, 0 idle-in-transaction > 1 min, no locks on public) Tj T*
+( relations; 5 idle client sessions, 2 background extension workers | PASS \(no impediment; ) Tj T*
+(lock_timeout 5s in the SQL covers surprises\) |) Tj T*
+(| WAL archiving \(weak backup indicator\) | archive_mode on, archive_command uses wal-g \(Sup) Tj T*
+(abase managed\), wal_level logical; archived_count 3660, failed_count 0, last archived 2026) Tj T*
+(-12-20T13:10:15Z \(about 1h52m before the check\) | WARNING/INFO: consistent with managed ph) Tj T*
+(ysical backup/PITR, but does NOT prove a usable base backup or restore point |) Tj T*
+() Tj T*
+(## Impediments to executing PHASE_05C3_FINAL_v3.sql) Tj T*
+(Technical: NONE found. SQL syntax itself has still never run against a server \(only a real) Tj T*
+( run validates it; the transaction rolls back on any error\).) Tj T*
+(Non-technical blockers: \(1\) backup/PITR evidence from you is still missing; \(2\) your expli) Tj T*
+(cit approval of v3.) Tj T*
+() Tj T*
+(## Result) Tj T*
+(Pre-flight: PASS. Backup confirmation: NOT CONFIRMED.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+4353
+%%EOF

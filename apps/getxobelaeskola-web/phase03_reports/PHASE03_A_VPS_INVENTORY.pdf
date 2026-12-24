@@ -1,0 +1,72 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2883 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM A: FINAL VPS INVENTORY) Tj T*
+() Tj T*
+(## Objective) Tj T*
+(Reconcile the actual Docker state of `srv1368175` against the Phase 02 Master Handover \(wh) Tj T*
+(ich reported 11 running / 3 exited while listing 12 running\).) Tj T*
+() Tj T*
+(## Scope & Methodology) Tj T*
+(Read-only inspection via `docker ps -a`, `docker compose ls -a`, and container counts.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- **Total containers:** 15) Tj T*
+(- **Running:** 12) Tj T*
+(- **Exited:** 3) Tj T*
+(- **Paused:** 0) Tj T*
+() Tj T*
+(| Container | Status | Application | Network | Published Ports | Persistence | Verdict |) Tj T*
+(|---|---|---|---|---|---|---|) Tj T*
+(| `qdrant-independent` | Up 3 hours | Qdrant | `qdrant-net` | `127.0.0.1:6335->6333`, `127) Tj T*
+(.0.0.1:6336->6334` | `/opt/qdrant/storage` | PASS |) Tj T*
+(| `getxo-web` | Up 2 days | Getxo Bela Eskola Prod | `repo_default` | `3000/tcp` | Repo/DB) Tj T*
+( | PASS |) Tj T*
+(| `getxo-web-develop` | Up 4 days | Getxo Bela Eskola DEV | `getxo-develop_default` | `300) Tj T*
+(0/tcp` | Repo/DB | PASS |) Tj T*
+(| `getxo-web-staging` | Up 2 weeks \(healthy\) | Getxo Bela Eskola Staging | `getxo-staging_) Tj T*
+(default` | `127.0.0.1:3005->3000` | Repo/DB | PASS |) Tj T*
+(| `evolution_api` | Up 2 weeks | Evolution API | `evolution-api_default` | `127.0.0.1:8080) Tj T*
+(->8080` | Volume | PASS |) Tj T*
+(| `postgres_evolution` | Up 2 weeks | Evolution Postgres | `evolution-api_default` | `5432) Tj T*
+(/tcp` | Volume | PASS |) Tj T*
+(| `redis_evolution` | Up 2 weeks | Evolution Redis | `evolution-api_default` | `6379/tcp` ) Tj T*
+(| Volume | PASS |) Tj T*
+(| `n8n-n8n-1` | Up 2 weeks | n8n | `n8n_default` | `127.0.0.1:5678->5678` | Volume | PASS ) Tj T*
+(\(Protected\) |) Tj T*
+(| `n8n-n8n-worker-1` | Up 2 weeks | n8n Worker | `n8n_default` | `5678/tcp` | Volume | PAS) Tj T*
+(S \(Protected\) |) Tj T*
+(| `n8n-postgres` | Up 2 weeks | n8n Postgres | `n8n_default` | `5432/tcp` | Volume | PASS ) Tj T*
+(\(Protected\) |) Tj T*
+(| `redis` | Up 2 weeks | n8n Redis | `n8n_default` | `6379/tcp` | Volume | PASS \(Protected) Tj T*
+(\) |) Tj T*
+(| `n8n-traefik-1` | Up 2 weeks | Traefik | `n8n_default` | `0.0.0.0:80->80`, `0.0.0.0:443-) Tj T*
+(>443` | `/letsencrypt` | PASS \(Protected\) |) Tj T*
+(| `qdrant-standalone` | Exited \(255\) 7 months ago | Legacy Qdrant | - | `6333-6334` \(inact) Tj T*
+(ive\) | Legacy | PRESERVED |) Tj T*
+(| `qdrant` | Exited \(143\) 9 months ago | Legacy Qdrant | - | - | Legacy | PRESERVED |) Tj T*
+(| `n8n-import` | Exited \(0\) 10 months ago | n8n Import | - | - | - | PRESERVED \(Protected\)) Tj T*
+( |) Tj T*
+() Tj T*
+(## Findings & Status) Tj T*
+(- Discrepancy resolved: **12 running + 3 exited = 15 total** \(Phase 02 miscounted 12 as 11) Tj T*
+(\).) Tj T*
+(- **Status: PASS**. Protected resources were not modified.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+3244
+%%EOF

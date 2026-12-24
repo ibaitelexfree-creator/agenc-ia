@@ -1,22 +1,20 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { processScheduledNewsletters } from '@/lib/services/newsletter';
+import { timingSafeEqualSecret } from '@/lib/security/validation';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
     try {
         const authHeader = request.headers.get('authorization');
+        const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
         const cronSecret = process.env.CRON_SECRET;
-        const isCron = cronSecret && authHeader === `Bearer ${cronSecret}`;
-        
-        const url = new URL(request.url);
-        const secretParam = url.searchParams.get('key');
-        const isKeyAuthorized = cronSecret && secretParam === cronSecret;
+        const isCron = Boolean(cronSecret && timingSafeEqualSecret(token, cronSecret));
 
         let isAdmin = false;
 
-        if (!isCron && !isKeyAuthorized) {
+        if (!isCron) {
             try {
                 const supabase = await createClient();
                 const { data: { user } } = await supabase.auth.getUser();
@@ -27,17 +25,15 @@ export async function POST(request: Request) {
                         .select('rol')
                         .eq('id', user.id)
                         .single();
-                    isAdmin = profile?.rol === 'admin' || profile?.rol === 'instructor';
+                    isAdmin = profile?.rol === 'admin';
                 }
-            } catch (e) {
-                console.log('No session in auth check');
+            } catch {
+                // No session
             }
         }
 
-        if (cronSecret) {
-            if (!isCron && !isKeyAuthorized && !isAdmin) {
-                return NextResponse.json({ error: 'Acceso no autorizado' }, { status: 401 });
-            }
+        if (!isCron && !isAdmin) {
+            return NextResponse.json({ error: 'Acceso no autorizado' }, { status: 401 });
         }
 
         const result = await processScheduledNewsletters();

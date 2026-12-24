@@ -30,9 +30,7 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
     video.autoplay = true
     video.loop = true
     video.muted = true
-    // @ts-ignore
     video.playsInline = true
-    // @ts-ignore
     video['webkit-playsinline'] = true
     video.preload = 'metadata'
     video.setAttribute('muted', '')

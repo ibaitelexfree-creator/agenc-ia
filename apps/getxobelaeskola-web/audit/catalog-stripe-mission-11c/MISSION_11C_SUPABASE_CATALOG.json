@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "project_ref": "wdxdxwwnvaekpttvchpy",
+  "reason": "Sandbox network isolation and Supabase CLI EPERM on telemetry.json.tmp prevent live read-only extraction.",
+  "courses": [],
+  "editions": [],
+  "bonuses": [],
+  "variants": []
+}

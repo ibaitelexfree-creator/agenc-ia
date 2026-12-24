@@ -1,10 +1,33 @@
 import { NextResponse } from 'next/server';
-import { createAdminClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/lib/auth-guard';
+
+const ALLOWED_CAMPAIGN_FIELDS = [
+    'nombre',
+    'descripcion',
+    'curso_trigger_id',
+    'curso_objetivo_id',
+    'dias_espera',
+    'descuento_porcentaje',
+    'codigo_cupon',
+    'asunto_email',
+    'cuerpo_email',
+    'activo',
+] as const;
+
+function pickCampaignFields(body: Record<string, unknown>) {
+    const out: Record<string, unknown> = {};
+    for (const key of ALLOWED_CAMPAIGN_FIELDS) {
+        if (body[key] !== undefined) out[key] = body[key];
+    }
+    return out;
+}
 
 export async function GET() {
     try {
-        const supabase = createAdminClient() as any;
-        const { data, error } = await supabase
+        const { supabaseAdmin, error: authError } = await requireAdmin();
+        if (authError) return authError;
+
+        const { data, error } = await (supabaseAdmin as any)
             .from('marketing_campaigns')
             .select(`
                 *,
@@ -16,23 +39,36 @@ export async function GET() {
         if (error) throw error;
         return NextResponse.json({ campaigns: data });
     } catch (error: any) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        console.error('[marketing/campaigns GET]', error);
+        return NextResponse.json({ error: 'Error al obtener campañas' }, { status: 500 });
     }
 }
 
 export async function POST(request: Request) {
     try {
-        const supabase = createAdminClient() as any;
+        const { supabaseAdmin, error: authError } = await requireAdmin();
+        if (authError) return authError;
+
         const body = await request.json();
-        const { data, error } = await supabase
+        if (!body || typeof body !== 'object' || Array.isArray(body)) {
+            return NextResponse.json({ error: 'Cuerpo de solicitud inválido' }, { status: 400 });
+        }
+
+        const payload = pickCampaignFields(body as Record<string, unknown>);
+        if (Object.keys(payload).length === 0) {
+            return NextResponse.json({ error: 'No hay campos válidos' }, { status: 400 });
+        }
+
+        const { data, error } = await (supabaseAdmin as any)
             .from('marketing_campaigns')
-            .insert([body])
+            .insert([payload])
             .select()
             .single();
 
         if (error) throw error;
         return NextResponse.json({ campaign: data });
     } catch (error: any) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        console.error('[marketing/campaigns POST]', error);
+        return NextResponse.json({ error: 'Error al crear campaña' }, { status: 500 });
     }
 }

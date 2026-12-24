@@ -1,0 +1,6 @@
+Asset,Original Size (Bytes),Optimized Size (Bytes),Reduction %,Fast Start,Status
+public/videos/sea-video-s2.mp4,48369937,N/A,0%,NO (mdat < moov),BLOCKED (No FFmpeg)
+public/videos/sea-video-s3.mp4,43131328,N/A,0%,NO (mdat < moov),BLOCKED (No FFmpeg)
+public/images/home/parallax/Fluffy_clouds_drifting_across_sky_202606160528.mp4,1385828,N/A,0%,NO (mdat < moov),BLOCKED (No FFmpeg)
+public/videos/sea-video-s2-poster.webp,0 (missing),N/A,N/A,N/A,BLOCKED (No FFmpeg)
+public/videos/sea-video-s3-poster.webp,0 (missing),N/A,N/A,N/A,BLOCKED (No FFmpeg)

@@ -2,26 +2,7 @@ import { requireAuth } from '@/lib/auth-guard';
 import { NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { Course, CourseEdition, Inscription } from '@/types/courses';
-
-function getPublicOrigin(request: Request) {
-    const forwardedHost = request.headers.get('x-forwarded-host');
-    const host = request.headers.get('host');
-    const originHeader = request.headers.get('origin');
-    
-    if (originHeader && !originHeader.includes('localhost') && !originHeader.includes('127.0.0.1')) {
-        return originHeader;
-    }
-    
-    let resolvedHost = forwardedHost || host || 'localhost:3000';
-    const protocol = request.headers.get('x-forwarded-proto') || 
-                     (resolvedHost.includes('localhost') || resolvedHost.includes('127.0.0.1') ? 'http' : 'https');
-                     
-    if (process.env.NODE_ENV === 'production' && (resolvedHost.includes('localhost') || resolvedHost.includes('127.0.0.1'))) {
-        return 'https://getxobelaeskola.cloud';
-    }
-    
-    return `${protocol}://${resolvedHost}`;
-}
+import { getPublicOrigin } from '@/lib/security/origin-resolver';
 
 export async function POST(request: Request) {
     if (!stripe) {
@@ -219,49 +200,18 @@ export async function POST(request: Request) {
 
             return NextResponse.json({ url: `${origin}/${locale}/student/dashboard?success=true` });
         }
-        // --- MEMBERSHIP VERIFICATION (Strict validation) ---
+        // --- MEMBERSHIP VERIFICATION (Strict server-side validation) ---
         if (isMember) {
-            const partNombre = (registrationDetails?.nombre || '').trim().toLowerCase();
-            const partApellidos = (registrationDetails?.apellidos || '').trim().toLowerCase();
-            const partDni = (registrationDetails?.dni || '').trim().toUpperCase();
+            const { data: activeSub } = await supabase
+                .from('subscriptions')
+                .select('id')
+                .eq('user_id', user.id)
+                .eq('status', 'active')
+                .limit(1)
+                .maybeSingle();
 
-            const parentNombre = (profile?.nombre || '').trim().toLowerCase();
-            const parentApellidos = (profile?.apellidos || '').trim().toLowerCase();
-            const parentDni = (profile?.dni || '').trim().toUpperCase();
-
-            // Check if the participant is the parent
-            const isParentParticipant = 
-                (partNombre && parentNombre && partNombre === parentNombre) ||
-                (partDni && parentDni && partDni === parentDni);
-
-            if (isParentParticipant) {
-                if (profile?.status_socio !== 'activo') {
-                    return NextResponse.json({ error: 'El participante seleccionado (tú) no tiene una membresía de socio activa.' }, { status: 400 });
-                }
-            } else {
-                // If not the parent, check the children list
-                let childMatch: any = null;
-                if (profile?.avatar_url && profile.avatar_url.startsWith('children_json:')) {
-                    try {
-                        const children = JSON.parse(profile.avatar_url.replace('children_json:', ''));
-                        childMatch = children.find((c: any) => {
-                            const cNombre = (c.nombre || '').trim().toLowerCase();
-                            const cApellidos = (c.apellidos || '').trim().toLowerCase();
-                            const cDni = (c.dni || '').trim().toUpperCase();
-                            return (cNombre && partNombre && cNombre === partNombre) || (cDni && partDni && cDni === partDni);
-                        });
-                    } catch (e) {
-                        console.error('Error parsing children list in checkout verification:', e);
-                    }
-                }
-
-                if (!childMatch) {
-                    return NextResponse.json({ error: 'No se pudo verificar la identidad del participante en tu ficha de familiares.' }, { status: 400 });
-                }
-
-                if (!childMatch.is_member) {
-                    return NextResponse.json({ error: `El participante ${childMatch.nombre} no tiene una membresía de socio activa.` }, { status: 400 });
-                }
+            if (profile?.status_socio !== 'activo' && !activeSub) {
+                return NextResponse.json({ error: 'No tienes una membresía de socio activa.' }, { status: 400 });
             }
         }
 

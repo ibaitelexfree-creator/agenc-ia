@@ -1,5 +1,6 @@
 
 import { requireInstructor } from '@/lib/auth-guard';
+import { sanitizePostgrestFilter } from '@/lib/security/validation';
 import { NextResponse } from 'next/server';
 
 export async function GET(_request: Request) {
@@ -28,11 +29,15 @@ export async function GET(_request: Request) {
         }
 
         if (query) {
+            const safeQuery = sanitizePostgrestFilter(query);
+            if (!safeQuery) {
+                return NextResponse.json({ rentals: [], total: 0 });
+            }
             // Search profiles for matching names or emails
             const { data: matchedProfiles } = await supabaseAdmin
                 .from('profiles')
                 .select('id')
-                .or(`nombre.ilike.%${query}%,apellidos.ilike.%${query}%`)
+                .or(`nombre.ilike.%${safeQuery}%,apellidos.ilike.%${safeQuery}%`)
                 .limit(50);
 
             const matchedProfileIds = matchedProfiles?.map((p: any) => p.id) || [];
@@ -41,7 +46,7 @@ export async function GET(_request: Request) {
             const { data: matchedServices } = await supabaseAdmin
                 .from('servicios_alquiler')
                 .select('id')
-                .or(`nombre_es.ilike.%${query}%,nombre_eu.ilike.%${query}%`)
+                .or(`nombre_es.ilike.%${safeQuery}%,nombre_eu.ilike.%${safeQuery}%`)
                 .limit(50);
 
             const matchedServiceIds = matchedServices?.map((s: any) => s.id) || [];
@@ -50,9 +55,9 @@ export async function GET(_request: Request) {
             // 1. Matches in profile or service (from previous queries)
             // 2. Direct matches in the rentals table (status, payment, options, etc.)
             const conditions = [
-                `estado_entrega.ilike.%${query}%`,
-                `estado_pago.ilike.%${query}%`,
-                `opcion_seleccionada.ilike.%${query}%`
+                `estado_entrega.ilike.%${safeQuery}%`,
+                `estado_pago.ilike.%${safeQuery}%`,
+                `opcion_seleccionada.ilike.%${safeQuery}%`
             ];
 
             if (matchedProfileIds.length > 0) {

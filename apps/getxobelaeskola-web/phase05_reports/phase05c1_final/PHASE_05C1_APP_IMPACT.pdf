@@ -1,0 +1,49 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1938 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.1 - IMPACT ON src/app/api/weather/route.ts, PRODUCTION AND DEVELOP) Tj T*
+(Timestamp: 2026-12-20 21:55 +07 \(inspection run 2026-12-20T14:48:35Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY, SELECT/catalog only\). No secrets.) Tj T*
+(Evidence: phase05_reports/phase05c1-result.json \(13,756 B; first line is an ls header from) Tj T*
+( the SSH copy, JSON body intact\)) Tj T*
+() Tj T*
+(## Code facts \(src/app/api/weather/route.ts\)) Tj T*
+(- Reads api_cache \(keys weather_current, euskalmet_alerts, sea_state\) through createAdminC) Tj T*
+(lient \(service role\).) Tj T*
+(- If history=true reads weather_history ordered by timestamp desc limit 48.) Tj T*
+(- Falls back to live fetchWeatherData\(\) / simulated Getxo values and default sea state whe) Tj T*
+(n cache is empty. Error from missing table is not thrown by supabase-js; data is null and ) Tj T*
+(the code is null-safe.) Tj T*
+() Tj T*
+(## Effective impact today \(deduced from code, not live-tested\)) Tj T*
+(- Production and DEVELOP share the same Supabase project \(same NEXT_PUBLIC_SUPABASE_URL\), ) Tj T*
+(so both are affected identically.) Tj T*
+(- Weather endpoint stays up but degraded: it never serves cached data, always does a live ) Tj T*
+(fetch or simulated fallback, alerts list is empty \(euskalmet alerts only come from cache\),) Tj T*
+( sea state is the hard-coded simulated default, history is empty.) Tj T*
+(- /api/tools/wind and the WindSensor component also reference these tables \(not analyzed i) Tj T*
+(n depth here\).) Tj T*
+(- Creating the tables will change behavior for BOTH environments at once as soon as the cr) Tj T*
+(on writes data. Positive effect expected; shared-database blast radius noted.) Tj T*
+(- weather_logs is not read by this route, so leaving it untouched has no app impact.) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Impact assessed: PASS \(static analysis\). Live behavior: NOT VERIFIED.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2299
+%%EOF

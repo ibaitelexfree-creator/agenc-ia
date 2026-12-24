@@ -1,0 +1,6 @@
+Asset,Original Size (Bytes),Optimized Size (Bytes),Reduction %,Codec,Duration,Resolution,FPS,Fast Start,Status
+public/videos/sea-video-s2.mp4,48369937,3725963,92.3%,h264,10.00s,1920x1080,24,YES (moov < mdat),PASS
+public/videos/sea-video-s3.mp4,43131328,3714125,91.4%,h264,10.00s,1920x1080,24,YES (moov < mdat),PASS
+public/images/home/parallax/Fluffy_clouds_drifting_across_sky_202606160528.mp4,1385828,320866,76.8%,h264,8.00s,1280x720,24,YES (moov < mdat),PASS
+public/videos/sea-video-s2-poster.webp,0,287476,N/A,webp,N/A,1280x720,N/A,N/A,PASS
+public/videos/sea-video-s3-poster.webp,0,274370,N/A,webp,N/A,1280x720,N/A,N/A,PASS

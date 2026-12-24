@@ -56,10 +56,12 @@ async function testSkills() {
     }
 
     if (!userId) {
+        const testPassword = process.env.TEST_USER_PASSWORD;
+        if (!testPassword) throw new Error('Missing required environment variable: TEST_USER_PASSWORD');
         console.log("Creating test user...");
         const { data: newUser, error: createError } = await supabase.auth.admin.createUser({
             email: email,
-            password: 'password123',
+            password: testPassword,
             email_confirm: true
         });
         if (createError) {

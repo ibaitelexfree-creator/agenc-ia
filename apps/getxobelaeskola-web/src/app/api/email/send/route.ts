@@ -1,24 +1,21 @@
 import { NextResponse } from 'next/server';
 import { resend, DEFAULT_FROM_EMAIL } from '@/lib/resend';
 import { createClient } from '@/lib/supabase/server';
+import { timingSafeEqualSecret } from '@/lib/security/validation';
 
 /**
  * API interna para envío de correos.
- * Protegida: requiere ser Staff o tener un API_SECRET_KEY (opcional para webhooks externos si se desea)
- */
-/**
- * API interna para envío de correos.
- * Protegida: requiere ser Staff/Admin O tener un X-API-KEY válido.
+ * Protegida: requiere ser Admin O tener un X-API-KEY válido (INTERNAL_API_SECRET).
  */
 export async function POST(request: Request) {
     try {
         const apiKey = request.headers.get('x-api-key');
-        const systemSecret = process.env.INTERNAL_API_SECRET || 'getxo-secret-2024'; // Fallback for dev
+        const systemSecret = process.env.INTERNAL_API_SECRET;
 
         let authorized = false;
 
-        // 1. Check if it's a server-to-server call with valid API Key
-        if (apiKey === systemSecret) {
+        // 1. Check if it's a server-to-server call with valid API Key (no fallback secret)
+        if (systemSecret && timingSafeEqualSecret(apiKey, systemSecret)) {
             authorized = true;
         }
 

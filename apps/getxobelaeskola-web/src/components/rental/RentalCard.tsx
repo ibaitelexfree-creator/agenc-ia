@@ -66,6 +66,10 @@ export default function RentalCard({ service, locale, index, isSocio = false, on
             return '/images/atraque-piragua.png';
         }
 
+        if (slug === 'atraque-velero' || slug.includes('atraque-velero') || slug.includes('sailboat-mooring') || n.includes('atraque velero') || n.includes('atraque de velero')) {
+            return '/images/atraque-velero-v2.jpg';
+        }
+
         // ✅ Priority 1: Use DB image if it's valid and specific (not a placeholder)
         const hasValidDbImage = dbImg
             && dbImg.startsWith('/images/')

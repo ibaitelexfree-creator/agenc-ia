@@ -1,0 +1,2 @@
+# PHASE 10F-20 — SCHEMA OBJECT REQUIREMENTS
+A valid baseline must reproduce: schemas (`public`), 82+ tables, columns/types/defaults, PKs, FKs, unique/check constraints, indexes, sequences, custom types/enums, functions/triggers, views, RLS enabled/forced state, RLS policies, grants, extensions (`pgcrypto`, `uuid-ossp`, etc.), and storage buckets/policies (distinguishing DB objects from platform-managed `auth`/`storage`/`realtime` internals).

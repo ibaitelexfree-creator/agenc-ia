@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2220 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.3 - BACKUP/PITR CONFIRMATION AND PRE-FLIGHT STATUS) Tj T*
+(Timestamp: 2026-12-20 22:05 +07) Tj T*
+(Mode: local analysis + staged read-only pre-flight. NO database connection, NO DDL, NO VPS) Tj T*
+( config change.) Tj T*
+() Tj T*
+(## B. Backup / PITR) Tj T*
+(I cannot confirm a usable backup. No Supabase dashboard, Management API token or CLI login) Tj T*
+( is available to me, and a dashboard toggle does not prove a restorable backup. SQL-visibl) Tj T*
+(e signals \(wal_level, archive_mode, pg_stat_archiver\) are collected by the pre-flight but ) Tj T*
+(are WEAK indicators only.) Tj T*
+(Status: NOT CONFIRMED. Required evidence from you \(any ONE\):) Tj T*
+(1. Dashboard > Database > Backups screenshot/text showing a completed daily backup dated w) Tj T*
+(ithin the last 24 h \(and, for PITR, the earliest and latest recovery point\), AND your conf) Tj T*
+(irmation that a restore of that backup is possible on your plan; or) Tj T*
+(2. A fresh logical dump of the schema and \(small\) data taken by you, stored outside the VP) Tj T*
+(S.) Tj T*
+(Because both new tables are brand new and empty, the realistic exposure of this DDL is sma) Tj T*
+(ll \(it creates 2 tables and changes privileges only on them\), but you asked not to assume.) Tj T*
+() Tj T*
+(## A. Pre-flight \(read-only\) - staged, not yet run) Tj T*
+(Script /tmp/phase05c3-preflight.js \(mode 600, node --check OK on VPS\). Queries inside BEGI) Tj T*
+(N READ ONLY: identity; roles \(BYPASSRLS flags\) and memberships; pg_default_acl; target tab) Tj T*
+(les still absent; CREATE privilege on schema public; gen_random_uuid availability; event t) Tj T*
+(riggers that could interfere with DDL; other sessions, blocked sessions, idle-in-transacti) Tj T*
+(on, locks on public relations; WAL archiver indicators. It needs ONE hidden password promp) Tj T*
+(t that I cannot provide from my terminal \(no TTY\).) Tj T*
+(Command to run once in the Hostinger interactive terminal:) Tj T*
+(  cd /opt/getxo-sailing && NODE_PATH=/opt/getxo-sailing/node_modules node /tmp/phase05c3-p) Tj T*
+(reflight.js) Tj T*
+(Output: /tmp/phase05c3-preflight.json \(no credentials\).) Tj T*
+(Status: NOT RUN \(waiting for you\).) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2581
+%%EOF

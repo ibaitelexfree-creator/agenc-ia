@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2364 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.3 - euskalmet_alerts SERIALIZATION FIX \(LOCAL TESTS\)) Tj T*
+(Timestamp: 2026-12-20 22:05 +07) Tj T*
+(Mode: local analysis + staged read-only pre-flight. NO database connection, NO DDL, NO VPS) Tj T*
+( config change.) Tj T*
+() Tj T*
+(## Proposed fix \(NOT applied to the VPS\)) Tj T*
+(File: phase05_reports/phase05c3/sync-environmental-data.PROPOSED.js \(copy\). Single-line ch) Tj T*
+(ange, line 51:) Tj T*
+(  before: ['euskalmet_alerts', alerts]) Tj T*
+(  after:  ['euskalmet_alerts', JSON.stringify\(alerts\)]) Tj T*
+(The proposed file differs from the original copy in exactly one line \(test-verified\). The ) Tj T*
+(VPS script \(sha256 30da44ff...d17\) is untouched. Note: the local ORIGINAL copy was re-enco) Tj T*
+(ded when saved \(hash differs\); before any deployment the patch must be applied to the VPS ) Tj T*
+(file itself, preserving its line endings.) Tj T*
+() Tj T*
+(## Local test \(node phase05_reports/phase05c3/serialization-test.js, pg 8.19.0 = VPS versi) Tj T*
+(on\)) Tj T*
+(| Case | Original param sent | Proposed param sent | Result |) Tj T*
+(|---|---|---|---|) Tj T*
+(| empty array [] | {} \(valid JSON but WRONG type: object\) | [] | PASS, proposed correct |) Tj T*
+(| array of 2 alert objects \(with quotes/backslashes\) | {"{\\"level\\":...}", ...} \(INVALID J) Tj T*
+(SON\) | valid JSON array, round-trips identically | PASS |) Tj T*
+(| plain object \(weather_current, sea_state, aemet\) | valid JSON object | unchanged | PASS ) Tj T*
+(\(no change needed\) |) Tj T*
+(- After JSON.parse the proposed value is an Array, so route.ts Array.isArray\(alerts\) filte) Tj T*
+(r keeps working.) Tj T*
+(- Confirms the Phase 05C.2 hypothesis: original code writes {} for no alerts and an invali) Tj T*
+(d-JSON literal for non-empty alerts \(PostgreSQL would reject it with 22P02 on jsonb\).) Tj T*
+(- Limitation: PostgreSQL's own jsonb parser was approximated with JSON.parse; no database ) Tj T*
+(contacted, nothing written to Supabase.) Tj T*
+(- Other parameters: station/numeric values are scalar; weather object and sea_state object) Tj T*
+( serialize correctly.) Tj T*
+(Deployment \(needs your separate authorization\): backup the script, apply the one-line chan) Tj T*
+(ge on the VPS, node --check, observe one cron cycle.) Tj T*
+(Result: PASS \(local\). Remote deployment: NOT AUTHORIZED.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2725
+%%EOF

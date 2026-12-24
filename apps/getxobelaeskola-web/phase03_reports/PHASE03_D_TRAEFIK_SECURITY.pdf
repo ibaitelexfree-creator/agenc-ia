@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1101 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM D: TRAEFIK SECURITY REVIEW) Tj T*
+() Tj T*
+(## Objective) Tj T*
+(Assess actual exposure of `--api.insecure=true` on `n8n-traefik-1` without modifying n8n.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- `n8n-traefik-1` Cmd includes `--api.insecure=true`.) Tj T*
+(- Published ports: `0.0.0.0:80->80/tcp`, `0.0.0.0:443->443/tcp` \(port `8080` is NOT publis) Tj T*
+(hed by Traefik\).) Tj T*
+(- Host `127.0.0.1:8080/api/overview` returned `HTTP 404` \(port `127.0.0.1:8080` is occupie) Tj T*
+(d by `evolution_api`, not Traefik\).) Tj T*
+(- **Distinction:**) Tj T*
+(  - Insecure API enabled: **YES** \(inside container\).) Tj T*
+(  - Reachable from host: **NO** \(port 8080 not published\).) Tj T*
+(  - Reachable publicly: **NO**.) Tj T*
+(  - Reachable from `n8n_default` Docker network: **YES** \(on container IP `172.18.0.7:8080) Tj T*
+(` from other containers on `n8n_default`\).) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS** \(Low risk; isolated to `n8n_default` internal network\). Protected n8n w) Tj T*
+(as not modified.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1462
+%%EOF
