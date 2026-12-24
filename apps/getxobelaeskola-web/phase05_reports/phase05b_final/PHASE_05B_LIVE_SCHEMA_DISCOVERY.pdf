@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2798 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05B - LIVE SCHEMA DISCOVERY) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Neither public.api_cache nor public.weather_history exists in ANY schema of the live datab) Tj T*
+(ase.) Tj T*
+() Tj T*
+(## Evidence) Tj T*
+(- Schemas: auth, extensions, graphql, graphql_public, net, public, realtime, storage, supa) Tj T*
+(base_functions, supabase_migrations, vault.) Tj T*
+(- pg_class search for relname IN \('api_cache','weather_history'\) across all schemas: 0 row) Tj T*
+(s \(targets = []\).) Tj T*
+(- columns, constraints, indexes, privileges, policies for those names: all empty \(nothing ) Tj T*
+(to describe\).) Tj T*
+(- Application tables in public \(56\): actividades, audit_logs, blog_posts, bonos_usuario, b) Tj T*
+(ranch_prices, branches, categorias, certificados, cursos, desafios_diarios, ediciones_curs) Tj T*
+(o, embarcaciones, evaluaciones, experiencias, financial_edits, habilidades, habilidades_al) Tj T*
+(umno, horas_navegacion, indexing_log, inscripciones, instructores, intentos_desafios, inte) Tj T*
+(ntos_evaluacion, legal_consents, logros, logros_alumno, mantenimiento_logs, marketing_camp) Tj T*
+(aigns, marketing_history, modulos, movimientos_bono, newsletter_subscriptions, newsletters) Tj T*
+(, niveles_formacion, order_items, orders, post_translations, posts, preguntas, processed_w) Tj T*
+(eather_alerts, product_translations, products, profiles, progreso_alumno, reservas_alquile) Tj T*
+(r, reviews, servicios_alquiler, sesion_asistentes, sesiones, stripe_events_log, tenants, t) Tj T*
+(ipos_bono, unidades_didacticas, user_weekly_challenge_progress, weather_logs, weekly_chall) Tj T*
+(enge_templates, weekly_challenges.) Tj T*
+(- Weather-related tables that DO exist: public.weather_logs, public.processed_weather_aler) Tj T*
+(ts. Their columns were not inspected in this run; they must NOT be assumed to be renamed v) Tj T*
+(ersions of the target tables.) Tj T*
+(- Row counts and cache keys: not applicable \(no tables\). The script's count/key/duplicate ) Tj T*
+(probes were correctly skipped.) Tj T*
+() Tj T*
+(## Queries) Tj T*
+(schemas \(information_schema.schemata\), appTables \(information_schema.tables excl. system s) Tj T*
+(chemas\), targets \(pg_class JOIN pg_namespace\), columns, constraints \(pg_constraint\), index) Tj T*
+(es \(pg_indexes\).) Tj T*
+() Tj T*
+(## Results) Tj T*
+(api_cache exists: FAIL \(absent\). weather_history exists: FAIL \(absent\). Matches repository) Tj T*
+( migration state: FAIL.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+3159
+%%EOF

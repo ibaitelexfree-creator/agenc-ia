@@ -1,8 +1,11 @@
 import React from 'react';
 import { createClient } from '@/lib/supabase/server';
 import RentalClient from '@/components/rental/RentalClient';
-import { getTranslations } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
+import { pickMessages } from '@/lib/i18n/namespaces';
 import { Metadata } from 'next';
+import { escapeJsonLd } from '@/lib/security/privacy-sanitizer';
 import { getSeoAlternates, siteUrl } from '@/lib/seo';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -64,6 +67,7 @@ interface Service {
 export default async function RentalPage({ params: { locale } }: { params: { locale: string } }) {
     const t = await getTranslations({ locale, namespace: 'rental_page' });
     const tData = await getTranslations({ locale, namespace: 'rentals_data' });
+    const messages = await getMessages({ locale });
     const supabase = createClient();
     let services: Service[] = [];
     const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://getxobelaeskola.cloud';
@@ -167,6 +171,9 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
                 if (s.slug === 'alquiler-piragua-1') {
                     return { ...s, imagen_url: '/images/canoe-rental.jpg' };
                 }
+                if (s.slug === 'atraque-velero') {
+                    return { ...s, imagen_url: '/images/atraque-velero-v2.jpg' };
+                }
                 return s;
             });
 
@@ -190,7 +197,7 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
                 { id: '11', slug: 'alquiler-420-pro', nombre: '420', nombre_es: '420', nombre_eu: '420', descripcion: 'Embarcación de vela ligera tipo 420', imagen_url: '/images/420.jpg', precio_base: 45, activo: true, categoria: 'veleros' },
                 { id: 'bono-vl', slug: 'bono-vela-ligera', nombre: 'Bono Vela Ligera, crucero y/o windsurf', nombre_es: 'Bono Vela Ligera, crucero y/o windsurf', nombre_eu: 'Bela Arina, gurutzontzia eta/edo windsurf bonua', descripcion: 'Bono de 4 salidas', imagen_url: '/images/dinghy-sailing-voucher.jpg', precio_base: 150, activo: true, categoria: 'bonos' },
                 { id: 'bono-ws', slug: 'bono-windsurf', nombre: 'Bono de Windsurf', nombre_es: 'Bono de Windsurf', nombre_eu: 'Windsurf Bonua', descripcion: 'Bono de 4 salidas de 2,5 horas', imagen_url: '/images/alquiler-windsurf-pro.jpg', precio_base: 110, activo: true, categoria: 'bonos' },
-                { id: '18', slug: 'atraque-velero', nombre: 'Atraque Velero', nombre_es: 'Atraque Velero', nombre_eu: 'Belontzi Atrakatzea', descripcion: 'Atraque mensual para velero: 50 €/mes. Matrícula 50 €', imagen_url: '/images/atraque-velero.webp', precio_base: 50, activo: true, categoria: 'atraques' },
+                { id: '18', slug: 'atraque-velero', nombre: 'Atraque Velero', nombre_es: 'Atraque Velero', nombre_eu: 'Belontzi Atrakatzea', descripcion: 'Atraque mensual para velero: 50 €/mes. Matrícula 50 €', imagen_url: '/images/atraque-velero-v2.jpg', precio_base: 50, activo: true, categoria: 'atraques' },
                 { id: 'at-ws', slug: 'atraque-windsurf', nombre: 'Atraque Windsurf', nombre_es: 'Atraque Windsurf', nombre_eu: 'Windsurf Atrakatzea', descripcion: 'Atraque para windsurf: 30 €/mes. Matrícula 50 €', imagen_url: '/images/experiences/windsurf-board-mooring.jpg', precio_base: 30, activo: true, categoria: 'atraques' },
                 { id: 'at-pi', slug: 'atraque-piragua', nombre: 'Atraque Piragua Individual', nombre_es: 'Atraque Piragua Individual', nombre_eu: 'Piragua Bakarkako Atrakatzea', descripcion: 'Atraque piragua individual: Anual 25 €/mes · Mensual 35 €. Matrícula 50 €', imagen_url: '/images/canoe-mooring.jpg', precio_base: 25, activo: true, categoria: 'atraques' },
                 { id: 'at-pd', slug: 'atraque-piragua-doble', nombre: 'Atraque Piragua Doble', nombre_es: 'Atraque Piragua Doble', nombre_eu: 'Piragua Bikoitzeko Atrakatzea', descripcion: 'Atraque piragua doble: Anual 30 €/mes · Mensual 40 €. Matrícula 50 €', imagen_url: '/images/double-canoe-mooring.jpg', precio_base: 30, activo: true, categoria: 'atraques' },
@@ -239,7 +246,7 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
         <main className="min-h-[100dvh] w-full bg-nautical-black text-sea-foam selection:bg-accent selection:text-nautical-black">
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                dangerouslySetInnerHTML={{ __html: escapeJsonLd(jsonLd) }}
             />
 
             {/* Cinematic Header Section */}
@@ -249,16 +256,18 @@ export default async function RentalPage({ params: { locale } }: { params: { loc
                 <div className="absolute top-[20%] left-0 w-[400px] h-[400px] bg-brass-gold/5 blur-[100px] rounded-full -translate-x-1/2 pointer-events-none" />
 
                 <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-                    <RentalClient
-                        services={(services as any[]) || []}
-                        locale={locale}
-                        headerData={{
-                            eyebrow: t('header_eyebrow'),
-                            titlePrefix: t('title_prefix'),
-                            titleHighlight: t('title_highlight'),
-                            description: t('description')
-                        }}
-                    />
+                    <NextIntlClientProvider messages={pickMessages(messages, ['rental_page', 'rentals_data'])} locale={locale}>
+                        <RentalClient
+                            services={(services as any[]) || []}
+                            locale={locale}
+                            headerData={{
+                                eyebrow: t('header_eyebrow'),
+                                titlePrefix: t('title_prefix'),
+                                titleHighlight: t('title_highlight'),
+                                description: t('description')
+                            }}
+                        />
+                    </NextIntlClientProvider>
 
                     {/* Bottom Note / Disclosure */}
                     <div className="w-full max-w-7xl mx-auto mt-8 sm:mt-16 md:mt-20 landscape:mt-8 pb-12 sm:pb-20">

@@ -2,14 +2,19 @@
 import { NextResponse } from 'next/server';
 import { fetchEuskalmetAlerts } from '@/lib/euskalmet';
 import { resend, DEFAULT_FROM_EMAIL } from '@/lib/resend';
+import { escapeHtml, timingSafeEqualSecret } from '@/lib/security/validation';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: Request) {
-    // Basic protection (could use a secret key in header)
-    const { searchParams } = new URL(req.url);
-    const key = searchParams.get('key');
-    if (process.env.CRON_SECRET && key !== process.env.CRON_SECRET) {
+    const cronSecret = process.env.CRON_SECRET;
+    if (!cronSecret) {
+        return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
+    }
+
+    const authHeader = req.headers.get('authorization');
+    const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+    if (!timingSafeEqualSecret(token, cronSecret)) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -24,11 +29,11 @@ export async function GET(req: Request) {
             if (activeAlerts.length > 0) {
                 // Formatting for email
                 const emailContent = activeAlerts.map((a: any) => `
-                    <h3>ALERTA: ${a.phenomenon || 'Meteorológica'}</h3>
-                    <p><strong>Nivel:</strong> ${a.level}</p>
-                    <p><strong>Comienzo:</strong> ${a.start || '---'}</p>
-                    <p><strong>Fin:</strong> ${a.end || '---'}</p>
-                    <p>${a.description || ''}</p>
+                    <h3>ALERTA: ${escapeHtml(a.phenomenon || 'Meteorológica')}</h3>
+                    <p><strong>Nivel:</strong> ${escapeHtml(a.level)}</p>
+                    <p><strong>Comienzo:</strong> ${escapeHtml(a.start || '---')}</p>
+                    <p><strong>Fin:</strong> ${escapeHtml(a.end || '---')}</p>
+                    <p>${escapeHtml(a.description || '')}</p>
                 `).join('<hr/>');
 
                 if (resend) {

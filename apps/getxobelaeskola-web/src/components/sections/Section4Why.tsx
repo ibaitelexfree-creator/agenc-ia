@@ -1,7 +1,7 @@
 // src/components/sections/Section4Why.tsx
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
@@ -126,6 +126,14 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
 
   const sectionRef = useRef<HTMLElement>(null)
   const [containerWidth, setContainerWidth] = useState(1440)
+  // SSR renders with a 1440px guess; hide the wave/sunset geometry until the real width is measured
+  const [isMeasured, setIsMeasured] = useState(false)
+
+  useLayoutEffect(() => {
+    const w = sectionRef.current?.offsetWidth
+    if (w && w > 0) setContainerWidth(w)
+    setIsMeasured(true)
+  }, [])
 
   useEffect(() => {
     const checkSize = () => {
@@ -139,9 +147,9 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
     if (!el || typeof ResizeObserver === 'undefined') {
       return () => window.removeEventListener('resize', checkSize)
     }
-    const observer = new ResizeObserver((entries) => {
-      const w = entries[0]?.contentRect.width
-      if (w && w > 0) {
+    const observer = new ResizeObserver(() => {
+      const w = el.offsetWidth
+      if (w > 0) {
         setContainerWidth(w)
       }
     })
@@ -180,7 +188,8 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
   const hLeft = Math.min(188, Math.max(64, 0.13 * containerWidth))
   const hRight = Math.min(150, Math.max(52, 0.105 * containerWidth))
   const hTotal = hLeft + hRight
-  const lx = (x: number) => ((-0.14 + x * 0.587) * containerWidth).toFixed(2)
+  const splitX = containerWidth < 768 ? 0.317 : 0.447
+  const lx = (x: number) => ((-0.14 + x * (splitX + 0.14)) * containerWidth).toFixed(2)
   const ly = (y: number) => (y * hLeft).toFixed(2)
 
   return (
@@ -196,13 +205,14 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
     >
       {/* ClipPath unificado 1:1 para el fondo marino (sincronizado con la animación de la ola) */}
       {isSupportedWave && (() => {
-        const dotX = ((0.447 + 0.004) * containerWidth).toFixed(2)
-        const dotY = (hLeft + (16 / 150) * hRight - 0.18 * hTotal).toFixed(2)
-        const lyTop = (y: number) => ((y + 0.02) * hLeft).toFixed(2)
-        const clipTail = `L ${containerWidth},${hLeft.toFixed(2)} L ${containerWidth},10000 L 0,10000 Z`
-        const clipA = `M ${lx(0)},${lyTop(0.290)} C ${lx(0.28)},${lyTop(-0.030)} ${lx(0.52)},${lyTop(0.528)} ${lx(0.75)},${lyTop(0.235)} C ${lx(0.88)},${lyTop(0.128)} ${lx(0.95)},${lyTop(0.654)} ${dotX},${dotY} ${clipTail}`
-        const clipB = `M ${lx(0)},${lyTop(0.290)} C ${lx(0.28)},${lyTop(0.060)} ${lx(0.52)},${lyTop(0.420)} ${lx(0.75)},${lyTop(0.280)} C ${lx(0.88)},${lyTop(0.200)} ${lx(0.95)},${lyTop(0.600)} ${dotX},${dotY} ${clipTail}`
-        const clipC = `M ${lx(0)},${lyTop(0.290)} C ${lx(0.28)},${lyTop(0.159)} ${lx(0.52)},${lyTop(0.339)} ${lx(0.75)},${lyTop(0.325)} C ${lx(0.88)},${lyTop(0.281)} ${lx(0.95)},${lyTop(0.555)} ${dotX},${dotY} ${clipTail}`
+        const dotX = ((splitX + 0.003) * containerWidth).toFixed(2)
+        const dotY = hLeft.toFixed(2)
+        // After the join point the sky continues upward under the cream right panel (z-30) to avoid a sharp cusp/hairline
+        const clipTail = `L ${dotX},0 L 10000,0 L 10000,10000 L 0,10000 Z`
+        // Follows the TOP edge of the cream wave in Section4TopWaveBorder so the sky tucks fully underneath it (no dark gap), ending at the red dot
+        const clipA = `M ${lx(0)},${ly(0.290)} C ${lx(0.28)},${ly(-0.030)} ${lx(0.52)},${ly(0.528)} ${lx(0.75)},${ly(0.235)} C ${lx(0.88)},${ly(0.128)} ${lx(0.95)},${ly(0.654)} ${dotX},${dotY} ${clipTail}`
+        const clipB = `M ${lx(0)},${ly(0.290)} C ${lx(0.28)},${ly(0.060)} ${lx(0.52)},${ly(0.420)} ${lx(0.75)},${ly(0.280)} C ${lx(0.88)},${ly(0.200)} ${lx(0.95)},${ly(0.600)} ${dotX},${dotY} ${clipTail}`
+        const clipC = `M ${lx(0)},${ly(0.290)} C ${lx(0.28)},${ly(0.159)} ${lx(0.52)},${ly(0.339)} ${lx(0.75)},${ly(0.325)} C ${lx(0.88)},${ly(0.281)} ${lx(0.95)},${ly(0.555)} ${dotX},${dotY} ${clipTail}`
 
         return (
           <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
@@ -367,6 +377,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
                 top: isSupportedWave ? `-${hLeft}px` : '0px',
                 clipPath: isSupportedWave ? 'url(#s4-sunset-clip)' : undefined,
                 WebkitClipPath: isSupportedWave ? 'url(#s4-sunset-clip)' : undefined,
+                visibility: isSupportedWave && !isMeasured ? 'hidden' : undefined,
               }}
             >
               <Image
@@ -429,6 +440,7 @@ export function Section4Why({ variant, contentVariant }: Section4WhyProps = {}) 
                 style={{
                   top: `-${hLeft}px`,
                   height: `${hTotal}px`,
+                  visibility: isMeasured ? undefined : 'hidden',
                 }}
                 aria-hidden="true"
               >

@@ -117,13 +117,37 @@ export async function POST(request: Request) {
             const horasInactivo = (now.getTime() - ultimaActividad.getTime()) / (1000 * 60 * 60);
 
             if (horasInactivo > TTL_HORAS) {
-                await supabase
+                const { data: expiredRow, error: expireError } = await supabaseAdmin
                     .from('intentos_evaluacion')
                     .update({
                         estado: 'abandonado',
                         fecha_completado: new Date().toISOString()
                     })
-                    .eq('id', intentoExistente.id);
+                    .eq('id', intentoExistente.id)
+                    .eq('alumno_id', user.id)
+                    .eq('estado', 'en_progreso')
+                    .select('id')
+                    .maybeSingle();
+
+                if (expireError) {
+                    return NextResponse.json({ error: expireError.message }, { status: 500 });
+                }
+
+                if (!expiredRow) {
+                    const { data: rechecked, error: recheckError } = await supabase
+                        .from('intentos_evaluacion')
+                        .select('estado')
+                        .eq('id', intentoExistente.id)
+                        .eq('alumno_id', user.id)
+                        .maybeSingle();
+
+                    if (recheckError) {
+                        return NextResponse.json({ error: recheckError.message }, { status: 500 });
+                    }
+                    if (rechecked?.estado === 'en_progreso') {
+                        return NextResponse.json({ error: 'Conflicto al expirar intento' }, { status: 409 });
+                    }
+                }
             } else {
                 const { data: preguntas, error: preguntasError } = await supabaseAdmin
                     .from('preguntas')
@@ -134,10 +158,21 @@ export async function POST(request: Request) {
                     return NextResponse.json({ error: preguntasError.message }, { status: 500 });
                 }
 
-                await supabase
+                const { data: resumedRow, error: resumeError } = await supabase
                     .from('intentos_evaluacion')
                     .update({ ultima_actividad: new Date().toISOString() })
-                    .eq('id', intentoExistente.id);
+                    .eq('id', intentoExistente.id)
+                    .eq('alumno_id', user.id)
+                    .eq('estado', 'en_progreso')
+                    .select('id')
+                    .maybeSingle();
+
+                if (resumeError) {
+                    return NextResponse.json({ error: resumeError.message }, { status: 500 });
+                }
+                if (!resumedRow) {
+                    return NextResponse.json({ error: 'El intento ya no está en progreso' }, { status: 409 });
+                }
 
                 const ordenMap = new Map((intentoExistente.preguntas_json as string[]).map((id: string, i: number) => [id, i]));
                 const preguntasOrdenadas = preguntas.sort((a: { id: string }, b: { id: string }) =>
@@ -357,8 +392,7 @@ export async function POST(request: Request) {
                 evaluacion_id: evaluacion_id,
                 tipo: evaluacion.tipo,
                 preguntas_json: preguntasIds,
-                respuestas_json: {},
-                estado: 'en_progreso'
+                respuestas_json: {}
             })
             .select()
             .single();

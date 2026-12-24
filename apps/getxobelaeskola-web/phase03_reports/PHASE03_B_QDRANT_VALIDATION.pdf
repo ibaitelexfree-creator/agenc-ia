@@ -1,0 +1,61 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2671 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM B: QDRANT INDEPENDENT SERVICE VALIDATION) Tj T*
+() Tj T*
+(## Objective) Tj T*
+(Validate `qdrant-independent` health, authentication, network exposure, functional vector ) Tj T*
+(operations, legacy datasets, and image version.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(1. **Service Health \(B1\):** `http://127.0.0.1:6335/healthz` -> `HTTP 200` \(`healthz check ) Tj T*
+(passed`\). Restart policy: `unless-stopped`.) Tj T*
+(2. **Authentication \(B2\):**) Tj T*
+(   - Unauthenticated `GET /collections` -> `HTTP 401`.) Tj T*
+(   - Authenticated `GET /collections` \(using `QDRANT_API_KEY` from `/opt/qdrant/.env`, per) Tj T*
+(ms `-rw------- root:root`\) -> `HTTP 200` \(`{"result":{"collections":[]},"status":"ok"}`\).) Tj T*
+(   - API key was never printed or logged.) Tj T*
+(3. **Network Exposure \(B3\):** Bound strictly to `127.0.0.1:6335` \(REST\) and `127.0.0.1:633) Tj T*
+(6` \(gRPC\). Not exposed on `0.0.0.0`. SSH tunnel `ssh -N -L 6335:127.0.0.1:6335 vps` is via) Tj T*
+(ble.) Tj T*
+(4. **Functional Vector Test \(B4\):**) Tj T*
+(   - Created collection `phase03_verification_20261220` \(`HTTP 200`\).) Tj T*
+(   - Inserted point `id: 1` with vector `[0.1, 0.2, 0.3, 0.4]` and payload `{"phase":"03",) Tj T*
+("test":true}` \(`HTTP 200`\).) Tj T*
+(   - Retrieved point `1` \(`HTTP 200`, cosine-normalized vector `[0.18257418, 0.36514837, 0) Tj T*
+(.5477226, 0.73029673]`\).) Tj T*
+(   - Collection left intact for authorized cleanup.) Tj T*
+(5. **Legacy Datasets \(B5\):**) Tj T*
+(   - `/root/getxobelaeskola/data/qdrant` \(326M\): `core__code`, `getxo__code`, `getxobelaes) Tj T*
+(kola_code`.) Tj T*
+(   - `/opt/antigravity/qdrant` \(1.7G\): 16 collections \(`agenc_ia__code`, `agenc_ia__conver) Tj T*
+(sations`, `cerebro__code`, `core__conversations`, `core__decisions`, `getxo__calendario`, ) Tj T*
+(`getxo__conversations`, `getxo__emails`, `getxobelaeskola__code`, `ide__learnings_negative) Tj T*
+(`, `ide__learnings_positive`, `local__conversations`, `test__*`\).) Tj T*
+(   - Recommendation: Use Qdrant snapshot API or `qdrant-client` scroll+upsert from a tempo) Tj T*
+(rary read-only container to migrate desired collections into `qdrant-independent`.) Tj T*
+(6. **Image Version \(B6\):** Running `qdrant/qdrant:latest` \(`sha256:f1c7272cdac52b38c1a0e89) Tj T*
+(313922d940ba50afd90d593a1605dbbc214e66ffb`\). Risk: unexpected breaking upgrades. Recommend) Tj T*
+(ation: Pin to explicit semver tag \(e.g. `qdrant/qdrant:v1.12.x`\).) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS** \(with INFO/LOW recommendation to pin `:latest`\). Protected resources we) Tj T*
+(re not modified.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+3032
+%%EOF

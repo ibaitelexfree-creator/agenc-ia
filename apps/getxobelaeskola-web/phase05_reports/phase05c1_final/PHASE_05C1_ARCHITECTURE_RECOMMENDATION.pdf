@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1934 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.1 - ARCHITECTURE RECOMMENDATION) Tj T*
+(Timestamp: 2026-12-20 21:55 +07 \(inspection run 2026-12-20T14:48:35Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY, SELECT/catalog only\). No secrets.) Tj T*
+(Evidence: phase05_reports/phase05c1-result.json \(13,756 B; first line is an ls header from) Tj T*
+( the SSH copy, JSON body intact\)) Tj T*
+() Tj T*
+(## Options) Tj T*
+(1. Reuse weather_logs for weather_history: REJECT. Missing station/timestamp, requires edi) Tj T*
+(ting the script and the web route, loses data, mixes unknown rows.) Tj T*
+(2. Reuse processed_weather_alerts: REJECT \(different purpose\).) Tj T*
+(3. Create public.api_cache and public.weather_history exactly as the app and script alread) Tj T*
+(y expect: RECOMMENDED. No code change, matches repo migration 20260218203000, reversible, ) Tj T*
+(additive.) Tj T*
+(4. Change script and app to other tables: REJECT \(larger change, two code bases, shared DB) Tj T*
+(\).) Tj T*
+() Tj T*
+(## Recommended sequence \(each step needs your approval\)) Tj T*
+(1. Supabase backup/snapshot.) Tj T*
+(2. Apply the proposed SQL \(phase05c1_final/PHASE_05C1_PROPOSED.sql\) once.) Tj T*
+(3. Verify read-only that both tables exist with expected columns/constraints.) Tj T*
+(4. Phase 05C.2: back up /opt/getxo-sailing/.env \(root only\), add DATABASE_URL, let the cro) Tj T*
+(n run once, verify rows via SELECT.) Tj T*
+(5. Later, separately authorized: connectionTimeoutMillis, flock, strict TLS, retention for) Tj T*
+( weather_history \(about 288 rows/day\), cleanup of anon/authenticated TRUNCATE grants on we) Tj T*
+(ather_logs, redundant index on processed_weather_alerts.) Tj T*
+() Tj T*
+(Open decisions: \(a\) api_cache column types are inferred \(key text PK, data jsonb, updated_) Tj T*
+(at timestamptz\); confirm. \(b\) whether api_cache should have any public read policy \(propos) Tj T*
+(al: none, app uses service role\).) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2295
+%%EOF

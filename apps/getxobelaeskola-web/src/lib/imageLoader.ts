@@ -1,7 +1,22 @@
 import manifest from './imageManifest.json';
 
-type Entry = { base: string; widths: number[] };
-const entries = manifest as Record<string, Entry>;
+type LegacyEntry = { base: string; widths: number[] };
+type VariantsEntry = { width?: number; height?: number; variants: Record<string, string> };
+type Entry = LegacyEntry | VariantsEntry;
+const entries: Record<string, Entry> = manifest;
+
+function resolveEntryUrl(entry: Entry, width: number): string {
+    if ('widths' in entry) {
+        const w = entry.widths.find((x) => x >= width) ?? entry.widths[entry.widths.length - 1];
+        return `${entry.base}-${w}.webp`;
+    }
+    const widths = Object.keys(entry.variants)
+        .map(Number)
+        .filter((n) => !Number.isNaN(n))
+        .sort((a, b) => a - b);
+    const w = widths.find((x) => x >= width) ?? widths[widths.length - 1];
+    return entry.variants[String(w)];
+}
 
 /**
  * Global next/image loader. Local /images/* files are served from pre-generated
@@ -14,8 +29,7 @@ export default function imageLoader({ src, width, quality }: { src: string; widt
         try { key = decodeURI(key); } catch { /* keep raw */ }
         const entry = entries[key];
         if (entry) {
-            const w = entry.widths.find((x) => x >= width) ?? entry.widths[entry.widths.length - 1];
-            return `${entry.base}-${w}.webp`;
+            return resolveEntryUrl(entry, width);
         }
         return src;
     }

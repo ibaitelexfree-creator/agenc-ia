@@ -41,15 +41,16 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
 
     const video = document.createElement('video')
     const canPlayWebm = video.canPlayType('video/webm')
-    video.src = (canPlayWebm && videoSrc.endsWith('.webm')) ? videoSrc : (videoSrc.endsWith('.webm') ? videoSrc.replace('.webm', '.mp4') : videoSrc)
+    const resolvedSrc = (canPlayWebm && videoSrc.endsWith('.webm')) ? videoSrc : (videoSrc.endsWith('.webm') ? videoSrc.replace('.webm', '.mp4') : videoSrc)
+    if (resolvedSrc) {
+      video.dataset.src = resolvedSrc
+    }
     video.loop = true
     video.muted = true
     video.defaultMuted = true
-    // @ts-ignore
     video.playsInline = true
-    // @ts-ignore
     video['webkit-playsinline'] = true
-    video.preload = 'metadata'
+    video.preload = 'none'
     video.setAttribute('muted', '')
     video.setAttribute('playsinline', '')
     video.setAttribute('webkit-playsinline', '')
@@ -57,6 +58,15 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
     video.style.display = 'none'
     document.body.appendChild(video)
     videoRef.current = video
+
+    let hasLoadedSource = false
+    const loadVideoSource = () => {
+      if (hasLoadedSource || !resolvedSrc) return
+      hasLoadedSource = true
+      video.preload = 'metadata'
+      video.src = resolvedSrc
+      video.load()
+    }
 
     const drawFrame = (now: number) => {
       const canvas = canvasRef.current
@@ -160,6 +170,7 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
     const syncState = () => {
       if (isVisible && !document.hidden) {
         if (!reducedMotionQuery?.matches) {
+          loadVideoSource()
           video.play().catch(() => {})
           if (animationFrameId === null) {
             lastRender = 0
@@ -201,16 +212,28 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
     // Render 1 initial canvas frame immediately so blobs are never blank while paused/offscreen
     drawFrame(startTime)
 
-    // IntersectionObserver: Pause video and animation frame loop when off-screen
+    // IntersectionObserver: Defer video source assignment until approaching viewport,
+    // and pause video + animation frame loop when off-screen
     const canvasEl = canvasRef.current
     let observer: IntersectionObserver | null = null
+    let loadObserver: IntersectionObserver | null = null
     if (canvasEl && 'IntersectionObserver' in window) {
+      loadObserver = new IntersectionObserver(([entry]) => {
+        if (entry?.isIntersecting) {
+          loadVideoSource()
+          loadObserver?.disconnect()
+          loadObserver = null
+        }
+      }, { rootMargin: '200px', threshold: 0.01 })
+      loadObserver.observe(canvasEl)
+
       observer = new IntersectionObserver(([entry]) => {
         isVisible = Boolean(entry?.isIntersecting)
         syncState()
       }, { threshold: 0.1 })
       observer.observe(canvasEl)
     } else {
+      loadVideoSource()
       isVisible = true
       syncState()
     }
@@ -221,6 +244,7 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
     return () => {
       drawFrameRef.current = null
       stopLoop()
+      loadObserver?.disconnect()
       observer?.disconnect()
       document.removeEventListener('visibilitychange', syncState)
       reducedMotionQuery?.removeEventListener?.('change', syncState)

@@ -1,7 +1,20 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
+import { sanitizePublicAvatarUrl } from '@/lib/security/privacy-sanitizer';
 
 export const dynamic = 'force-dynamic';
+
+interface LeaderboardEntry {
+    id: string | null;
+    nombre: string | null;
+    apellidos: string | null;
+    avatar_url: string | null;
+    total_xp: number;
+    current_streak: number;
+    modules_completed: number;
+    public_profile?: boolean;
+    leaderboard_visibility: string | null;
+}
 
 export async function GET() {
     try {
@@ -19,28 +32,38 @@ export async function GET() {
             return NextResponse.json({ error: error.message }, { status: 500 });
         }
 
-        // Mask private profiles server-side
-        const maskedLeaderboard = (leaderboard || []).map((entry: any) => {
-            if (entry.id === user.id) {
-                return entry;
-            }
-            if (!entry.public_profile) {
+        // Fail closed: exclude private, NULL, or unknown visibility unless caller is the owner.
+        // Mask anonymous profiles server-side (no real UUIDs) and sanitize avatar_url.
+        const maskedLeaderboard = ((leaderboard || []) as LeaderboardEntry[])
+            .filter((entry) =>
+                entry.leaderboard_visibility === 'public' ||
+                entry.leaderboard_visibility === 'anonymous' ||
+                entry.id === user.id
+            )
+            .map((entry) => {
+                const isCurrentUser = entry.id === user.id;
+                const isPublic = entry.public_profile === true && entry.leaderboard_visibility === 'public';
+                if (!isPublic && !isCurrentUser) {
+                    return {
+                        ...entry,
+                        id: null,
+                        nombre: null,
+                        apellidos: null,
+                        avatar_url: null
+                    };
+                }
                 return {
                     ...entry,
-                    nombre: null,
-                    apellidos: null,
-                    avatar_url: null
+                    avatar_url: sanitizePublicAvatarUrl(entry.avatar_url)
                 };
-            }
-            return entry;
-        });
+            });
 
         return NextResponse.json({
             leaderboard: maskedLeaderboard,
             currentUserId: user.id
         });
 
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('CRITICAL: Error fetching leaderboard:', error);
         return NextResponse.json(
             { error: 'Internal Server Error' },

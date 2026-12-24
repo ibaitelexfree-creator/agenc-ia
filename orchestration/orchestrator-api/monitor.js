@@ -1,7 +1,10 @@
 import https from 'https';
 import fs from 'fs';
 
-const token = "8695427396:AAEEAoHvbDTEQ2AHkqIcmKNtJ76IqVrIicI";
+const token = process.env.TELEGRAM_BOT_TOKEN;
+if (!token) {
+    throw new Error('Missing required environment variable: TELEGRAM_BOT_TOKEN');
+}
 let lastId = 0;
 
 console.log("Starting aggressive monitor...");

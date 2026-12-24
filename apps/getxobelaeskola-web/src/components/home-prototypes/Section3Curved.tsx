@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { LazySeaVideo } from './LazySeaVideo'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { useTranslations } from 'next-intl'
@@ -432,31 +433,19 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
         {/* ===================== VÍDEO DE FONDO ===================== */}
         {variant !== 'home-1' && variant !== 'home-2' ? (
           <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-[#0D2137]">
-            <video
-              ref={videoRef}
+            <LazySeaVideo
+              videoRef={videoRef}
               src="/videos/sea-video-s3.mp4"
               poster="/videos/sea-video-s3-poster.webp"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
             />
           </div>
         ) : (
           <div className="relative lg:absolute lg:left-0 lg:top-0 lg:bottom-0 w-full lg:w-[75%] h-[48vh] lg:h-full z-0 overflow-hidden bg-[#0D2137]">
-            <video
-              ref={videoRef}
+            <LazySeaVideo
+              videoRef={videoRef}
               src="/videos/sea-video-s3.mp4"
               poster="/videos/sea-video-s3-poster.webp"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              onLoadedData={(e) => { e.currentTarget.play().catch(() => {}) }}
               className="w-full h-full object-cover select-none pointer-events-none scale-105 filter brightness-[0.92] contrast-[1.05]"
             />
             <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-transparent via-[#0D2137]/10 to-[#0D2137]/35 pointer-events-none" />
@@ -471,7 +460,7 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
             ...(variant === 'home-1' ? { filter: blurFilter } : {}),
             ...(variant === 'home-2' ? { scaleY: unfoldScaleY, opacity: unfoldOpacity, transformOrigin: 'top center' } : {})
           }}
-          className={`relative z-10 w-[68.3%] md:w-[55.3%] ml-auto h-full min-h-0 sm:min-h-[85vh] lg:min-h-screen self-stretch flex items-stretch`}
+          className={`relative z-10 w-[68.3%] md:w-[55.3%] ml-auto h-full min-h-0 sm:min-h-[85vh] md:min-h-screen self-stretch flex items-stretch`}
         >
           {/* ===================== CURVA VERTICAL ORGÁNICA INVERTIDA ===================== */}
           {/* Anclada directamente al borde izquierdo del bloque beige: coincide exactamente en altura (top 0 a bottom 0) */}
@@ -492,7 +481,7 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
 
           {/* Bloque beige con contenido y máscaras de burbujas */}
           <div
-            className={`relative z-10 w-full h-full min-h-0 sm:min-h-[85vh] lg:min-h-screen self-stretch flex flex-col ${variant === 'home-5' ? 'justify-start pt-6 sm:pt-8 lg:pt-10 pb-12 lg:pb-16' : 'justify-center py-8 sm:py-16 lg:py-28'} px-5 sm:px-12 md:px-16 md:pl-24 md:pr-16 overflow-hidden ${variant !== 'home-1' && variant !== 'home-2' ? 'home-bubble-masked-zone' : 'bg-[#F6F2EC]'}`}
+            className={`relative z-10 w-full h-full min-h-0 sm:min-h-[85vh] md:min-h-screen self-stretch flex flex-col ${variant === 'home-5' ? 'justify-start pt-6 sm:pt-8 lg:pt-10 pb-12 lg:pb-16' : 'justify-center py-8 sm:py-16 lg:py-28'} px-5 sm:px-12 md:px-16 md:pl-24 md:pr-16 overflow-hidden ${variant !== 'home-1' && variant !== 'home-2' ? 'home-bubble-masked-zone' : 'bg-[#F6F2EC]'}`}
           >
             {/* Capa beige con máscara SVG que perfora las ventanas hacia el vídeo de fondo */}
             {variant !== 'home-1' && variant !== 'home-2' && (
@@ -527,12 +516,12 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
                       <g style={{ transform: `translate3d(${bubbleOffsets[1].x}px, ${bubbleOffsets[1].y}px, 0)` }}>
                         <g className="svg-bubble-s3-2">
                           <ellipse
-                            cx="78%" cy="82%"
+                            cx="78%" cy="70%"
                             rx={isMobile ? "36" : "72"}
                             ry={isMobile ? "31" : "62"}
                             fill="black"
                             className="bubble-s3-entrance-2"
-                            style={{ transformOrigin: '78% 82%' }}
+                            style={{ transformOrigin: '78% 70%' }}
                           />
                         </g>
                       </g>
@@ -555,12 +544,12 @@ export function Section3Curved({ variant }: Section3CurvedProps) {
                       <g style={{ transform: `translate3d(${bubbleOffsets[3].x}px, ${bubbleOffsets[3].y}px, 0)` }}>
                         <g className="svg-bubble-s3-4">
                           <ellipse
-                            cx="45%" cy="81%"
+                            cx="45%" cy="69%"
                             rx={isMobile ? "26" : "51"}
                             ry={isMobile ? "22" : "45"}
                             fill="black"
                             className="bubble-s3-entrance-4"
-                            style={{ transformOrigin: '45% 81%' }}
+                            style={{ transformOrigin: '45% 69%' }}
                           />
                         </g>
                       </g>

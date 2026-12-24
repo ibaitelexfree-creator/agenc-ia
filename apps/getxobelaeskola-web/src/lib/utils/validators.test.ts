@@ -13,7 +13,7 @@ describe('validateIdentityDocument', () => {
     });
 
     it('validates Passport format', () => {
-        expect(validateIdentityDocument('A1234567', 'PASPORT').isValid).toBe(true);
+        expect(validateIdentityDocument('A12345678', 'PASPORT').isValid).toBe(true);
         expect(validateIdentityDocument('ABC', 'PASPORT').isValid).toBe(false); // Too short
     });
 
@@ -35,7 +35,7 @@ describe('validateIdentityDocument', () => {
         });
 
         it('auto-detects PASPORT', () => {
-            const result = validateIdentityDocument('A1234567');
+            const result = validateIdentityDocument('A12345678');
             expect(result.isValid).toBe(true);
             expect(result.type).toBe('PASPORT');
         });
@@ -44,20 +44,20 @@ describe('validateIdentityDocument', () => {
             const result = validateIdentityDocument('12345678A');
             expect(result.isValid).toBe(false);
             expect(result.type).toBe('DNI');
-            expect(result.message).toBe('DNI inválido.');
+            expect(result.message).toBe('La letra del DNI no es válida.');
         });
 
         it('handles invalid NIE auto-detection', () => {
             const result = validateIdentityDocument('X1234567A');
             expect(result.isValid).toBe(false);
             expect(result.type).toBe('NIE');
-            expect(result.message).toBe('NIE inválido.');
+            expect(result.message).toBe('La letra del NIE no es válida.');
         });
 
         it('handles unrecognized document format', () => {
             const result = validateIdentityDocument('ABC');
             expect(result.isValid).toBe(false);
-            expect(result.message).toBe('Documento no reconocido.');
+            expect(result.message).toBe('Pasaporte español inválido (9 caracteres).');
         });
     });
 });

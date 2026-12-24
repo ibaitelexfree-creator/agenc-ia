@@ -1,0 +1,85 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 3209 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.1 - INSPECTION REPORT \(weather_logs, processed_weather_alerts\)) Tj T*
+(Timestamp: 2026-12-20 21:55 +07 \(inspection run 2026-12-20T14:48:35Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY, SELECT/catalog only\). No secrets.) Tj T*
+(Evidence: phase05_reports/phase05c1-result.json \(13,756 B; first line is an ls header from) Tj T*
+( the SSH copy, JSON body intact\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Both tables exist in public, owned by postgres, RLS enabled \(not forced\). Neither can repl) Tj T*
+(ace api_cache or weather_history.) Tj T*
+() Tj T*
+(## public.weather_logs \(46 rows, estimated rows -1 = never analyzed\)) Tj T*
+(| # | Column | Type | Null | Default |) Tj T*
+(|---|---|---|---|---|) Tj T*
+(| 1 | id | uuid | NO | gen_random_uuid\(\) |) Tj T*
+(| 2 | created_at | timestamptz | NO | timezone\('utc', now\(\)\) |) Tj T*
+(| 3 | wind_speed | float8 | YES | |) Tj T*
+(| 4 | wind_gust | float8 | YES | |) Tj T*
+(| 5 | wind_direction | float8 | YES | |) Tj T*
+(| 6 | tide_height | float8 | YES | |) Tj T*
+(| 7 | temperature | float8 | YES | |) Tj T*
+(| 8 | pressure | float8 | YES | |) Tj T*
+(| 9 | visibility | float8 | YES | |) Tj T*
+(| 10 | condition | text | YES | |) Tj T*
+(- Constraints: PRIMARY KEY \(id\) only. No UNIQUE, FK, CHECK. Incoming FKs: none. Triggers: ) Tj T*
+(none.) Tj T*
+(- Indexes: weather_logs_pkey only \(no time index\).) Tj T*
+(- RLS: enabled; policy "Permitir lectura de historicos" SELECT for public USING \(true\). No) Tj T*
+( write policy.) Tj T*
+(- Grants: anon and authenticated hold ALL table privileges \(incl. TRUNCATE, TRIGGER\); serv) Tj T*
+(ice_role and postgres too. DML by anon/authenticated is blocked by RLS \(no write policy\) b) Tj T*
+(ut TRUNCATE is not governed by RLS. WARNING.) Tj T*
+(- Role used by audit: postgres, BYPASSRLS true: can read/write regardless of policies.) Tj T*
+() Tj T*
+(## public.processed_weather_alerts \(0 rows\)) Tj T*
+(Columns: id uuid PK default gen_random_uuid\(\); alert_hash text NOT NULL; severity text NOT) Tj T*
+( NULL; description text; status text NOT NULL default 'sent' \(CHECK sent|failed|pending\); ) Tj T*
+(expires_at timestamptz NOT NULL; sent_at timestamptz default now\(\); created_at timestamptz) Tj T*
+( default now\(\).) Tj T*
+(- Constraints: PK\(id\), UNIQUE\(alert_hash\) \(uq_processed_weather_alerts_hash\), CHECK status) Tj T*
+(.) Tj T*
+(- Indexes: pkey, unique hash \(duplicated by idx_processed_weather_alerts_hash, redundant\),) Tj T*
+( expires_at.) Tj T*
+(- RLS: enabled; policy "Service role full access" ALL for service_role. Grants: postgres a) Tj T*
+(nd service_role only.) Tj T*
+(- Purpose: de-duplication of sent weather alerts \(notification dedup\). Unrelated to cachin) Tj T*
+(g or history.) Tj T*
+() Tj T*
+(## Relationships) Tj T*
+(No foreign keys in or out for either table; no triggers. Both are standalone.) Tj T*
+() Tj T*
+(## Queries executed) Tj T*
+(pg_class \(rels\), information_schema.columns, pg_constraint \(own and incoming FKs\), pg_inde) Tj T*
+(xes, pg_policies, has_table_privilege, information_schema.role_table_grants, information_s) Tj T*
+(chema.triggers, pg_roles, SELECT count\(*\) on both tables.) Tj T*
+() Tj T*
+ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 84 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(## Results) Tj T*
+(Inspection complete: PASS.) Tj T*
+ET
+endstream endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000315 00000 n 
+0000003576 00000 n 
+0000003702 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+3836
+%%EOF

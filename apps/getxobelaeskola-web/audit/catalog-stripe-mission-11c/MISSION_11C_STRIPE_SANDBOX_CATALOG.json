@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED",
+  "mode": "sandbox_unverified",
+  "reason": "Sandbox network isolation prevents querying Stripe Sandbox API.",
+  "products": [],
+  "prices": [],
+  "webhooks": []
+}

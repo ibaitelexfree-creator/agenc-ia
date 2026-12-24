@@ -9,6 +9,7 @@ import {
     buildRedirectCookieOptions,
     resolveClientAppUrl,
 } from '../../lib/auth/oauth-redirect';
+import { sanitizeReturnTo } from '@/lib/security/url-validator';
 
 export default function GoogleAuthButton() {
     const [loading, setLoading] = useState(false);
@@ -23,7 +24,7 @@ export default function GoogleAuthButton() {
             const redirectTo = buildAuthCallbackUrl({ appUrl });
 
             const searchParams = new URLSearchParams(window.location.search);
-            const returnTo = searchParams.get('returnTo');
+            const returnTo = sanitizeReturnTo(searchParams.get('returnTo'), window.location.origin);
             const targetPath = returnTo || `/${locale}/student/dashboard`;
 
             const { secure, domainAttr } = buildRedirectCookieOptions(

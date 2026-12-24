@@ -1,0 +1,42 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1275 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM J: FINAL SECURITY ASSESSMENT) Tj T*
+() Tj T*
+(## Consolidated Findings) Tj T*
+(| ID | Severity | Description | Affected Service | Recommended Remediation | Auth Required) Tj T*
+( |) Tj T*
+(|---|---|---|---|---|---|) Tj T*
+(| F-01 | HIGH | Environmental sync cron fails with `ECONNREFUSED 127.0.0.1:5432` | `/opt/g) Tj T*
+(etxo-sailing` | Update `DATABASE_URL` in `/opt/getxo-sailing/.env` to point to active DB |) Tj T*
+( Yes |) Tj T*
+(| F-02 | LOW | `qdrant-independent` uses `:latest` tag | `qdrant-independent` | Pin to exp) Tj T*
+(licit semver tag \(e.g. `v1.12.x`\) | Yes |) Tj T*
+(| F-03 | LOW | 33.3 GB reclaimable Docker images/build cache | Docker host | Run `docker i) Tj T*
+(mage prune` / `docker builder prune` with approval | Yes |) Tj T*
+(| F-04 | INFO | 3 Phase 02 backup archives are empty \(40-403 bytes\) | Backups | Note that ) Tj T*
+(Jules DB/Qdrant backups are empty | No |) Tj T*
+(| F-05 | INFO | Traefik `--api.insecure=true` enabled on `n8n_default` | `n8n-traefik-1` |) Tj T*
+( Keep as-is due to n8n protection; not exposed to host/internet | No |) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: CONDITIONAL PASS** \(Security posture is strong; operational fix needed for F-0) Tj T*
+(1\).) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1636
+%%EOF

@@ -1,0 +1,41 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1234 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM C: FIREWALL AND DOCKER NETWORK SECURITY) Tj T*
+() Tj T*
+(## Objective) Tj T*
+(Verify UFW, iptables, listening sockets, and Docker network exposure.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- **UFW:** Active. Default: `deny \(incoming\)`, `allow \(outgoing\)`, `deny \(routed\)`. Allowe) Tj T*
+(d: `22/tcp`, `80/tcp`, `443/tcp` \(IPv4 & IPv6\).) Tj T*
+(- **Public Listening Sockets \(`ss -tulpn`\):**) Tj T*
+(  - `0.0.0.0:22` / `[::]:22` \(`sshd`\) ? SSH access.) Tj T*
+(  - `0.0.0.0:80` / `[::]:80` \(`docker-proxy` -> `n8n-traefik-1`\) ? HTTP redirect to HTTPS.) Tj T*
+(  - `0.0.0.0:443` / `[::]:443` \(`docker-proxy` -> `n8n-traefik-1`\) ? HTTPS reverse proxy.) Tj T*
+(- **Localhost-Only Sockets \(`127.0.0.1`\):**) Tj T*
+(  - `5678` \(n8n\), `8080` \(Evolution API\), `3005` \(Staging\), `6335` & `6336` \(Qdrant\), `655) Tj T*
+(29` & `1721` \(monarx-agent\), `53` \(systemd-resolve\).) Tj T*
+(- **iptables `DOCKER-USER`:** Empty \(no custom rules\), but all non-Traefik container ports) Tj T*
+( are bound to `127.0.0.1`, preventing external access.) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS**. No unexpected public database or management ports.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1595
+%%EOF

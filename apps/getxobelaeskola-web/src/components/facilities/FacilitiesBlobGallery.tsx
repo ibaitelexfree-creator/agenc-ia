@@ -30,9 +30,7 @@ function CanvasBlobVideo({ videoSrc, imageSrc, paths, color, isHovered }: { vide
     video.autoplay = true
     video.loop = true
     video.muted = true
-    // @ts-ignore
     video.playsInline = true
-    // @ts-ignore
     video['webkit-playsinline'] = true
     video.preload = 'metadata'
     video.setAttribute('muted', '')
@@ -220,12 +218,14 @@ interface FacilitiesBlobGalleryProps {
 
 export function FacilityBlobCard({
   item,
+  index,
   isHovered,
   anyHovered,
   onHoverStart,
   onHoverEnd,
 }: {
   item: FacilityItem
+  index: number
   isHovered: boolean
   anyHovered: boolean
   onHoverStart: () => void
@@ -234,65 +234,71 @@ export function FacilityBlobCard({
   const d0 = item.paths[0] || "M50,10 C80,5 95,30 90,55 C85,80 65,95 45,90 C25,85 5,70 10,45 C15,20 20,15 50,10Z"
   const d1 = item.paths[1] || d0
   const d2 = item.paths[2] || d0
+  const isEven = index % 2 === 0
 
   return (
     <div
-      className="relative flex flex-col items-center group cursor-pointer"
+      className={`facility-card relative flex flex-col items-center group cursor-pointer ${
+        isEven ? "facility-card--even" : "facility-card--odd"
+      }`}
       onMouseEnter={onHoverStart}
       onMouseLeave={onHoverEnd}
     >
       {/* 🌊 Large Organic Morphing Blob with Center-Zoom Motion */}
-      <motion.div
-        className="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[420px] lg:h-[420px] flex items-center justify-center select-none"
-        animate={{
-          scale: isHovered ? 1.34 : anyHovered ? 0.9 : 1.0,
-          x: isHovered ? item.centerPull.x : 0,
-          y: isHovered ? item.centerPull.y : 0,
-          zIndex: isHovered ? 50 : 10,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 220,
-          damping: 22,
-          mass: 0.9,
-        }}
-      >
-        {/* Soft volumetric glow around the blob */}
-        <div
-          className={`absolute inset-0 rounded-full blur-3xl transition-opacity duration-700 pointer-events-none ${
-            isHovered ? "opacity-80 scale-125" : "opacity-20 scale-95"
-          }`}
-          style={{
-            background: `radial-gradient(circle, ${item.color} 0%, transparent 70%)`,
+      <div className="facility-blob-col flex flex-col items-center justify-center">
+        <motion.div
+          className="facility-blob relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 lg:w-[420px] lg:h-[420px] shrink-0 flex items-center justify-center select-none"
+          animate={{
+            scale: isHovered ? 1.34 : anyHovered ? 0.9 : 1.0,
+            x: isHovered ? item.centerPull.x : 0,
+            y: isHovered ? item.centerPull.y : 0,
+            zIndex: isHovered ? 50 : 10,
           }}
-        />
-
-        {/* Morphing Canvas */}
-        <div className="w-full h-full relative z-10 drop-shadow-[0_16px_36px_rgba(0,0,0,0.25)]">
-          <CanvasBlobVideo
-            videoSrc=""
-            imageSrc={item.imageSrc}
-            paths={[d0, d1, d2]}
-            color={item.color}
-            isHovered={isHovered}
+          transition={{
+            type: "spring",
+            stiffness: 220,
+            damping: 22,
+            mass: 0.9,
+          }}
+        >
+          {/* Soft volumetric glow around the blob */}
+          <div
+            className={`absolute inset-0 rounded-full blur-3xl transition-opacity duration-700 pointer-events-none ${
+              isHovered ? "opacity-80 scale-125" : "opacity-20 scale-95"
+            }`}
+            style={{
+              background: `radial-gradient(circle, ${item.color} 0%, transparent 70%)`,
+            }}
           />
-        </div>
-      </motion.div>
 
-      {/* 🏷️ Title & Enriched Description Below the Blob - Letras Negras */}
+          {/* Morphing Canvas */}
+          <div className="w-full h-full relative z-10 drop-shadow-[0_16px_36px_rgba(0,0,0,0.25)]">
+            <CanvasBlobVideo
+              videoSrc=""
+              imageSrc={item.imageSrc}
+              paths={[d0, d1, d2]}
+              color={item.color}
+              isHovered={isHovered}
+            />
+          </div>
+        </motion.div>
+
+        <span
+          className="facility-badge mt-4 inline-block whitespace-nowrap text-[11px] sm:text-xs font-black uppercase tracking-[0.3em] px-4 py-1.5 rounded-full border border-black/10 bg-black/5 shadow-sm z-20"
+          style={{ color: item.color }}
+        >
+          {item.badge}
+        </span>
+      </div>
+
+      {/* 🏷️ Title & Enriched Description - Letras Negras */}
       <motion.div
-        className="mt-6 md:mt-8 max-w-sm sm:max-w-md text-center space-y-2.5 z-20 transition-all duration-500 px-4"
+        className="facility-text mt-4 md:mt-6 max-w-sm sm:max-w-md text-center space-y-2.5 z-20 transition-all duration-500 px-4"
         animate={{
           y: isHovered ? -6 : 0,
           opacity: anyHovered ? 0.4 : 1,
         }}
       >
-        <span
-          className="inline-block text-[11px] sm:text-xs font-black uppercase tracking-[0.3em] px-4 py-1.5 rounded-full border border-black/10 bg-black/5 shadow-sm"
-          style={{ color: item.color }}
-        >
-          {item.badge}
-        </span>
         <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-gray-900 tracking-tight drop-shadow-sm">
           {item.title}
         </h3>
@@ -308,15 +314,80 @@ export default function FacilitiesBlobGallery({ items }: FacilitiesBlobGalleryPr
   const [hoveredId, setHoveredId] = useState<string | null>(null)
 
   return (
-    <div className="relative w-full py-6 md:py-14">
+    <div className="facility-gallery-root relative w-full py-6 md:py-14">
+      <style jsx>{`
+        @media (orientation: landscape) and (max-width: 1023px) {
+          :global(.facility-gallery-root) {
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+          }
+          :global(.facility-container) {
+            max-width: 100% !important;
+            padding-left: 3.5rem !important;
+            padding-right: 3.5rem !important;
+          }
+          :global(.facility-grid) {
+            grid-template-columns: 1fr !important;
+            gap: 0 !important;
+          }
+          :global(.facility-card) {
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 1.25rem !important;
+            width: 100%;
+            min-height: 100dvh !important;
+            padding-top: 4.5rem !important;
+            padding-bottom: 1rem !important;
+            box-sizing: border-box !important;
+            scroll-snap-align: start !important;
+          }
+          :global(.facility-card--even) {
+            flex-direction: row-reverse !important;
+          }
+          :global(.facility-card--odd) {
+            flex-direction: row !important;
+          }
+          :global(.facility-blob-col) {
+            flex: 1 1 0% !important;
+            min-width: 0 !important;
+          }
+          :global(.facility-blob) {
+            width: min(30vw, 42vh, 185px) !important;
+            height: min(30vw, 42vh, 185px) !important;
+            flex-shrink: 0 !important;
+          }
+          :global(.facility-badge) {
+            margin-top: 0.5rem !important;
+            font-size: 0.65rem !important;
+            padding: 0.25rem 0.75rem !important;
+          }
+          :global(.facility-text) {
+            margin-top: 0 !important;
+            max-width: none !important;
+            flex: 1 1 0% !important;
+            min-width: 0 !important;
+            text-align: left !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+          }
+          :global(.facility-text h3) {
+            font-size: clamp(1.25rem, 3vw, 1.75rem) !important;
+            line-height: 1.15 !important;
+          }
+          :global(.facility-text p) {
+            font-size: clamp(0.8125rem, 1.8vw, 0.95rem) !important;
+            line-height: 1.45 !important;
+          }
+        }
+      `}</style>
       {/* Subtle background ambient light */}
       <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden">
         <div className="w-[700px] h-[700px] bg-accent/5 rounded-full blur-[150px] opacity-75" />
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-20 max-w-6xl mx-auto">
-          {items.map((item) => {
+      <div className="facility-container container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="facility-grid grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14 lg:gap-20 max-w-6xl mx-auto">
+          {items.map((item, index) => {
             const isHovered = hoveredId === item.id
             const anyHovered = hoveredId !== null && !isHovered
 
@@ -324,6 +395,7 @@ export default function FacilitiesBlobGallery({ items }: FacilitiesBlobGalleryPr
               <FacilityBlobCard
                 key={item.id}
                 item={item}
+                index={index}
                 isHovered={isHovered}
                 anyHovered={anyHovered}
                 onHoverStart={() => setHoveredId(item.id)}

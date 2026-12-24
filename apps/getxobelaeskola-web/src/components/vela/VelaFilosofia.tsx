@@ -90,8 +90,14 @@ export default function VelaFilosofia() {
   ];
 
   return (
-    <section id="filosofia" className="bg-white py-32 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="filosofia"
+      className="bg-white bg-cover bg-center bg-no-repeat py-32 px-6 relative overflow-hidden"
+      style={{ backgroundImage: "url('/images/vela/filosofia-bg.png')" }}
+    >
+      {/* Light overlay for text readability */}
+      <div className="absolute inset-0 bg-white/80 backdrop-blur-[1px] pointer-events-none" />
+      <div className="max-w-6xl mx-auto relative z-10">
 
         {/* Section Header */}
         <motion.div
@@ -118,9 +124,9 @@ export default function VelaFilosofia() {
           </p>
         </motion.div>
 
-        {/* Grid 3x2 on desktop, 2 col on tablet, 1 col on mobile */}
+        {/* Grid: 1 col on portrait mobile, 2 cols on small landscape mobile, 3 cols on tablet/iPad & desktop */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 [@media(orientation:landscape)_and_(max-width:767px)]:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 max-w-5xl mx-auto"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -135,24 +141,24 @@ export default function VelaFilosofia() {
                 boxShadow: "0 8px 32px rgba(0,0,0,0.08)",
                 backgroundColor: "#E8F2FF",
               }}
-              className="bg-white border border-[#E8E8ED] rounded-3xl p-7 sm:p-8 cursor-default transition-colors duration-300 flex flex-col justify-between"
+              className="bg-white border border-[#E8E8ED] rounded-2xl sm:rounded-3xl p-4 [@media(orientation:landscape)_and_(max-width:767px)]:p-3 md:p-5 aspect-square overflow-hidden cursor-default transition-colors duration-300 flex flex-col justify-center items-center text-center"
             >
               {/* SVG Icon */}
               <motion.div
                 whileHover={{ rotate: [-3, 3, 0] }}
                 transition={{ duration: 0.4 }}
-                className="mb-6"
+                className="mb-2 [@media(orientation:landscape)_and_(max-width:767px)]:mb-1 md:mb-2.5 scale-75 [@media(orientation:landscape)_and_(max-width:767px)]:scale-[0.55] md:scale-75"
               >
                 {card.svg}
               </motion.div>
 
               {/* Title */}
-              <h3 className="text-[#1D1D1F] text-xl font-semibold mb-3 leading-snug font-sans">
+              <h3 className="text-[#1D1D1F] text-base [@media(orientation:landscape)_and_(max-width:767px)]:text-xs md:text-base font-semibold mb-1.5 [@media(orientation:landscape)_and_(max-width:767px)]:mb-1 md:mb-1.5 leading-snug font-sans">
                 {card.title}
               </h3>
 
               {/* Description */}
-              <p className="text-[#86868B] text-sm leading-relaxed font-sans">
+              <p className="text-[#86868B] text-xs [@media(orientation:landscape)_and_(max-width:767px)]:text-[10px] md:text-xs leading-snug [@media(orientation:landscape)_and_(max-width:767px)]:leading-tight md:leading-snug font-sans">
                 {card.text}
               </p>
             </motion.div>

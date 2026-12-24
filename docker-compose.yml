@@ -7,15 +7,8 @@ services:
       args:
         NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
         NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
-        SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
-        STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
         NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
         NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL}
-        GOOGLE_CALENDAR_ID: ${GOOGLE_CALENDAR_ID}
-        GOOGLE_SERVICE_ACCOUNT_EMAIL: ${GOOGLE_SERVICE_ACCOUNT_EMAIL}
-        GOOGLE_PRIVATE_KEY: ${GOOGLE_PRIVATE_KEY}
-        STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET}
-        RESEND_API_KEY: ${RESEND_API_KEY}
     image: ${DOCKER_IMAGE:-getxo-web:latest}
     container_name: getxo-web
     restart: always
@@ -37,10 +30,20 @@ services:
       - "traefik.http.routers.getxo.entrypoints=websecure"
       - "traefik.http.routers.getxo.tls.certresolver=mytlschallenge"
       - "traefik.http.services.getxo.loadbalancer.server.port=3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000', (r) => process.exit(r.statusCode < 500 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
     env_file:
       - .env
     environment:
       - PORT=3000
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     networks:
       - n8n_default
 
@@ -62,11 +65,23 @@ services:
       - "traefik.http.routers.controlmanager-http.entrypoints=web"
       - "traefik.http.routers.controlmanager-http.middlewares=redirect-to-https"
       
-      # HTTPS Router (Dashboard)
+      # HTTPS Router (Dashboard - protected by Traefik BasicAuth)
+      - "traefik.http.middlewares.admin-auth.basicauth.users=${ADMIN_BASICAUTH_USERS:?ADMIN_BASICAUTH_USERS must be set}"
       - "traefik.http.routers.controlmanager.rule=Host(`controlmanager.cloud`)"
       - "traefik.http.routers.controlmanager.entrypoints=websecure"
       - "traefik.http.routers.controlmanager.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.controlmanager.middlewares=admin-auth"
       - "traefik.http.services.controlmanager.loadbalancer.server.port=3100"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3100', (r) => process.exit(r.statusCode < 500 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     networks:
       - n8n_default
 
@@ -78,15 +93,15 @@ services:
     image: ${ORCHESTRATOR_IMAGE:-nodejs-orchestrator:latest}
     container_name: nodejs-orchestrator
     restart: always
+    env_file:
+      - .env
     environment:
       - NODE_ENV=production
       - PORT=3323
-      - JULES_API_KEY=${JULES_API_KEY}
-      - GROQ_API_KEY=${GROQ_API_KEY}
-      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
-      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
-      - OPEN_WEATHER_API_KEY=${OPEN_WEATHER_API_KEY}
-      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     expose:
       - "3323"
     labels:
@@ -97,8 +112,14 @@ services:
       - "traefik.http.middlewares.orchestrator-strip.stripprefix.prefixes=/orchestrator"
       - "traefik.http.routers.orchestrator-api.entrypoints=websecure"
       - "traefik.http.routers.orchestrator-api.tls.certresolver=mytlschallenge"
-      - "traefik.http.routers.orchestrator-api.middlewares=orchestrator-strip"
+      - "traefik.http.routers.orchestrator-api.middlewares=admin-auth,orchestrator-strip"
       - "traefik.http.services.orchestrator-api.loadbalancer.server.port=3323"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3323/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
     networks:
       - n8n_default
 

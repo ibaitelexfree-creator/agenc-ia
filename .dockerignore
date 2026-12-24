@@ -1,10 +1,111 @@
+# Dependencies & build artifacts
 node_modules
+**/node_modules
 .next
+**/.next
+out
+**/out
+.vercel
+**/.vercel
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Version control
 .git
-.env.local
+
+# Environment files (exclude all real env files, preserve non-secret templates)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!.env.production.example
+!.env.*.example
+!**/.env.example
+!**/.env.production.example
+!**/.env.*.example
+
+# Local databases
+*.sqlite
+**/*.sqlite
+*.sqlite-shm
+**/*.sqlite-shm
+*.sqlite-wal
+**/*.sqlite-wal
+*.db
+**/*.db
+
+# Archives and backups
+*.bak
+**/*.bak
+*.tar.gz
+**/*.tar.gz
+*.zip
+**/*.zip
+staging_bundle.tar.gz
+**/staging_bundle.tar.gz
+
+# Debug scripts
+debug_getxo_*.js
+**/debug_getxo_*.js
+
+# Private keys, certificates, and credentials
+*.pem
+**/*.pem
+*.key
+**/*.key
+*.p12
+**/*.p12
+*.pfx
+**/*.pfx
+*.crt
+**/*.crt
+*.jks
+**/*.jks
+*.keystore
+**/*.keystore
+*service-account*
+**/*service-account*
+*service_account*
+**/*service_account*
+*credentials*
+**/*credentials*
+*.credentials
+**/*.credentials
+**/Google Flow - *
+**/*Google Flow*
+
+# Backups, scratch, logs, tmp, and local tooling/venvs
+backups
+backups/
+**/backups
+scratch
+scratch/
+**/scratch
+logs
+logs/
+**/logs
+tmp
+tmp/
+**/tmp
+*.log
+**/*.log
+*.log*
+.n8n_local
+.n8n_local/
+**/.n8n_local/
+.venv
+**/.venv
+.Jules
+.jules_bases
+.openclaw
+orchestration/*.db
+orchestration/*.err
+
+# User uploads, docs, and non-build root scripts
 public/uploads
+apps/getxobelaeskola-web/public/uploads
 README.md
 DEPLOY.md
 scripts
 !scripts/ci-build.js
-*.log

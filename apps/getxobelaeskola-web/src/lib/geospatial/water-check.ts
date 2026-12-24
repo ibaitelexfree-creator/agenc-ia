@@ -33,7 +33,7 @@ export function _resetSpatialIndex() {
  * Loads the water polygon data from the GeoJSON file and builds the spatial index.
  * This function should be called once at startup or lazily when needed.
  */
-async function initializeSpatialIndex() {
+export async function initializeSpatialIndex() {
     if (spatialIndex || isInitializing) return;
     isInitializing = true;
 

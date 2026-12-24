@@ -1,3 +1,6 @@
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
+import { pickMessages } from "@/lib/i18n/namespaces";
 import { DM_Serif_Display, Inter } from "next/font/google";
 import VelaHero from "@/components/vela/VelaHero";
 import VelaFilosofia from "@/components/vela/VelaFilosofia";
@@ -48,18 +51,27 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   };
 }
 
-export default function QueEsLaVelaPage() {
+export default async function QueEsLaVelaPage({
+  params: { locale },
+}: {
+  params: { locale: string };
+}) {
+  const messages = await getMessages({ locale });
+  const pageMessages = pickMessages(messages, ["que_es_la_vela"]);
+
   return (
-    <div className={`${dmSerif.variable} ${inter.variable} bg-white`} style={{ fontFamily: "var(--font-inter)" }}>
-      {/* ═══ HERO CENTRADO CON MODAL 'LEER MÁS' ═══ */}
-      <VelaHero />
+    <NextIntlClientProvider messages={pageMessages} locale={locale} timeZone="Europe/Madrid">
+      <div className={`${dmSerif.variable} ${inter.variable} bg-white`} style={{ fontFamily: "var(--font-inter)" }}>
+        {/* ═══ HERO CENTRADO CON MODAL 'LEER MÁS' ═══ */}
+        <VelaHero />
 
-      {/* ═══ SECCIÓN FILOSOFÍA (6 TARJETAS) ═══ */}
-      <VelaFilosofia />
+        {/* ═══ SECCIÓN FILOSOFÍA (6 TARJETAS) ═══ */}
+        <VelaFilosofia />
 
-      {/* ═══ SECCIÓN FINAL CTA ═══ */}
-      <VelaCTA />
-    </div>
+        {/* ═══ SECCIÓN FINAL CTA ═══ */}
+        <VelaCTA />
+      </div>
+    </NextIntlClientProvider>
   );
 }
 

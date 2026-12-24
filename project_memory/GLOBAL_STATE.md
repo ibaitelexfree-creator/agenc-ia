@@ -1,6 +1,13 @@
 # GLOBAL STATE - Getxo Bela Eskola
 
 ## Recent Activity
+- **Agent:** Antigravity / @[frontend-specialist]
+- **Task:** Replace Atraque Velero Rental Card Image
+  1. **New Image Assets:** Replaced `public/images/atraque-velero.jpg`, `public/images/atraque-velero.webp`, created cache-busting `public/images/atraque-velero-v2.jpg`, and regenerated all responsive WebP variants under `public/images/_r/atraque-velero-*.webp` and `atraque-velero-v2-*.webp`.
+  2. **Component & Manifest Updates:** Registered `/images/atraque-velero-v2.jpg` in `src/lib/imageManifest.json`, enforced `/images/atraque-velero-v2.jpg` for `atraque-velero` in `src/components/rental/RentalCard.tsx` and `src/app/[locale]/rental/page.tsx`.
+  3. **Strict Isolation:** Only affects `Atraque Velero` card; all other rental cards remain unchanged.
+- **Status:** COMPLETED & VERIFIED.
+
 - **Agent:** Antigravity / @[debugger] + @[devops-engineer]
 - **Task:** Diagnose `https://getxobelaeskola.com/` `ERR_CONNECTION_TIMED_OUT` & Enable `.com` Domain Routing in Project Configs
   1. **Root Cause Identified (External Infrastructure):** DNS for `getxobelaeskola.com` / `www.getxobelaeskola.com` (Hostinger DNS, serial `2026112704`) points to Hostinger VPS `76.13.52.6` (`srv1368175.hstgr.cloud`), which times out on ports 443, 80, 22, and ICMP ping. Secondary Vercel domain `getxobelaeskola.cloud` returns HTTP `402 Payment Required` (`X-Vercel-Error: DEPLOYMENT_DISABLED`).

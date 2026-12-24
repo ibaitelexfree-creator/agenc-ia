@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import { SemanticCache } from '@/lib/ai/semantic-cache';
+import { requireAdmin } from '@/lib/auth-guard';
 
 export async function POST(req: Request) {
   try {
+    const { error: authError } = await requireAdmin();
+    if (authError) return authError;
+
     const { query, simulate_response, threshold } = await req.json();
 
     if (!query) {

@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import HoverVideoOrImage from '@/components/shared/HoverVideoOrImage';
 import StaggeredEntrance from '@/components/shared/StaggeredEntrance';
@@ -16,6 +18,7 @@ interface AboutTeamSectionProps {
         p2: string;
         p3: string;
     };
+    teamPageHref?: string;
 }
 
 export default function AboutTeamSection({
@@ -23,31 +26,37 @@ export default function AboutTeamSection({
     summary,
     expandButtonText,
     collapseButtonText,
-    expandedContent
+    expandedContent,
+    teamPageHref
 }: AboutTeamSectionProps) {
     const [isExpanded, setIsExpanded] = useState(false);
 
     return (
         <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden flex items-center min-h-0 sm:min-h-[75vh] w-full border-t border-sea-foam/10">
-            <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            {/* Background Image */}
+            <div className="absolute inset-0 z-0 pointer-events-none">
+                <Image
+                    src="/images/team/team-bg.jpg"
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover object-center opacity-20"
+                />
+                <div className="absolute inset-0 bg-nautical-deep/75" />
+            </div>
+            <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
                 <StaggeredEntrance className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     {/* Visual Media Column (Left on desktop to alternate rhythm with Story section) */}
                     <div className="lg:col-span-6 order-2 lg:order-1">
                         <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[16/11] max-w-md sm:max-w-lg mx-auto lg:max-w-none group border border-sea-foam/20 shadow-2xl overflow-hidden rounded-lg sm:rounded-none">
                             <HoverVideoOrImage
-                                src="/images/socias-angharad-wa0084.webp"
+                                src="/images/about-team.jpg"
                                 alt={expandedContent.title || title}
                                 fill
                                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
                                 containerClassName="w-full h-full relative"
                                 imageClassName="object-cover object-center w-full h-full"
                             />
-                            {/* Decorative Badge */}
-                            <div className="absolute top-3 left-3 sm:top-4 sm:left-4 bg-nautical-deep/95 backdrop-blur-md px-2.5 py-1.5 sm:px-3 sm:py-2 border border-sea-foam/15 shadow-2xl z-20">
-                                <span className="text-[9px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] text-accent font-bold whitespace-nowrap">
-                                    {title}
-                                </span>
-                            </div>
                         </div>
                     </div>
 
@@ -94,39 +103,59 @@ export default function AboutTeamSection({
                             )}
                         </AnimatePresence>
 
-                        {/* Toggle button matching the nautical button styling */}
+                        {/* Action button matching the nautical button styling */}
                         <div className="pt-2 sm:pt-4">
-                            <button
-                                type="button"
-                                onClick={() => setIsExpanded((prev) => !prev)}
-                                aria-expanded={isExpanded}
-                                className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 text-white hover:scale-105"
-                                style={{
-                                    backgroundColor: 'var(--gbe-navy-900, #002B49)',
-                                    color: '#ffffff',
-                                    border: '1px solid rgba(242, 169, 59, 0.4)',
-                                    padding: '0.875rem 2.25rem',
-                                    fontSize: '0.875rem',
-                                    borderRadius: '50px',
-                                    letterSpacing: '0.12em',
-                                    boxShadow: '0 4px 15px rgba(0, 43, 73, 0.3)',
-                                }}
-                                onMouseOver={(e) => {
-                                    e.currentTarget.style.backgroundColor = 'var(--gbe-navy-800, #0A436D)';
-                                }}
-                                onMouseOut={(e) => {
-                                    e.currentTarget.style.backgroundColor = 'var(--gbe-navy-900, #002B49)';
-                                }}
-                            >
-                                <span>{isExpanded ? collapseButtonText : expandButtonText}</span>
-                                <motion.span
-                                    animate={{ rotate: isExpanded ? 180 : 0 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="inline-block text-accent text-xs"
+                            {teamPageHref ? (
+                                <Link
+                                    href={teamPageHref}
+                                    className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 text-white hover:scale-105"
+                                    style={{
+                                        backgroundColor: 'var(--gbe-navy-900, #002B49)',
+                                        color: '#ffffff',
+                                        border: '1px solid rgba(242, 169, 59, 0.4)',
+                                        padding: '0.875rem 2.25rem',
+                                        fontSize: '0.875rem',
+                                        borderRadius: '50px',
+                                        letterSpacing: '0.12em',
+                                        boxShadow: '0 4px 15px rgba(0, 43, 73, 0.3)',
+                                    }}
                                 >
-                                    ▼
-                                </motion.span>
-                            </button>
+                                    <span>{expandButtonText}</span>
+                                    <span className="inline-block text-accent text-xs">→</span>
+                                </Link>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => setIsExpanded((prev) => !prev)}
+                                    aria-expanded={isExpanded}
+                                    className="inline-flex items-center justify-center gap-2 font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-lg active:scale-95 text-white hover:scale-105"
+                                    style={{
+                                        backgroundColor: 'var(--gbe-navy-900, #002B49)',
+                                        color: '#ffffff',
+                                        border: '1px solid rgba(242, 169, 59, 0.4)',
+                                        padding: '0.875rem 2.25rem',
+                                        fontSize: '0.875rem',
+                                        borderRadius: '50px',
+                                        letterSpacing: '0.12em',
+                                        boxShadow: '0 4px 15px rgba(0, 43, 73, 0.3)',
+                                    }}
+                                    onMouseOver={(e) => {
+                                        e.currentTarget.style.backgroundColor = 'var(--gbe-navy-800, #0A436D)';
+                                    }}
+                                    onMouseOut={(e) => {
+                                        e.currentTarget.style.backgroundColor = 'var(--gbe-navy-900, #002B49)';
+                                    }}
+                                >
+                                    <span>{isExpanded ? collapseButtonText : expandButtonText}</span>
+                                    <motion.span
+                                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                                        transition={{ duration: 0.3 }}
+                                        className="inline-block text-accent text-xs"
+                                    >
+                                        ▼
+                                    </motion.span>
+                                </button>
+                            )}
                         </div>
                     </div>
                 </StaggeredEntrance>

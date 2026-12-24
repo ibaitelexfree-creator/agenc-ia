@@ -39,12 +39,20 @@ next-env.d.ts
 .env
 .env.*
 !.env.example
+!.env.production.example
+
+# local databases
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
 
 # debug & logs
 *.log
 *.log*
 *_debug.json
 debug_*.js
+debug_getxo_*.js
 *.txt
 !requirements.txt
 !robots.txt
@@ -59,10 +67,12 @@ gen_ssh.ps1
 !scripts/*.ps1
 !deploy.ps1
 !vuela.ps1
+.n8n_local/
 orchestration/*.db
 orchestration/*.err
 
 # large archives and backups
+*.bak
 *.tar.gz
 *.zip
 *.tgz
@@ -71,6 +81,7 @@ project_source.tar.gz
 orchestration.tar.gz
 volumes.tar.gz
 deployment_bundle.tar.gz
+staging_bundle.tar.gz
 deploy.zip
 /data/
 /infra/

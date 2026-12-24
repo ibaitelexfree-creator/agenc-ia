@@ -8,12 +8,17 @@ import { useTranslations } from 'next-intl';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Suspense } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { sanitizeReturnTo } from '@/lib/security/url-validator';
 import { Anchor } from 'lucide-react';
 
 function LoginPageContent({ locale }: { locale: string }) {
     const t = useTranslations('auth');
     const searchParams = useSearchParams();
-    const returnTo = searchParams.get('returnTo');
+    const rawReturnTo = searchParams.get('returnTo');
+    const returnTo = sanitizeReturnTo(
+        rawReturnTo,
+        typeof window !== 'undefined' ? window.location.origin : undefined
+    );
     const isRegistered = searchParams.get('registered') === 'true';
     const tf = useTranslations('auth_form');
     const router = useRouter();

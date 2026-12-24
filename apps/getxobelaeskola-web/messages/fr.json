@@ -1768,6 +1768,12 @@
         "Outils et matériel de voilier"
       ],
       "subtitle": "Couture et réparation de voiles"
+    },
+    "bautismo-windsurf": {
+      "name": "Baptême de Windsurf",
+      "subtitle": "Initiation",
+      "price_text": "45 €",
+      "duration": "2,5h"
     }
   },
   "rentals_data": {
@@ -2266,5 +2272,68 @@
     "whatsapp_btn": "WhatsApp Direct",
     "contact_btn": "Formulaire de contact",
     "back_home": "Retour à l'accueil"
+  },
+  "team_page": {
+    "back": "Retour à Getxo Bela Eskola",
+    "eyebrow": "L'ÉQUIPE GETXO BELA ESKOLA",
+    "title": "L'équipe de Getxo Bela Eskola",
+    "members": {
+      "angharad": {
+        "name": "Angharad Arambalza Bernaola",
+        "role": "Présidente du club | Coordinatrice à terre et maintenance | Skipper et monitrice",
+        "bio1": "Forte d'une expérience dans les organisations sociales et les activités éducatives pour les enfants, les jeunes et les publics divers, Angharad apporte une approche pédagogique et méthodologique à l'école de voile.",
+        "bio2": "Titulaire du diplôme TD1 (Técnica Deportiva de Vela – Niveau 1), elle continue de se former. Elle combine aujourd'hui la coordination et la gestion de l'école avec la navigation, l'enseignement et le développement de nouveaux projets sportifs, éducatifs et sociaux.",
+        "bio3": "Dynamique, créative et passionnée par la mer, elle est convaincue que la voile est bien plus qu'un sport : c'est un outil pour apprendre, gagner en autonomie, partager et révéler son potentiel."
+      },
+      "urko": {
+        "name": "Urko Santillán Soriano",
+        "role": "Secrétaire du club | Coordinateur à terre | Skipper et moniteur",
+        "bio1": "Diplômé en enseignement de la voile (TD1, TD2 et TD3), Urko possède une solide expérience en navigation, pédagogie et entretien des bateaux.",
+        "bio2": "Il associe la coordination quotidienne de l'école à l'entraînement des régatiers et à ses fonctions de secrétaire du club.",
+        "bio3": "Passionné par la mer et son métier, il aime transmettre son savoir et accompagner les élèves pour développer leurs compétences à terre comme sur l'eau."
+      },
+      "eneko": {
+        "name": "Eneko Paternain",
+        "role": "Entraîneur de l'équipe ILCA (Laser) et moniteur de voile",
+        "bio1": "Le parcours d'Eneko à Getxo Bela Eskola a débuté dans les équipes de régate Laser et 420. Après des années d'apprentissage et de compétition, il est passé d'élève et régatier à entraîneur.",
+        "bio2": "Titulaire du diplôme TD1, il se distingue par sa curiosité, son attention aux détails techniques de navigation et sa volonté constante de progresser.",
+        "bio3": "Passionné par la voile et la régate, il aime partager l'expérience acquise à l'école pour aider ses élèves à grandir en tant que navigateurs."
+      },
+      "ander": {
+        "name": "Ander Zubizarreta",
+        "role": "Entraîneur de l'équipe Optimist et moniteur de voile",
+        "bio1": "Ander est lié à l'école depuis l'enfance. Il a commencé dans l'équipe Optimist, où il a progressé comme navigateur tout en acquérant de l'expérience en régate.",
+        "bio2": "Titulaire du diplôme TD1, il encadre aujourd'hui les plus jeunes générations de navigateurs de Getxo Bela Eskola.",
+        "bio3": "Ayant grandi au sein même de l'école, il comprend ce que signifie apprendre dans cet environnement. Il aime transmettre son amour de la mer aux enfants en développant leur autonomie et leur confiance."
+      },
+      "alejandro": {
+        "name": "Alejandro Guisan (Chiruca)",
+        "role": "Responsable atelier et maintenance | Skipper et moniteur de voile",
+        "bio1": "Le touche-à-tout de notre école !",
+        "bio2": "Alejandro veille chaque jour à ce que les bateaux, équipements, installations et matériels soient prêts à naviguer.",
+        "bio3": "Moniteur de voile diplômé, il est polyvalent et efficace face aux imprévus. Son travail couvre l'atelier et l'eau, en tant que skipper et moniteur de Windsurf. Il est un pilier essentiel du travail de l'ombre qui permet à chacun de naviguer chaque jour."
+      },
+      "ibon": {
+        "name": "Ibon Basañez Allende",
+        "role": "Moniteur de voile et entraîneur de l'équipe J80",
+        "bio1": "Ibon est lié à la mer depuis l'enfance et a consacré une grande partie de sa vie à la navigation.",
+        "bio2": "Il possède une expérience variée de navigateur, régatier et même constructeur de bateaux, accumulant une profonde connaissance maritime.",
+        "bio3": "Il dirige aujourd'hui le perfectionnement avancé sur J80 et encadre l'équipe adulte de Getxo Bela Eskola. Naviguer avec lui est toujours une occasion d'apprendre."
+      },
+      "rafael": {
+        "name": "Rafael Peralta",
+        "role": "Trésorier du club et bénévole",
+        "bio1": "Un grand ami de l'école et quelqu'un sur qui l'on peut toujours compter.",
+        "bio2": "Rafael siège au conseil d'administration en tant que trésorier et donne généreusement de son temps pour soutenir le fonctionnement quotidien du club.",
+        "bio3": "Il est aussi notre chef cuisinier lors des événements du club, en collaboration avec La Forja Berria, célèbre pour sa tortilla de Barakaldo. Sa gentillesse et son dévouement incarnent l'esprit de Getxo Bela Eskola, sur l'eau comme autour de la table."
+      }
+    }
+  },
+  "regatas_hero": {
+    "eyebrow": "GETXO BELA ESKOLA",
+    "title": "RÉGATES",
+    "subtitle_line": "La compétition comme apprentissage et plaisir",
+    "subtitle_body": "La compétition comme apprentissage et plaisir, pas comme une obligation. Nous participons aux régates locales pour améliorer la technique et la confiance avec une approche humaine. Nous ne cherchons pas des championnes, mais à grandir en naviguant et à vivre la mer intensément.",
+    "cta": "Découvrez notre philosophie de régate"
   }
 }

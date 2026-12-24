@@ -2,26 +2,7 @@ import { requireAuth } from '@/lib/auth-guard';
 import { NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { getRentalPricingInfo } from '@/lib/rentalPricing';
-
-function getPublicOrigin(request: Request) {
-    const forwardedHost = request.headers.get('x-forwarded-host');
-    const host = request.headers.get('host');
-    const originHeader = request.headers.get('origin');
-    
-    if (originHeader && !originHeader.includes('localhost') && !originHeader.includes('127.0.0.1')) {
-        return originHeader;
-    }
-    
-    let resolvedHost = forwardedHost || host || 'localhost:3000';
-    const protocol = request.headers.get('x-forwarded-proto') || 
-                     (resolvedHost.includes('localhost') || resolvedHost.includes('127.0.0.1') ? 'http' : 'https');
-                     
-    if (process.env.NODE_ENV === 'production' && (resolvedHost.includes('localhost') || resolvedHost.includes('127.0.0.1'))) {
-        return 'https://getxobelaeskola.cloud';
-    }
-    
-    return `${protocol}://${resolvedHost}`;
-}
+import { getPublicOrigin } from '@/lib/security/origin-resolver';
 
 export async function POST(request: Request) {
     if (!stripe) {

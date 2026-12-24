@@ -291,13 +291,13 @@
     "cta_title": "Ready to set sail?",
     "cta_desc": "Join our school and discover why we are the sailing reference in the Cantabrian Sea.",
     "cta_button": "View Available Courses",
-    "short_desc1": "More than 15 years bringing the sea closer to everyone through a social, human, and accessible project. We are a non-profit association that reinvests all revenue back into the eskola, and our approach stems from a simple premise: people first.",
-    "short_desc2": "The Eskola remains a welcoming, grounded space shaped by people who believe in the value of learning together on the water.",
+    "short_desc1": "For over 15 years, we have been bringing the sea closer to everyone through an accessible, community-driven project. As a non-profit association, all revenue is reinvested directly into the school, guided by a simple principle: people first.",
+    "short_desc2": "The school remains a welcoming, down-to-earth space shaped by people who believe in the value of learning together on the water.",
     "read_more": "READ MORE",
     "modal": {
       "title": "HISTORY OF THE CLUB",
       "p1": "More than 15 years ago we were born in Getxo with a clear goal: to bring the sea closer to everyone from a human, educational and accessible approach. We are a non-profit association and a social project that understands sailing as a tool for learning, coexistence and personal transformation.",
-      "p2": "Over the years we have grown, professionalized and expanded activities, always with the same foundation: putting people at the center. The Eskola remains a close, simple place built from the community, and our path remains focused on accompanying people to experience the sea in a simple, safe and authentic way.",
+      "p2": "Over the years we have grown, professionalized, and expanded our activities, always with the same foundation: putting people first. The school remains a welcoming, community-built space focused on helping people experience the sea in a simple, safe, and authentic way.",
       "p3": "We are not a company, and we do not act as such. As a non-profit association, everything that comes in is reinvested in improving the project: renewing boats, training instructors, maintaining the facilities and expanding activities."
     }
   },
@@ -2153,6 +2153,12 @@
         "Sailmaker tools and needles"
       ],
       "subtitle": "Sailmaking & Repair"
+    },
+    "bautismo-windsurf": {
+      "name": "Windsurf Baptism",
+      "subtitle": "Beginner",
+      "price_text": "45 €",
+      "duration": "2.5h"
     }
   },
   "rentals_data": {
@@ -2645,5 +2651,68 @@
     "whatsapp_btn": "Direct WhatsApp",
     "contact_btn": "Contact Form",
     "back_home": "Back to Home"
+  },
+  "team_page": {
+    "back": "Back to Getxo Bela Eskola",
+    "eyebrow": "GETXO BELA ESKOLA TEAM",
+    "title": "The Getxo Bela Eskola Team",
+    "members": {
+      "angharad": {
+        "name": "Angharad Arambalza Bernaola",
+        "role": "Club President | Ground & Maintenance Coordinator | Skipper and Instructor",
+        "bio1": "With experience in social organizations and educational activities for children, youth, and diverse groups, Angharad brings an educational and methodological perspective to the sailing school.",
+        "bio2": "She holds the TD1 (Técnica Deportiva de Vela – Level 1) sailing instructor qualification and continues to expand her professional training. Currently she combines school coordination and management with sailing, teaching, and developing new sports, educational, and social projects.",
+        "bio3": "Energetic, creative, and deeply passionate about the sea, she firmly believes that sailing is more than a sport: it is a tool for learning, building autonomy, sharing experiences, and discovering personal potential."
+      },
+      "urko": {
+        "name": "Urko Santillán Soriano",
+        "role": "Club Secretary | Ground Coordinator | Skipper and Instructor",
+        "bio1": "Qualified in sailing instruction (TD1, TD2, and TD3), Urko has extensive experience in navigation, teaching, and boat maintenance.",
+        "bio2": "He combines coordinating and overseeing the school's daily operations with coaching sailors and fulfilling his responsibilities as Club Secretary.",
+        "bio3": "Passionate about the sea and his profession, he enjoys passing on his knowledge and experience, guiding and supporting students as they develop their sailing skills both on land and on the water."
+      },
+      "eneko": {
+        "name": "Eneko Paternain",
+        "role": "ILCA (Laser) Team Coach and Sailing Instructor",
+        "bio1": "Eneko's journey with Getxo Bela Eskola began as a member of the Laser and 420 racing teams. After years of learning, training, and competing, he transitioned from student and racer to instructor.",
+        "bio2": "He holds the TD1 sailing instructor qualification and stands out for his curiosity, attention to technical sailing details, and constant drive to learn and improve.",
+        "bio3": "With a passion for sailing and competition, he enjoys sharing the knowledge and experience gained at the school to help his students grow as sailors."
+      },
+      "ander": {
+        "name": "Ander Zubizarreta",
+        "role": "Optimist Team Coach and Sailing Instructor",
+        "bio1": "Ander has been connected to the school since childhood. He began in the Optimist team, where he gradually developed as a sailor while gaining steady racing experience.",
+        "bio2": "He holds the TD1 sailing instructor qualification and is currently responsible for coaching and guiding the youngest generation of sailors at Getxo Bela Eskola.",
+        "bio3": "Having grown up inside the sailing school himself, he understands firsthand what it means to learn and grow in this environment. He enjoys passing on his love of the sea to children, fostering autonomy, self-confidence, and enthusiasm to go sailing."
+      },
+      "alejandro": {
+        "name": "Alejandro Guisan (Chiruca)",
+        "role": "Workshop & Maintenance Manager | Skipper and Sailing Instructor",
+        "bio1": "Our school's all-rounder!",
+        "bio2": "Alejandro keeps the school's boats, equipment, facilities, and materials ready for action every day.",
+        "bio3": "A certified sailing instructor, he is versatile and effective at solving unexpected challenges. His work spans both the workshop and the water, serving as skipper and leading Windsurf instruction. He is a key pillar of the behind-the-scenes work that makes it possible for everyone to sail every day."
+      },
+      "ibon": {
+        "name": "Ibon Basañez Allende",
+        "role": "Sailing Instructor and J80 Team Coach",
+        "bio1": "Ibon has been connected to the sea since childhood and has spent most of his life involved in navigation.",
+        "bio2": "He brings diverse experience as a sailor, racing competitor, and even boatbuilder, having accumulated deep maritime knowledge over the years.",
+        "bio3": "He currently leads advanced sailing technification for J80 boats and oversees the adult sailing team at Getxo Bela Eskola. Sailing with him is always an opportunity to learn and sharpen your skills."
+      },
+      "rafael": {
+        "name": "Rafael Peralta",
+        "role": "Club Treasurer and Volunteer",
+        "bio1": "A great friend of the school and someone everyone can always count on.",
+        "bio2": "Rafael serves on the club's board as Treasurer and generously volunteers his time to support daily club operations wherever needed.",
+        "bio3": "He is also our head chef at school events and gatherings, collaborating with La Forja Berria—famous for its Spanish tortilla from Barakaldo. His warmth, generosity, and dedication are part of the spirit of Getxo Bela Eskola, where club life is built both on the water and around the table with friends."
+      }
+    }
+  },
+  "regatas_hero": {
+    "eyebrow": "GETXO BELA ESKOLA",
+    "title": "REGATTAS",
+    "subtitle_line": "Competition as learning and enjoyment",
+    "subtitle_body": "Competition as learning and enjoyment, not an obligation. We take part in local regattas to improve technique and confidence from a human approach. We are not looking for champions, but to grow sailing and experience the sea intensely.",
+    "cta": "Discover our racing philosophy"
   }
 }

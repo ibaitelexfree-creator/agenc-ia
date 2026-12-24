@@ -1,0 +1,38 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1032 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM F: ENVIRONMENTAL CRON VERIFICATION) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- Root crontab contains:) Tj T*
+(  `*/5 * * * * cd /opt/getxo-sailing && /usr/bin/node scripts/sync-environmental-data.js >) Tj T*
+(> /opt/getxo-sailing/logs/sync.log 2>&1`) Tj T*
+(- `/opt/getxo-sailing/logs/sync.log` was updated at `Dec 20 11:15` \(439,484 bytes\), confir) Tj T*
+(ming the cron runs every 5 minutes.) Tj T*
+(- **CRITICAL FINDING:** `tail -n 15 /opt/getxo-sailing/logs/sync.log` shows `Error: connec) Tj T*
+(t ECONNREFUSED 127.0.0.1:5432`.) Tj T*
+(- `sync-environmental-data.js` uses `process.env.DATABASE_URL` to connect to PostgreSQL on) Tj T*
+( `127.0.0.1:5432`. Since no PostgreSQL is listening on `127.0.0.1:5432` on the host, the s) Tj T*
+(ync fails on every run.) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: FAIL** \(Cron executes on schedule, but database connection to `127.0.0.1:5432`) Tj T*
+( fails\). Protected `/opt/getxo-sailing` was not modified.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1393
+%%EOF

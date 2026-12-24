@@ -1,0 +1,95 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2752 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.1 - PROPOSED SQL \(NOT EXECUTED\)) Tj T*
+(Timestamp: 2026-12-20 21:55 +07 \(inspection run 2026-12-20T14:48:35Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY, SELECT/catalog only\). No secrets.) Tj T*
+(Evidence: phase05_reports/phase05c1-result.json \(13,756 B; first line is an ls header from) Tj T*
+( the SSH copy, JSON body intact\)) Tj T*
+() Tj T*
+(Nothing below has been run. File: phase05_reports/phase05c1_final/PHASE_05C1_PROPOSED.sql) Tj T*
+() Tj T*
+(```sql) Tj T*
+(-- PROPOSAL ONLY - NOT EXECUTED. Requires explicit user approval.) Tj T*
+(-- Target: Supabase project xbledhifomblirxurtyv \(shared by production AND DEVELOP\).) Tj T*
+(-- Take a Supabase backup/snapshot first. Pure additive DDL \(CREATE only\); no existing obj) Tj T*
+(ect is altered.) Tj T*
+(-- Column definitions for api_cache are INFERRED from sync-environmental-data.js and src/a) Tj T*
+(pp/api/weather/route.ts.) Tj T*
+() Tj T*
+(BEGIN;) Tj T*
+() Tj T*
+(-- 1\) weather_history \(same as repo migration 20260218203000_weather_history.sql\)) Tj T*
+(CREATE TABLE IF NOT EXISTS public.weather_history \() Tj T*
+(    id UUID PRIMARY KEY DEFAULT gen_random_uuid\(\),) Tj T*
+(    timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW\(\),) Tj T*
+(    station TEXT,) Tj T*
+(    wind_speed FLOAT,) Tj T*
+(    wind_gust FLOAT,) Tj T*
+(    wind_direction FLOAT,) Tj T*
+(    temperature FLOAT,) Tj T*
+(    pressure FLOAT,) Tj T*
+(    tide_height FLOAT,) Tj T*
+(    visibility FLOAT,) Tj T*
+(    condition TEXT,) Tj T*
+(    created_at TIMESTAMPTZ DEFAULT NOW\(\)) Tj T*
+(\);) Tj T*
+(CREATE INDEX IF NOT EXISTS idx_weather_history_timestamp ON public.weather_history \(timest) Tj T*
+(amp DESC\);) Tj T*
+(ALTER TABLE public.weather_history ENABLE ROW LEVEL SECURITY;) Tj T*
+(CREATE POLICY "Public weather history access" ON public.weather_history FOR SELECT USING \() Tj T*
+(true\);) Tj T*
+() Tj T*
+(-- 2\) api_cache \(new; key must be unique for ON CONFLICT \(key\)\)) Tj T*
+(CREATE TABLE IF NOT EXISTS public.api_cache \() Tj T*
+(    key TEXT PRIMARY KEY,) Tj T*
+(    data JSONB NOT NULL,) Tj T*
+(    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW\(\)) Tj T*
+(\);) Tj T*
+(ALTER TABLE public.api_cache ENABLE ROW LEVEL SECURITY;) Tj T*
+(-- No public policy: the web app reads through the service-role admin client; the cron con) Tj T*
+(nects as role postgres \(BYPASSRLS\).) Tj T*
+() Tj T*
+(-- 3\) Least privilege: Supabase default privileges would otherwise give anon/authenticated) Tj T*
+( full DML \(incl. TRUNCATE, which RLS does not govern\).) Tj T*
+(REVOKE ALL ON public.api_cache FROM anon, authenticated;) Tj T*
+(REVOKE INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER ON public.weather_history FRO) Tj T*
+(M anon, authenticated;) Tj T*
+() Tj T*
+ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 658 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(COMMIT;) Tj T*
+() Tj T*
+(-- ROLLBACK \(only if nothing valuable was written yet\):) Tj T*
+(--   DROP TABLE IF EXISTS public.api_cache;) Tj T*
+(--   DROP TABLE IF EXISTS public.weather_history;) Tj T*
+(-- Also register the migration history if using the Supabase CLI: supabase migration repai) Tj T*
+(r --status applied 20260218203000) Tj T*
+(```) Tj T*
+() Tj T*
+(Risks: shared prod/DEVELOP database; CREATE POLICY fails if a policy of the same name alre) Tj T*
+(ady exists \(none exists today since the table is absent\); inferred api_cache structure. Ro) Tj T*
+(llback: DROP both tables only if empty of valuable data.) Tj T*
+ET
+endstream endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000315 00000 n 
+0000003119 00000 n 
+0000003245 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+3954
+%%EOF

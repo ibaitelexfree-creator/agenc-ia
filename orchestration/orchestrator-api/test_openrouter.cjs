@@ -2,6 +2,11 @@
 const axios = require('axios');
 require('dotenv').config();
 
+const apiKey = process.env.OPENROUTER_API_KEY;
+if (!apiKey) {
+    throw new Error('Missing required environment variable: OPENROUTER_API_KEY');
+}
+
 async function test() {
     try {
         const res = await axios.post('https://openrouter.ai/api/v1/chat/completions', {
@@ -9,7 +14,7 @@ async function test() {
             messages: [{ role: "user", content: "hi" }]
         }, {
             headers: {
-                'Authorization': `Bearer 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`,
+                'Authorization': `Bearer ${apiKey}`,
                 'HTTP-Referer': 'https://scarmonit.com',
                 'X-Title': 'n8n Swarm'
             }

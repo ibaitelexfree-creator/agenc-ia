@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1410 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.3 - GATE RESULT) Tj T*
+(Timestamp: 2026-12-20 22:05 +07) Tj T*
+(Mode: local analysis + staged read-only pre-flight. NO database connection, NO DDL, NO VPS) Tj T*
+( config change.) Tj T*
+() Tj T*
+(## Decision: CONDITIONAL PASS - NOT READY TO EXECUTE.) Tj T*
+() Tj T*
+(| Item | Status |) Tj T*
+(|---|---|) Tj T*
+(| SQL v2 reflects your decisions \(service_role SELECT only, postgres full, no public polic) Tj T*
+(y, weather_logs/processed_weather_alerts untouched\) | PASS |) Tj T*
+(| Atomicity \(single BEGIN/COMMIT, guards + self-verification raise = full rollback, lock/s) Tj T*
+(tatement timeouts\) | PASS \(reviewed; the SQL itself has never been run, so syntax is not v) Tj T*
+(alidated against a server\) |) Tj T*
+(| Idempotence | PASS |) Tj T*
+(| euskalmet_alerts fix prepared and tested locally | PASS |) Tj T*
+(| Pre-flight read-only \(default ACL, roles, locks\) | NOT RUN \(needs your one password entr) Tj T*
+(y\) |) Tj T*
+(| Backup/PITR usable | NOT CONFIRMED \(needs your evidence\) |) Tj T*
+(| DDL executed / script, .env, cron, services changed / migrations | NONE |) Tj T*
+() Tj T*
+(Remaining before execution: \(1\) run the pre-flight once, \(2\) provide backup evidence, \(3\) ) Tj T*
+(re-review SQL against pre-flight results, \(4\) your explicit approval of the SQL and, separ) Tj T*
+(ately, of the one-line script change.) Tj T*
+(Stopped.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1771
+%%EOF

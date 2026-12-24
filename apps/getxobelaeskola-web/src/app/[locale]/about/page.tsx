@@ -34,7 +34,7 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
     return (
         <main className="min-h-screen bg-nautical-black text-sea-foam selection:bg-accent selection:text-nautical-black">
             {/* 1. Cinematic Hero Section */}
-            <section className="relative min-h-[85vh] sm:min-h-[100dvh] w-full flex items-center justify-center overflow-hidden py-12 sm:py-20 lg:py-0">
+            <section className="hero-section-landscape relative min-h-[85vh] sm:min-h-[100dvh] w-full flex items-center justify-center overflow-hidden pt-28 pb-12 sm:pt-28 sm:pb-20 lg:pt-28 lg:pb-8">
                 <div className="absolute inset-0 z-0 w-full h-full">
                     <Image
                         src="/images/about-hero-heritage.webp"
@@ -50,10 +50,10 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
 
                 <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center">
                     <div className="flex flex-col items-center">
-                        <span className="inline-block text-accent uppercase tracking-[clamp(0.15em,1vw,0.8em)] text-[10px] sm:text-xs md:text-sm font-bold mb-4 sm:mb-8 opacity-90 animate-fade-in-up">
+                        <span className="hero-badge-landscape inline-block text-accent uppercase tracking-[clamp(0.15em,1vw,0.8em)] text-[10px] sm:text-xs md:text-sm font-bold mb-4 sm:mb-8 opacity-90 animate-fade-in-up">
                             {t('header_badge')}
                         </span>
-                        <h1 className="text-[clamp(2.2rem,7vw,8rem)] font-display text-black font-bold leading-[0.98] sm:leading-[0.95] md:leading-[0.9] mb-6 sm:mb-10 animate-reveal relative max-w-6xl">
+                        <h1 className="hero-title-landscape text-[clamp(2.2rem,7vw,8rem)] font-display text-black font-bold leading-[0.98] sm:leading-[0.95] md:leading-[0.9] mb-6 sm:mb-10 animate-reveal relative max-w-6xl">
                             {t('header_title') ? (
                                 <>
                                     {t('header_title')} <br />
@@ -63,9 +63,19 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
                                 {t('header_highlight')}
                             </span>
                         </h1>
-                        <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-6 md:gap-8 w-full max-w-4xl px-2 mt-48 sm:mt-60 md:mt-72 lg:mt-80">
+                        <div className="hero-suffix-wrap-landscape flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-6 md:gap-8 w-full max-w-4xl px-2 mt-32 sm:mt-36 md:mt-44 lg:mt-48">
+                            <style>{`
+                                @media (max-width: 639px) { .hero-suffix-mobile { font-size: clamp(11.5px, 4.5vw, 22px) !important; letter-spacing: 0.04em !important; } }
+                                @media (max-height: 500px) and (max-width: 1023px) {
+                                    .hero-section-landscape { min-height: 100dvh !important; padding-top: 96px !important; padding-bottom: 16px !important; }
+                                    .hero-badge-landscape { margin-bottom: 0.25rem !important; }
+                                    .hero-title-landscape { font-size: 1.75rem !important; margin-bottom: 0.5rem !important; }
+                                    .hero-suffix-wrap-landscape { margin-top: 0.75rem !important; }
+                                    .hero-suffix-mobile { font-size: 12px !important; letter-spacing: 0.1em !important; }
+                                }
+                            `}</style>
                             <div className="hidden sm:block h-[1.5px] flex-grow bg-gradient-to-l from-black/60 to-transparent" />
-                            <p className="text-sm sm:text-lg md:text-xl lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-black text-center sm:text-left text-black drop-shadow-[0_1px_2px_rgba(255,255,255,0.4)]">
+                            <p className="hero-suffix-mobile text-sm sm:text-lg md:text-xl lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-black text-center sm:text-left text-black whitespace-nowrap drop-shadow-[0_1px_2px_rgba(255,255,255,0.4)]">
                                 {t('header_suffix')}
                             </p>
                             <div className="hidden sm:block h-[1.5px] flex-grow bg-gradient-to-r from-black/60 to-transparent" />
@@ -100,6 +110,7 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
                 summary={t('team_section_summary')}
                 expandButtonText={t('team_expand_btn')}
                 collapseButtonText={t('team_collapse_btn')}
+                teamPageHref={`/${locale}/club/conocenos/team`}
                 expandedContent={{
                     title: t('team_expanded.title'),
                     p1: t('team_expanded.p1'),

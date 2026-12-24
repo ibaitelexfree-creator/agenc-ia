@@ -15,14 +15,17 @@ on:
       - ".github/workflows/self-heal.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test-and-heal:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
@@ -40,14 +43,16 @@ jobs:
         if: failure()
         env:
           ORCHESTRATOR_URL: ${{ secrets.ORCHESTRATOR_URL }}
+          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_REF_NAME: ${{ github.ref }}
         run: |
           echo "Tests failed. Initiating self-healing sequence..."
 
           # Construct JSON payload safely using jq by reading the file directly to avoid "Argument list too long" errors
           jq -n \
             --rawfile output test_output.txt \
-            --arg repo "${{ github.repository }}" \
-            --arg ref "${{ github.ref }}" \
+            --arg repo "$GITHUB_REPO" \
+            --arg ref "$GITHUB_REF_NAME" \
             '{raw_output: $output, repository: $repo, branch: $ref, action: "request_patch"}' > payload.json
 
           if [ -z "$ORCHESTRATOR_URL" ]; then

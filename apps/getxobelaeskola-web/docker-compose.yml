@@ -1,0 +1,44 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+        NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://getxobelaeskola.com}
+    image: ${DOCKER_IMAGE:-getxobelaeskola-prod:latest}
+    container_name: ${CONTAINER_NAME:-getxo-bela-prod}
+    restart: always
+    expose:
+      - "3000"
+    labels:
+      - "traefik.enable=true"
+      # HTTPS Redirect
+      - "traefik.http.middlewares.getxo-redirect-https.redirectscheme.scheme=https"
+      # HTTP Router (Port 80)
+      - "traefik.http.routers.getxo-http.rule=Host(`getxobelaeskola.com`) || Host(`www.getxobelaeskola.com`)"
+      - "traefik.http.routers.getxo-http.entrypoints=web"
+      - "traefik.http.routers.getxo-http.middlewares=getxo-redirect-https"
+      # HTTPS Router (Port 443 with TLS Challenge)
+      - "traefik.http.routers.getxo.rule=Host(`getxobelaeskola.com`) || Host(`www.getxobelaeskola.com`)"
+      - "traefik.http.routers.getxo.entrypoints=websecure"
+      - "traefik.http.routers.getxo.tls.certresolver=mytlschallenge"
+      - "traefik.http.services.getxo.loadbalancer.server.port=3000"
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - n8n_default
+
+networks:
+  n8n_default:
+    external: true

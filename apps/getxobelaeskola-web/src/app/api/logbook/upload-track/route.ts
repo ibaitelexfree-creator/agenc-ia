@@ -1,8 +1,11 @@
 import { createClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth-guard';
+import { isValidUuid } from '@/lib/security/validation';
 import * as turf from '@turf/turf';
 import * as cheerio from 'cheerio';
+
+const MAX_GPX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export async function POST(req: Request) {
     try {
@@ -11,11 +14,17 @@ export async function POST(req: Request) {
 
         const formData = await req.formData();
         const file = formData.get('file') as File;
-        const sessionId = formData.get('sessionId') as string;
+        const sessionId = formData.get('sessionId') as string | null;
 
         // Allow missing sessionId (create new session)
         if (!file) {
             return NextResponse.json({ error: 'Missing file' }, { status: 400 });
+        }
+        if (file.size > MAX_GPX_BYTES) {
+            return NextResponse.json({ error: 'GPX file too large (max 5MB)' }, { status: 413 });
+        }
+        if (sessionId && !isValidUuid(sessionId)) {
+            return NextResponse.json({ error: 'Invalid sessionId' }, { status: 400 });
         }
 
         const text = await file.text();

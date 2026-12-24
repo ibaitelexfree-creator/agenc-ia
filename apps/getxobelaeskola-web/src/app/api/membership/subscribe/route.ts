@@ -1,6 +1,7 @@
 import { requireAuth } from '@/lib/auth-guard';
 import { NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
+import { getPublicOrigin } from '@/lib/security/origin-resolver';
 
 export async function POST(request: Request) {
     if (!stripe) {
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
         const { user, supabase, error: authError } = await requireAuth();
         if (authError) return authError;
 
-        const origin = request.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'https://getxobelaeskola.cloud';
+        const origin = getPublicOrigin(request);
 
         // 1. Get user profile and check for active subscriptions
         const { data: profile } = await supabase

@@ -81,11 +81,21 @@ export default function CoursesListClient({ initialCourses, categories, locale }
                         <div className="inline-block p-8 border border-sea-foam/10 rounded-2xl bg-sea-foam/[0.02]">
                             <span className="text-4xl mb-4 block">🔍</span>
                             <h3 className="text-xl font-display text-sea-foam mb-2">
-                                {locale === 'eu' ? 'Ez da ikastarorik aurkitu' : 'No se encontraron cursos'}
+                                {locale === 'eu'
+                                    ? 'Ez da ikastarorik aurkitu'
+                                    : locale === 'en'
+                                    ? 'No courses found'
+                                    : locale === 'fr'
+                                    ? 'Aucun cours trouvé'
+                                    : 'No se encontraron cursos'}
                             </h3>
                             <p className="text-sea-foam/60 max-w-md mx-auto">
                                 {locale === 'eu'
                                     ? 'Saiatu beste kategoria batekin edo garbitu iragazkiak.'
+                                    : locale === 'en'
+                                    ? 'Try another category or clear the filters.'
+                                    : locale === 'fr'
+                                    ? 'Essayez une autre catégorie ou réinitialisez les filtres.'
                                     : 'Intenta con otra categoría o limpia los filtros.'}
                             </p>
                         </div>
@@ -112,7 +122,7 @@ export default function CoursesListClient({ initialCourses, categories, locale }
                                 </div>
 
                                 {/* Courses Grid for this section */}
-                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:gap-10 w-full">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-8 lg:gap-10 w-full courses-grid-system">
                                     <AnimatePresence initial={false} mode="popLayout">
                                         {sec.courses.map((course) => (
                                             <motion.div

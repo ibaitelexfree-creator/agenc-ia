@@ -97,7 +97,12 @@ export default function VelaHero() {
   };
 
   return (
-    <section className="min-h-screen bg-white flex flex-col justify-center items-center text-center px-6 pt-24 pb-16 relative overflow-hidden">
+    <section
+      className="min-h-screen bg-white bg-cover bg-center bg-no-repeat flex flex-col justify-center items-center text-center px-4 sm:px-6 pt-28 pb-6 sm:pt-32 sm:pb-16 [@media(max-height:480px)]:pt-24 [@media(max-height:480px)]:pb-6 relative overflow-hidden"
+      style={{ backgroundImage: "url('/images/vela/hero-bg.jpg')" }}
+    >
+      {/* Light overlay for text readability */}
+      <div className="absolute inset-0 bg-white/75 backdrop-blur-[1px] pointer-events-none" />
       
       {/* Decorative radial gradient in the background (almost invisible) */}
       <motion.div
@@ -115,15 +120,15 @@ export default function VelaHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-[#86868B] text-xs uppercase tracking-[0.25em] mb-6 font-sans text-center"
+          className="text-[#86868B] text-[10px] sm:text-xs [@media(max-height:480px)]:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.25em] mb-3 sm:mb-6 [@media(max-height:480px)]:mb-2 font-sans text-center"
         >
           {t("hero_eyebrow")}
         </motion.p>
 
         {/* H1 Line 1 */}
         <h1
-          className="font-bold leading-none mb-0 text-[#1D1D1F] overflow-hidden text-center"
-          style={{ fontFamily: "var(--font-dm-serif)", fontSize: "clamp(3.5rem, 9vw, 7rem)" }}
+          className="font-bold leading-none mb-0 text-[#1D1D1F] overflow-hidden text-center [@media(max-height:480px)]:!text-3xl"
+          style={{ fontFamily: "var(--font-dm-serif)", fontSize: "clamp(2rem, 6vw, 4.5rem)" }}
         >
           <AnimatedText text={line1} delay={0.2} />
         </h1>
@@ -133,18 +138,18 @@ export default function VelaHero() {
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
           transition={{ duration: 0.7, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="h-px bg-[#1D1D1F] my-4 mx-auto origin-center"
-          style={{ width: "clamp(180px, 30vw, 400px)" }}
+          className="h-px bg-[#1D1D1F] my-2.5 sm:my-4 [@media(max-height:480px)]:my-2 mx-auto origin-center"
+          style={{ width: "clamp(160px, 30vw, 400px)" }}
         />
 
         {/* H1 Line 2 */}
-        <div className="overflow-hidden">
+        <div className="pb-1 sm:pb-2">
           <motion.h1
             initial={{ y: 100, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ type: "spring", stiffness: 55, damping: 14, delay: 0.8 }}
-            className="font-bold leading-none text-[#1D1D1F] text-center"
-            style={{ fontFamily: "var(--font-dm-serif)", fontSize: "clamp(3.5rem, 9vw, 7rem)" }}
+            className="font-bold leading-[1.15] text-[#1D1D1F] text-center [@media(max-height:480px)]:!text-3xl"
+            style={{ fontFamily: "var(--font-dm-serif)", fontSize: "clamp(2rem, 6vw, 4.5rem)" }}
           >
             {renderLine2()}
           </motion.h1>
@@ -155,8 +160,7 @@ export default function VelaHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.2, ease: "easeOut" }}
-          className="mt-8 text-[#86868B] max-w-2xl mx-auto leading-relaxed font-sans text-center"
-          style={{ fontSize: "1.2rem" }}
+          className="mt-4 sm:mt-8 [@media(max-height:480px)]:mt-3 text-[#86868B] max-w-2xl mx-auto leading-snug sm:leading-relaxed [@media(max-height:480px)]:leading-snug font-sans text-center text-sm sm:text-lg [@media(max-height:480px)]:text-xs"
         >
           {t("hero_subtitle")}
         </motion.p>
@@ -166,13 +170,13 @@ export default function VelaHero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 1.6 }}
-          className="mt-10"
+          className="mt-5 sm:mt-10 [@media(max-height:480px)]:mt-3"
         >
           <GlowButton
             onClick={() => setIsModalOpen(true)}
             color="coral"
-            size="md"
-            className="!text-[#0D2137] !border-[#0D2137]/30 hover:!border-[#9E7F41] !bg-[#EFE7DC] hover:!bg-[#E6DECE] shadow-md hover:shadow-lg transition-all cursor-pointer mx-auto !py-2.5 !px-8 text-xs sm:text-sm uppercase font-semibold tracking-wider"
+            size="sm"
+            className="!text-[#0D2137] !border-[#0D2137]/30 hover:!border-[#9E7F41] !bg-[#EFE7DC] hover:!bg-[#E6DECE] shadow-md hover:shadow-lg transition-all cursor-pointer mx-auto !min-h-0 !py-1 !px-4 !text-[10px] sm:!py-2.5 sm:!px-8 sm:!text-sm uppercase font-semibold tracking-wider"
           >
             {t("leer_mas") || "LEER MÁS"}
           </GlowButton>

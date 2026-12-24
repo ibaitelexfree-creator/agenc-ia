@@ -75,10 +75,63 @@
   text-align: center;
   justify-content: center;
   min-height: 85vh;
-  padding: var(--space-xl) var(--space-md);
+  padding: clamp(2.5rem, 6vh, 4.5rem) var(--space-md) clamp(2rem, 4vh, 3rem);
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+  transform: translateY(4vh);
+}
+
+@media (max-height: 800px) {
+  .equipos-root {
+    --text-titan: clamp(3.5rem, 10vw, 7.5rem);
+    --text-display: clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .hero-equipos {
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (max-height: 500px) {
+  .equipos-root {
+    --text-titan: clamp(1.5rem, 7vh, 2.5rem);
+    --text-display: clamp(0.95rem, 4vh, 1.25rem);
+    --text-body: clamp(0.7rem, 2.8vh, 0.85rem);
+    --text-label: 0.55rem;
+  }
+  .hero-equipos {
+    min-height: auto;
+    transform: none;
+    padding: 6.5rem 1rem 0.75rem;
+  }
+  .hero-eq__eyebrow {
+    margin-top: 0;
+    margin-bottom: 0.15rem;
+  }
+  .hero-eq__title-wrapper {
+    margin-top: 0;
+    margin-bottom: 0.15rem;
+  }
+  .hero-eq__line {
+    height: 3px;
+    margin-bottom: 0.25rem;
+  }
+  .hero-eq__subtitle-line {
+    margin-bottom: 0.2rem;
+  }
+  .hero-eq__subtitle-body {
+    margin-top: 0.15rem;
+    line-height: 1.25;
+  }
+  .hero-eq__cta-wrap {
+    margin-top: 0.4rem !important;
+  }
+  .hero-eq__cta-btn {
+    padding: 0.35rem 0.9rem !important;
+    font-size: 0.65rem !important;
+    gap: 0.35rem !important;
+  }
 }
 
 .hero-eq__eyebrow {
@@ -87,12 +140,13 @@
   font-size: var(--text-label);
   color: var(--color-bio);
   text-transform: uppercase;
-  margin-top: clamp(2rem, 15vh, 6rem);
-  margin-bottom: var(--space-md);
+  margin-top: clamp(1.5rem, 6vh, 3.5rem);
+  margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
 }
 
 .hero-eq__title-wrapper {
   overflow: visible;
+  margin-top: 7vh;
   margin-bottom: var(--space-sm);
 }
 
@@ -114,7 +168,7 @@
 .hero-eq__line {
   width: clamp(200px, 30vw, 320px);
   height: 8px;
-  margin-bottom: var(--space-md);
+  margin-bottom: clamp(0.75rem, 2.5vh, 1.5rem);
 }
 
 .hero-eq__subtitle-line {
@@ -131,9 +185,9 @@
   font-family: var(--font-body);
   font-size: var(--text-body);
   color: var(--color-fog);
-  line-height: 1.7;
+  line-height: 1.6;
   max-width: 680px;
-  margin: clamp(0.75rem, 3vh, 1.5rem) auto 0 auto;
+  margin: clamp(0.5rem, 2vh, 1.25rem) auto 0 auto;
   text-align: center;
 }
 
@@ -1046,6 +1100,7 @@
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
+  transform: translateY(4vh);
 }
 
 .cta-final__left {

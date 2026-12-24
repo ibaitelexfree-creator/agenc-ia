@@ -65,7 +65,7 @@ describe('src/lib/api.ts', () => {
         expect(getApiBaseUrl()).toBe('https://file-app.com');
       });
 
-    it('should return NEXT_PUBLIC_APP_URL in production browser if set', () => {
+    it('should return current origin in production browser even if NEXT_PUBLIC_APP_URL is set', () => {
       vi.stubGlobal('window', {
         location: {
           hostname: 'my-app.com',
@@ -74,27 +74,27 @@ describe('src/lib/api.ts', () => {
         }
       });
       vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://api.my-app.com');
-      expect(getApiBaseUrl()).toBe('https://api.my-app.com');
+      expect(getApiBaseUrl()).toBe('https://my-app.com');
     });
 
-    it('should fallback to default production URL if NEXT_PUBLIC_APP_URL is missing in production', () => {
+    it('should fallback to default production URL if NEXT_PUBLIC_APP_URL is missing in Capacitor', () => {
       vi.stubGlobal('window', {
         location: {
-            hostname: 'my-app.com',
-            protocol: 'https:',
-            origin: 'https://my-app.com'
+            hostname: 'localhost',
+            protocol: 'capacitor:',
+            origin: 'capacitor://localhost'
         }
       });
       // NEXT_PUBLIC_APP_URL is undefined by default in beforeEach
       expect(getApiBaseUrl()).toBe('https://getxobelaeskola.cloud');
     });
 
-    it('should strip trailing slash from NEXT_PUBLIC_APP_URL', () => {
+    it('should strip trailing slash from NEXT_PUBLIC_APP_URL in Capacitor', () => {
         vi.stubGlobal('window', {
             location: {
-                hostname: 'my-app.com',
-                protocol: 'https:',
-                origin: 'https://my-app.com'
+                hostname: 'localhost',
+                protocol: 'capacitor:',
+                origin: 'capacitor://localhost'
             }
         });
         vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://api.my-app.com/');
@@ -116,19 +116,19 @@ describe('src/lib/api.ts', () => {
     });
 
     it('should append normal path to base url', () => {
-      expect(apiUrl('/users')).toBe('https://api.test.com/users');
+      expect(apiUrl('/users')).toBe('https://my-app.com/users');
     });
 
     it('should handle path without leading slash', () => {
-      expect(apiUrl('users')).toBe('https://api.test.com/users');
+      expect(apiUrl('users')).toBe('https://my-app.com/users');
     });
 
     it('should replace /api/academy/ with /api/', () => {
-      expect(apiUrl('/api/academy/users')).toBe('https://api.test.com/api/users');
+      expect(apiUrl('/api/academy/users')).toBe('https://my-app.com/api/users');
     });
 
     it('should not modify paths that do not start with /api/academy/', () => {
-        expect(apiUrl('/api/other/users')).toBe('https://api.test.com/api/other/users');
+        expect(apiUrl('/api/other/users')).toBe('https://my-app.com/api/other/users');
     });
 
     it('should return absolute URLs as-is', () => {

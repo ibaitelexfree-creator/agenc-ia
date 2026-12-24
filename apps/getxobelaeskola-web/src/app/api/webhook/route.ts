@@ -54,16 +54,20 @@ export async function POST(request: Request) {
             console.warn(`⚠️ Audit Log Table Missing or Error:`, auditError);
         }
 
-        // 2. Idempotency Check (processed_webhook_events)
-        const { data: existingEvent } = await supabase
+        // 2. Atomic Idempotency Claim (processed_webhook_events)
+        const { error: claimError } = await supabase
             .from('processed_webhook_events')
-            .select('id')
-            .eq('stripe_event_id', event.id)
-            .maybeSingle();
+            .insert({
+                stripe_event_id: event.id,
+                event_type: event.type
+            });
 
-        if (existingEvent) {
-            console.log(`♻️  DUPLICATE EVENT: ${event.id} (Skipping)`);
-            return NextResponse.json({ received: true, duplicate: true });
+        if (claimError) {
+            if (claimError.code === '23505' || claimError.message?.toLowerCase().includes('duplicate')) {
+                console.log(`♻️  DUPLICATE EVENT: ${event.id} (Skipping)`);
+                return NextResponse.json({ received: true, duplicate: true });
+            }
+            throw claimError;
         }
 
         // 3. Main Processing Logic
@@ -128,13 +132,7 @@ export async function POST(request: Request) {
                     console.log(`ℹ️  Unhandled event type: ${event.type}`);
             }
 
-            // 4. Mark as Processed (Idempotency)
-            await supabase.from('processed_webhook_events').insert({
-                stripe_event_id: event.id,
-                event_type: event.type
-            });
-
-            // 5. Update Audit Log
+            // 4. Update Audit Log
             if (auditLogId) {
                 await supabase.from('stripe_audit_logs')
                     .update({ status: 'processed', processed_at: new Date().toISOString() })
@@ -143,6 +141,12 @@ export async function POST(request: Request) {
 
         } catch (processError) {
             console.error(`💥 ERROR PROCESSING EVENT ${event.type}:`, processError);
+
+            // Release idempotency claim so Stripe can retry failed processing
+            await supabase
+                .from('processed_webhook_events')
+                .delete()
+                .eq('stripe_event_id', event.id);
 
             if (auditLogId) {
                 await supabase.from('stripe_audit_logs')

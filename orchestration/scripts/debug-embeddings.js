@@ -1,5 +1,8 @@
 import axios from 'axios';
-const key = "AIzaSyAHg8xPQf-Hy_jaXoLBYmbEQBPXEQBqpVM";
+const key = process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY;
+if (!key) {
+    throw new Error('Missing required environment variable: GOOGLE_API_KEY or GEMINI_API_KEY');
+}
 const versions = ["v1", "v1beta"];
 const models = ["gemini-embedding-001", "text-embedding-004"];
 

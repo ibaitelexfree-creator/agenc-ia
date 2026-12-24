@@ -116,13 +116,44 @@ export default async function CookiesPage({ params: { locale } }: { params: { lo
                         </h2>
                         
                         <div className="space-y-4">
+                            {/* Clasificación según origen */}
+                            <div className="bg-white p-4 rounded-xl border border-gray-200 space-y-2">
+                                <h3 className="text-black font-semibold text-sm sm:text-base">
+                                    {isEu ? 'Jatorriaren arabera' :
+                                     isEn ? 'By origin' :
+                                     isFr ? 'Selon l\'origine' :
+                                     'Según su origen'}
+                                </h3>
+                                <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm text-gray-700">
+                                    <li>
+                                        <strong className="text-black">
+                                            {isEu ? 'Cookie propioak: ' : isEn ? 'First-party cookies: ' : isFr ? 'Cookies propres : ' : 'Cookies propias: '}
+                                        </strong>
+                                        {isEu ? 'Gure domeinutik (getxobelaeskola.com) erabiltzailearen gailura bidaltzen eta kudeatzen direnak.' :
+                                         isEn ? 'Sent to your device from our own domain (getxobelaeskola.com) and managed by us.' :
+                                         isFr ? 'Envoyés et gérés depuis notre propre domaine (getxobelaeskola.com).' :
+                                         'Son aquellas que se envían al equipo terminal del usuario desde un equipo o dominio gestionado por el propio titular (getxobelaeskola.com) y desde el que se presta el servicio.'}
+                                    </li>
+                                    <li>
+                                        <strong className="text-black">
+                                            {isEu ? 'Hirugarrenen cookieak: ' : isEn ? 'Third-party cookies: ' : isFr ? 'Cookies tiers : ' : 'Cookies de terceros: '}
+                                        </strong>
+                                        {isEu ? 'Titularrak kudeatzen ez duen beste erakunde baten domeinutik bidaltzen direnak (adibidez, Vercel edo Supabase).' :
+                                         isEn ? 'Sent from a domain managed by another entity (such as Vercel or Supabase) rather than the site owner.' :
+                                         isFr ? 'Envoyés depuis un domaine géré par une autre entité (comme Vercel ou Supabase).' :
+                                         'Son aquellas que se envían al equipo terminal del usuario desde un equipo o dominio que no es gestionado por el titular, sino por otra entidad que trata los datos obtenidos (por ejemplo, Vercel o Supabase).'}
+                                    </li>
+                                </ul>
+                            </div>
+
+                            {/* Clasificación según tipo / finalidad */}
                             <div className="border-l-4 border-emerald-600 pl-4 py-1 bg-white p-4 rounded-r-xl border border-gray-100">
                                 <h3 className="text-black font-semibold text-sm sm:text-base flex items-center gap-2">
                                     <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                                    {isEu ? 'Cookie Teknikoak eta Derrigorrezkoak (Salbuetsiak)' :
-                                     isEn ? 'Technical & Strictly Necessary Cookies (Exempt)' :
-                                     isFr ? 'Cookies Techniques et Strictement Nécessaires (Exemptés)' :
-                                     'Cookies Técnicas y Estrictamente Necesarias (Exentas)'}
+                                    {isEu ? 'Cookie Teknikoak (Salbuetsiak)' :
+                                     isEn ? 'Technical Cookies (Exempt)' :
+                                     isFr ? 'Cookies Techniques (Exemptés)' :
+                                     'Cookies Técnicas (Exentas de consentimiento)'}
                                 </h3>
                                 <p className="text-xs sm:text-sm text-gray-700 mt-1">
                                     {isEu ?
@@ -131,17 +162,17 @@ export default async function CookiesPage({ params: { locale } }: { params: { lo
                                      'Essential for site security, user authentication with Supabase, CSRF protection, and language memory. Exempt from consent under Art. 22.2 LSSI-CE.' :
                                      isFr ?
                                      'Indispensables à la sécurité, à l\'authentification avec Supabase et à la langue. Exemptés de consentement selon l\'article 22.2 LSSI-CE.' :
-                                     'Permiten la navegación segura, la autenticación de alumnos y profesores a través de Supabase, la gestión de sesiones seguras y el mantenimiento del idioma elegido. Están exentas de la obligación de consentimiento según el artículo 22.2 de la LSSI-CE.'}
+                                     'Permiten al usuario la navegación a través de la página web y la utilización de las diferentes opciones o servicios que en ella existen, como la autenticación de alumnos y profesores a través de Supabase, la gestión de sesiones seguras y el mantenimiento del idioma elegido. Están exentas de la obligación de consentimiento según el artículo 22.2 de la LSSI-CE.'}
                                 </p>
                             </div>
 
                             <div className="border-l-4 border-blue-600 pl-4 py-1 bg-white p-4 rounded-r-xl border border-gray-100">
                                 <h3 className="text-black font-semibold text-sm sm:text-base flex items-center gap-2">
                                     <BarChart3 className="w-5 h-5 text-blue-600" />
-                                    {isEu ? 'Analisi eta Errendimendu Cookieak (Baimenaren menpe)' :
-                                     isEn ? 'Analytics & Performance Telemetry (Subject to Consent)' :
-                                     isFr ? 'Cookies d\'Analyse et de Performance (Soumis à Consentement)' :
-                                     'Cookies y Telemetría de Análisis y Rendimiento (Sujetas a Consentimiento)'}
+                                    {isEu ? 'Cookie Analitikoak (Baimenaren menpe)' :
+                                     isEn ? 'Analytics Cookies (Subject to Consent)' :
+                                     isFr ? 'Cookies Analytiques (Soumis à Consentement)' :
+                                     'Cookies Analíticas (Sujetas a consentimiento)'}
                                 </h3>
                                 <p className="text-xs sm:text-sm text-gray-700 mt-1">
                                     {isEu ?
@@ -150,7 +181,25 @@ export default async function CookiesPage({ params: { locale } }: { params: { lo
                                      'Provided by Vercel Web Analytics and Speed Insights to gauge aggregated traffic and loading metrics (Core Web Vitals). They do not track users across domains and only run if you consent.' :
                                      isFr ?
                                      'Fournis par Vercel Web Analytics et Speed Insights pour mesurer le trafic agrégé et les signaux web essentiels. Ils ne sont chargés qu\'après votre consentement.' :
-                                     'Facilitadas por Vercel Web Analytics y Speed Insights. Permiten conocer de forma anónima y agregada el volumen de visitas, páginas más consultadas y métricas de velocidad (Core Web Vitals) para optimizar la experiencia de navegación. Únicamente se cargan tras tu consentimiento.'}
+                                     'Permiten el seguimiento y análisis del comportamiento agregado de los usuarios en el sitio web (volumen de visitas, páginas más consultadas y métricas de rendimiento Core Web Vitals) mediante Vercel Web Analytics y Speed Insights. Únicamente se cargan tras tu consentimiento.'}
+                                </p>
+                            </div>
+
+                            <div className="border-l-4 border-gray-400 pl-4 py-1 bg-white p-4 rounded-r-xl border border-gray-100">
+                                <h3 className="text-black font-semibold text-sm sm:text-base">
+                                    {isEu ? 'Publizitate Cookieak (Ez dira erabiltzen)' :
+                                     isEn ? 'Advertising Cookies (Not used)' :
+                                     isFr ? 'Cookies Publicitaires (Non utilisés)' :
+                                     'Cookies Publicitarias (No utilizadas en este sitio web)'}
+                                </h3>
+                                <p className="text-xs sm:text-sm text-gray-700 mt-1">
+                                    {isEu ?
+                                     'Publizitate-espazioak kudeatzeko edo erabiltzaileen portaeraren araberako iragarkiak erakusteko erabiltzen direnak dira. Webgune honek ez du publizitate-cookierik erabiltzen.' :
+                                     isEn ?
+                                     'Cookies used to manage advertising spaces or display personalized ads based on browsing behavior. This website does not use advertising cookies.' :
+                                     isFr ?
+                                     'Cookies permettant de gérer les espaces publicitaires ou d\'afficher des publicités personnalisées. Ce site web n\'utilise aucun cookie publicitaire.' :
+                                     'Son aquellas que permiten la gestión de los espacios publicitarios o almacenan información del comportamiento de los usuarios para mostrar publicidad personalizada. Este sitio web no utiliza cookies publicitarias ni de marketing.'}
                                 </p>
                             </div>
                         </div>
@@ -179,11 +228,11 @@ export default async function CookiesPage({ params: { locale } }: { params: { lo
                             <table className="w-full text-left text-xs sm:text-sm border-collapse">
                                 <thead>
                                     <tr className="border-b border-gray-200 bg-gray-100/70 text-black font-semibold">
-                                        <th className="py-3 px-4">Identificador</th>
-                                        <th className="py-3 px-4">Titular</th>
-                                        <th className="py-3 px-4">Categoría</th>
+                                        <th className="py-3 px-4">Cookie / Identificador</th>
+                                        <th className="py-3 px-4">Origen</th>
+                                        <th className="py-3 px-4">Tipo</th>
                                         <th className="py-3 px-4">Finalidad</th>
-                                        <th className="py-3 px-4">Duración</th>
+                                        <th className="py-3 px-4">Caducidad</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-gray-200 text-gray-800">
@@ -196,7 +245,7 @@ export default async function CookiesPage({ params: { locale } }: { params: { lo
                                     </tr>
                                     <tr className="hover:bg-gray-50/50 transition-colors">
                                         <td className="py-3 px-4 font-mono text-xs font-semibold text-black">sb-*-auth-token</td>
-                                        <td className="py-3 px-4">Supabase Inc. / Propia</td>
+                                        <td className="py-3 px-4">De terceros (Supabase Inc.)</td>
                                         <td className="py-3 px-4 text-emerald-700 font-semibold">Técnica (Esencial)</td>
                                         <td className="py-3 px-4">Mantiene la sesión autenticada del alumno, instructor o administrador.</td>
                                         <td className="py-3 px-4">Persistente (Sesión activa)</td>
@@ -217,15 +266,15 @@ export default async function CookiesPage({ params: { locale } }: { params: { lo
                                     </tr>
                                     <tr className="hover:bg-gray-50/50 transition-colors">
                                         <td className="py-3 px-4 font-mono text-xs font-semibold text-black">@vercel/analytics</td>
-                                        <td className="py-3 px-4">Vercel Inc. (EE.UU. / UE)</td>
+                                        <td className="py-3 px-4">De terceros (Vercel Inc.)</td>
                                         <td className="py-3 px-4 text-blue-700 font-semibold">Analítica (Consentimiento)</td>
                                         <td className="py-3 px-4">Telemetría de visitas sin recopilar identificadores personales invasivos. Solo se carga con autorización previa.</td>
                                         <td className="py-3 px-4">Sesión de navegación</td>
                                     </tr>
                                     <tr className="hover:bg-gray-50/50 transition-colors">
                                         <td className="py-3 px-4 font-mono text-xs font-semibold text-black">@vercel/speed-insights</td>
-                                        <td className="py-3 px-4">Vercel Inc.</td>
-                                        <td className="py-3 px-4 text-blue-700 font-semibold">Rendimiento (Consentimiento)</td>
+                                        <td className="py-3 px-4">De terceros (Vercel Inc.)</td>
+                                        <td className="py-3 px-4 text-blue-700 font-semibold">Analítica / Rendimiento (Consentimiento)</td>
                                         <td className="py-3 px-4">Supervisión de Core Web Vitals en cliente para optimizar la velocidad. Solo se carga con autorización previa.</td>
                                         <td className="py-3 px-4">Sesión de navegación</td>
                                     </tr>

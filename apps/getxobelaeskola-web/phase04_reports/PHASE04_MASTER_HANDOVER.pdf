@@ -1,0 +1,162 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R 6 0 R 8 0 R] /Count 3 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 3254 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 04 ? MASTER HANDOVER REPORT) Tj T*
+() Tj T*
+(**Host:** `srv1368175` \(Ubuntu 24.04.3 LTS\)  ) Tj T*
+(**Final Acceptance Decision:** **DIAGNOSIS COMPLETE ? READY FOR AUTHORIZATION**  ) Tj T*
+(**Root Cause:** `DATABASE_URL` is missing from `/opt/getxo-sailing/.env`, causing `pg.Clie) Tj T*
+(nt` to default to `localhost:5432` \(`ECONNREFUSED`\).  ) Tj T*
+(**Recommended Action:** Add the Getxo Bela Eskola Supabase `DATABASE_URL` to `/opt/getxo-s) Tj T*
+(ailing/.env` \(no restarts required, zero data-loss risk\).) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 04 ? WORKSTREAM A: DATABASE DEPENDENCY FORENSICS) Tj T*
+() Tj T*
+(## 1. Script Inspection \(`/opt/getxo-sailing/scripts/sync-environmental-data.js`\)) Tj T*
+(- **Connection:** Uses `pg.Client\({ connectionString: process.env.DATABASE_URL, ssl: isLoc) Tj T*
+(al ? false : { rejectUnauthorized: false } }\)` loaded via `require\('dotenv'\).config\(\)`.) Tj T*
+(- **Tables written:**) Tj T*
+(  - `api_cache` \(`key`, `data`, `updated_at`\) ? `INSERT ... ON CONFLICT \(key\) DO UPDATE` f) Tj T*
+(or keys `weather_current`, `euskalmet_alerts`, `aemet_coastal_forecast`, `sea_state`.) Tj T*
+(  - `weather_history` \(`station`, `wind_speed`, `wind_gust`, `wind_direction`, `temperatur) Tj T*
+(e`, `timestamp`\) ? `INSERT`.) Tj T*
+(- **Extensions/Transactions:** No PostGIS or special extensions required. No explicit tran) Tj T*
+(sactions or retry logic.) Tj T*
+() Tj T*
+(## 2. Configuration Inspection) Tj T*
+(- `/opt/getxo-sailing/.env` contains `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANO) Tj T*
+(N_KEY`, `IOT_API_KEY`, `INTERNAL_API_SECRET`, `EUSKALMET_PRIVATE_KEY`.) Tj T*
+(- **`DATABASE_URL` is MISSING from `/opt/getxo-sailing/.env` and `/opt/getxo-sailing/.env.) Tj T*
+(local`.**) Tj T*
+(- Because `process.env.DATABASE_URL` is `undefined`, `pg.Client` defaults to `localhost:54) Tj T*
+(32` \(`127.0.0.1:5432` and `::1:5432`\), causing `AggregateError [ECONNREFUSED]`.) Tj T*
+() Tj T*
+(## 3. PostgreSQL Services on VPS) Tj T*
+(| Candidate | Exists | Running | Database identified | Suitable |) Tj T*
+(|---|---|---|---|---|) Tj T*
+(| Local host PostgreSQL \(`127.0.0.1:5432`\) | No | No | No | No |) Tj T*
+(| `n8n-postgres` \(`postgres:15`\) | Yes | Yes | n8n internal | **NO \(Protected\)** |) Tj T*
+(| `postgres_evolution` \(`postgres:15-alpine`\) | Yes | Yes | Evolution API | **NO \(Protecte) Tj T*
+(d\)** |) Tj T*
+(| Remote Supabase PostgreSQL \(`NEXT_PUBLIC_SUPABASE_URL`\) | Yes | Yes | Getxo Bela Eskola ) Tj T*
+(DB \(`api_cache`, `weather_history`\) | **YES \(Intended DB\)** |) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 04 ? WORKSTREAM B: PHASE 02 CHANGE IMPACT ANALYSIS) Tj T*
+() Tj T*
+(## Findings) Tj T*
+(- Phase 02 removed `jules-orchestrator`, `orchestrator_db`, `cerebro`, `manafish`, `inmobi) Tj T*
+(liaria`, `mission-control`, and `ollama`.) Tj T*
+(- **Did Phase 02 break the environmental cron?** **NO.**) Tj T*
+(- `sync-environmental-data.js` has **zero** dependency on Jules Orchestrator, `orchestrato) Tj T*
+(r_db`, Redis, or Qdrant.) Tj T*
+(- The failure is caused solely by `DATABASE_URL` being absent from `/opt/getxo-sailing/.en) Tj T*
+(v`, which causes `pg.Client` to fall back to `127.0.0.1:5432`.) Tj T*
+ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 2914 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 04 ? WORKSTREAM C: DATA INTEGRITY AND RECOVERY OPTIONS) Tj T*
+() Tj T*
+(## Findings) Tj T*
+(- `/opt/getxo-sailing/logs/sync.log` is rotated daily \(`tail -n 5000`\) and currently shows) Tj T*
+( `ECONNREFUSED ::1:5432 / 127.0.0.1:5432` on every 5-minute run.) Tj T*
+(- Historical environmental data resides in the remote **Supabase PostgreSQL** database use) Tj T*
+(d by Getxo Bela Eskola \(`api_cache` and `weather_history` tables\).) Tj T*
+() Tj T*
+(## Recovery Assessment) Tj T*
+(| Recovery Option | Safety | Reliability | Complexity | Long-Term Maintainability | Recomm) Tj T*
+(endation |) Tj T*
+(|---|---:|---:|---:|---:|---|) Tj T*
+(| 1. Add Supabase `DATABASE_URL` to `/opt/getxo-sailing/.env` | 9.5 | 9.5 | 9.5 | 9.5 | **) Tj T*
+(RECOMMENDED** |) Tj T*
+(| 2. Restore Phase 02 `orchestrator_db` backup | 2.0 | 1.0 | 3.0 | 1.0 | Reject \(40-byte e) Tj T*
+(mpty backup, wrong DB\) |) Tj T*
+(| 3. Deploy new local Postgres container | 6.0 | 7.0 | 4.0 | 5.0 | Reject \(splits data fro) Tj T*
+(m Supabase prod app\) |) Tj T*
+(| 4. Reuse n8n/Evolution Postgres | 1.0 | 2.0 | 3.0 | 1.0 | Reject \(violates isolation & p) Tj T*
+(rotection rules\) |) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 04 ? WORKSTREAM D: SAFE RECOVERY DESIGN) Tj T*
+() Tj T*
+(## Recommended Solution: Option 1 ? Configure `DATABASE_URL` in `/opt/getxo-sailing/.env`) Tj T*
+(- **What must change:** Add `DATABASE_URL="<supabase_postgres_connection_string>"` to `/op) Tj T*
+(t/getxo-sailing/.env` \(and `AEMET_API_KEY` if desired\).) Tj T*
+(- **Affected files:** `/opt/getxo-sailing/.env` only.) Tj T*
+(- **Restarts required:** **None** \(the cron invokes `node` fresh every 5 minutes\).) Tj T*
+(- **Estimated execution time:** < 2 minutes.) Tj T*
+(- **Data-loss risk:** **Zero** \(uses `ON CONFLICT \(key\) DO UPDATE` on `api_cache` and `INS) Tj T*
+(ERT` on `weather_history`\).) Tj T*
+(- **Rollback plan:** Remove the added `DATABASE_URL` line from `/opt/getxo-sailing/.env`.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 04 ? WORKSTREAM E: SCRIPT RELIABILITY REVIEW) Tj T*
+() Tj T*
+(## Read-Only Code Review \(`/opt/getxo-sailing/scripts/sync-environmental-data.js`\)) Tj T*
+(- **Error Handling:** Top-level `try/catch/finally` ensures `client.end\(\)` is called, prev) Tj T*
+(enting hung connections.) Tj T*
+(- **Connection Timeout & Retry:** No `connectionTimeoutMillis` configured on `pg.Client`, ) Tj T*
+(and no retry logic on transient network/API errors.) Tj T*
+(- **Concurrency:** No lockfile \(`flock`\), though external HTTP fetches \(`fetch`\) are fast ) Tj T*
+(enough that 5-minute overlaps are unlikely unless a network call hangs.) Tj T*
+(- **Recommendations \(for future authorized update\):** Add `connectionTimeoutMillis: 10000`) Tj T*
+( to `pg.Client` and wrap `cron` with `flock -n /tmp/getxo-env-sync.lock`.) Tj T*
+() Tj T*
+ET
+endstream endobj
+8 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >> endobj
+9 0 obj << /Length 749 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 04 ? WORKSTREAM F: OPERATIONAL VERIFICATION) Tj T*
+() Tj T*
+(## Current State) Tj T*
+(- **Cron:** `*/5 * * * * cd /opt/getxo-sailing && /usr/bin/node scripts/sync-environmental) Tj T*
+(-data.js >> /opt/getxo-sailing/logs/sync.log 2>&1` \(Active\).) Tj T*
+(- **Node.js:** `v20.20.0` \(`/usr/bin/node`\).) Tj T*
+(- **Script:** `/opt/getxo-sailing/scripts/sync-environmental-data.js` exists \(`-rwxrwxrwx ) Tj T*
+(ubuntu:ubuntu`, 9,622 bytes\).) Tj T*
+(- **Log:** `/opt/getxo-sailing/logs/sync.log` exists \(`-rw-r--r-- root:root`, 439,484 byte) Tj T*
+(s, last modified `Dec 20 11:15`\).) Tj T*
+(- **Disk Space:** 37 GB free on `/` \(63% used\).) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+ET
+endstream endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000127 00000 n 
+0000000195 00000 n 
+0000000321 00000 n 
+0000003627 00000 n 
+0000003753 00000 n 
+0000006719 00000 n 
+0000006845 00000 n 
+trailer << /Size 10 /Root 1 0 R >>
+startxref
+7645
+%%EOF

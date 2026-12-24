@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import GoogleAuthButton from './GoogleAuthButton';
 import { setSessionHintCookie } from '../../lib/auth/session-hint';
+import { sanitizeReturnTo } from '@/lib/security/url-validator';
 
 const loginSchema = z.object({
     email: z.string().email('Email no válido'),
@@ -95,7 +96,7 @@ export default function LoginForm({ locale = 'es' }: { locale?: string }) {
 
             // Check for returnTo parameter in search params
             const searchParams = new URLSearchParams(window.location.search);
-            const returnTo = searchParams.get('returnTo');
+            const returnTo = sanitizeReturnTo(searchParams.get('returnTo'), window.location.origin);
 
             if (returnTo) {
                 router.push(returnTo);

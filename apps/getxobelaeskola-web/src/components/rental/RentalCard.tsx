@@ -47,7 +47,27 @@ export default function RentalCard({ service, locale, index, isSocio = false, on
         }
 
         if (isWindsurfMooring) {
-            return '/images/experiences/windsurf-board-mooring-v2.jpg';
+            return '/images/atraque-windsurf.png';
+        }
+
+        if (slug.includes('bono-windsurf') || slug.includes('windsurf-voucher') || n.includes('bono windsurf') || n.includes('windsurf voucher')) {
+            return '/images/windsurf-voucher.jpg';
+        }
+
+        if (slug.includes('windsurf') || service.categoria === 'windsurf') {
+            return '/images/windsurf-rental.jpg';
+        }
+
+        if (slug === 'atraque-velero' || slug.includes('atraque-velero') || n.includes('atraque velero')) {
+            return '/images/atraque-velero.png';
+        }
+
+        if (slug.includes('atraque-piragua') || slug.includes('canoe-mooring') || slug.includes('double-canoe') || n.includes('canoe mooring') || n.includes('double canoe') || n.includes('atraque piragua') || n.includes('atraque de piragua')) {
+            return '/images/atraque-piragua.png';
+        }
+
+        if (slug === 'atraque-velero' || slug.includes('atraque-velero') || slug.includes('sailboat-mooring') || n.includes('atraque velero') || n.includes('atraque de velero')) {
+            return '/images/atraque-velero-v2.jpg';
         }
 
         // ✅ Priority 1: Use DB image if it's valid and specific (not a placeholder)
@@ -81,7 +101,7 @@ export default function RentalCard({ service, locale, index, isSocio = false, on
         } else if (slug.includes('atraque-piragua') || slug.includes('canoe-mooring') || n.includes('canoe mooring') || n.includes('atraque piragua') || n.includes('atraque de piragua')) {
             src = '/images/canoe-mooring.jpg';
         } else if (slug === 'atraque-velero' || slug.includes('atraque-velero') || n.includes('atraque velero')) {
-            src = '/images/atraque-velero.jpg';
+            src = '/images/atraque-velero.png';
         } else if (n.includes('j80') || slug.includes('j80')) {
             src = '/images/J80.jpg';
         } else if (n.includes('420') || slug.includes('420')) {
@@ -185,7 +205,7 @@ export default function RentalCard({ service, locale, index, isSocio = false, on
                                                     : isWindsurfVoucher
                                                         ? 'object-[center_47.5%]'
                                                         : isWindsurfRental
-                                                            ? 'object-[center_65%]'
+                                                            ? 'object-[center_70%]'
                                                         : (service.nombre_es.toLowerCase().includes('420') || service.slug.includes('420'))
                                                             ? 'object-center'
                                                             : (service.nombre_es.toLowerCase().includes('optimist') || service.slug.includes('optimist'))

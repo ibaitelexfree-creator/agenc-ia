@@ -1964,3 +1964,99 @@ section {
   }
 }
 
+
+@media (orientation: landscape) and (max-width: 1023px) {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  .facilities-hero {
+    min-height: 100dvh !important;
+    padding-top: 5.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .facilities-hero-inner > * + * {
+    margin-top: 0.5rem !important;
+  }
+  .facilities-hero-badge {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.25em !important;
+  }
+  .facilities-hero-title {
+    font-size: clamp(1.75rem, 5vw, 2.75rem) !important;
+    line-height: 1.05 !important;
+  }
+  .facilities-hero-desc {
+    font-size: clamp(0.8125rem, 2vw, 1rem) !important;
+    line-height: 1.4 !important;
+    max-width: 90vw !important;
+  }
+  .facilities-cta-section {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-top: 1.5rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  .facilities-cta-card {
+    padding: 1.25rem 1.5rem !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .facilities-cta-title {
+    font-size: clamp(1.25rem, 3.5vw, 1.75rem) !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .facilities-cta-desc {
+    max-width: 100% !important;
+    font-size: clamp(0.8125rem, 1.8vw, 0.95rem) !important;
+    line-height: 1.4 !important;
+    margin-bottom: 1rem !important;
+  }
+  .facilities-cta-actions {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 0.75rem !important;
+  }
+  .facilities-cta-actions a {
+    padding: 0.625rem 1.25rem !important;
+    font-size: 0.875rem !important;
+  }
+  .newsletter-section {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+  .newsletter-card {
+    padding: 1.25rem 1.5rem !important;
+  }
+  .newsletter-header {
+    margin-bottom: 1rem !important;
+  }
+  .newsletter-eyebrow {
+    font-size: 0.65rem !important;
+    letter-spacing: 0.25em !important;
+  }
+  .newsletter-title {
+    font-size: clamp(1.25rem, 3.5vw, 1.75rem) !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .newsletter-subtitle {
+    font-size: clamp(0.8125rem, 1.8vw, 0.95rem) !important;
+    line-height: 1.4 !important;
+  }
+  .newsletter-form {
+    margin-top: 0.5rem !important;
+  }
+  .newsletter-input-group {
+    padding: 0.375rem !important;
+    gap: 0.5rem !important;
+  }
+  .newsletter-input {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem !important;
+  }
+  .newsletter-button {
+    padding: 0.5rem 1rem !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.1em !important;
+  }
+}

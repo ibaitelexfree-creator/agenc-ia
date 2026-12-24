@@ -10,69 +10,145 @@ on:
       - "docker-compose.develop.yml"
       - ".github/workflows/deploy-develop.yml"
   workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: "Exact commit SHA to deploy (40-char hex; defaults to branch HEAD)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  id-token: write
+  contents: read
 
 concurrency:
   group: deploy-develop
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  security-gate:
+    name: "🛡️ Security & Secret Gate"
     runs-on: ubuntu-latest
+    outputs:
+      target_sha: ${{ steps.validate-sha.outputs.target_sha }}
     steps:
-      - name: Deploy develop to VPS via SSH
-        uses: appleboy/ssh-action@v1.0.3
+      - name: Validate authorized commit SHA
+        id: validate-sha
+        env:
+          INPUT_SHA: ${{ inputs.commit_sha }}
+          EVENT_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_SHA" ]; then
+            TARGET_SHA="$INPUT_SHA"
+          else
+            TARGET_SHA="$EVENT_SHA"
+          fi
+          if ! printf '%s' "$TARGET_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "ERROR: Malformed commit SHA: '$TARGET_SHA'" >&2
+            exit 1
+          fi
+          echo "Deploying immutable SHA: $TARGET_SHA"
+          echo "target_sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          command_timeout: 30m
-          script: |
-            set -e
-            free -h
-            if [ "$(swapon --show --noheadings | wc -l)" = "0" ]; then
-              echo "No swap found, creating 6G swapfile"
-              (fallocate -l 6G /swapfile || dd if=/dev/zero of=/swapfile bs=1M count=6144) && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile || true
+          ref: ${{ steps.validate-sha.outputs.target_sha }}
+          fetch-depth: 0
+
+      - name: Secret Scanning (Gitleaks)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Container & Config Vulnerability Scan (Trivy)
+        uses: aquasecurity/trivy-action@b6643a29fecd7f34b3597bc6acb0a98b03d33ff8 # 0.30.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL"
+          exit-code: "1"
+          ignore-unfixed: true
+
+  deploy:
+    needs: [security-gate]
+    runs-on: ubuntu-latest
+    environment: develop
+    steps:
+      - name: Connect to Tailscale (OIDC)
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ vars.TS_AUDIENCE }}
+          tags: tag:ci
+
+      - name: Deploy develop to VPS via Tailscale SSH
+        env:
+          TARGET_SHA: ${{ needs.security-gate.outputs.target_sha }}
+          VPS_HOST: ${{ vars.VPS_TAILSCALE_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          REF_APP_DIR: ${{ secrets.VPS_APP_DIR }}
+        run: |
+          set -euo pipefail
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          chmod 700 "$TMP_DIR"
+          printf '%s\n' "$VPS_SSH_KEY" > "$TMP_DIR/id_key"
+          chmod 600 "$TMP_DIR/id_key"
+          printf '%s ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILEFZwqzEGg2fO/gYcFFqyUYxfA58jFTt3seud3OWfXB\n' "$VPS_HOST" > "$TMP_DIR/known_hosts"
+          chmod 600 "$TMP_DIR/known_hosts"
+          ssh \
+            -i "$TMP_DIR/id_key" \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$TMP_DIR/known_hosts" \
+            -o ConnectTimeout=30 \
+            -o ServerAliveInterval=30 \
+            -o ServerAliveCountMax=60 \
+            "${VPS_USER}@${VPS_HOST}" \
+            "TARGET_SHA='$TARGET_SHA' REF_APP_DIR='$REF_APP_DIR' bash -s" <<'EOF'
+            set -euo pipefail
+            if ! printf '%s' "$TARGET_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
+              echo "ERROR: Malformed TARGET_SHA '$TARGET_SHA'." >&2
+              exit 1
             fi
-            free -h
-            docker ps --format '{{.Names}} {{.Status}}' | head -20
-            PROD_DIR="${{ secrets.VPS_APP_DIR }}"
-            if [ -z "$PROD_DIR" ] || [ ! -d "$PROD_DIR/.git" ]; then
-              FOUND_GIT=$(find /root /home /opt /var /srv -maxdepth 4 -type d -name ".git" 2>/dev/null | head -n 1 || true)
-              [ -n "$FOUND_GIT" ] && PROD_DIR=$(dirname "$FOUND_GIT")
-            fi
-            if [ -z "$PROD_DIR" ] || [ ! -d "$PROD_DIR/.git" ]; then
-              echo "Could not find git repo on VPS"; exit 1
+            # REF_APP_DIR passed from workflow env
+            if [ -z "$REF_APP_DIR" ]; then
+              echo "Error: VPS_APP_DIR is not set" >&2
+              exit 1
             fi
             # Separate checkout so production's working tree is never touched
-            DEV_DIR="$(dirname "$PROD_DIR")/getxo-develop"
+            DEV_DIR="$(dirname "$REF_APP_DIR")/getxo-develop"
             if [ ! -d "$DEV_DIR/.git" ]; then
-              git clone --branch develop "$(git -C "$PROD_DIR" remote get-url origin)" "$DEV_DIR"
+              echo "ERROR: Pre-provisioned isolated DEVELOP checkout '$DEV_DIR/.git' is missing. Unauthenticated HTTPS clone of a private repo is not permitted; provision '$DEV_DIR' with an authorized deploy key first." >&2
+              exit 1
+            fi
+            git -C "$DEV_DIR" fetch origin develop
+            if ! git -C "$DEV_DIR" cat-file -e "${TARGET_SHA}^{commit}" 2>/dev/null; then
+              echo "ERROR: Commit '$TARGET_SHA' does not exist in '$DEV_DIR'." >&2
+              exit 1
+            fi
+            if ! git -C "$DEV_DIR" merge-base --is-ancestor "$TARGET_SHA" origin/develop; then
+              echo "ERROR: Commit '$TARGET_SHA' is not reachable from origin/develop." >&2
+              exit 1
             fi
             cd "$DEV_DIR"
-            git fetch origin develop
-            git checkout develop
-            git reset --hard origin/develop
-            # Strict production isolation: require ../.env.develop; NEVER fall back to ../.env.production, $PROD_DIR/.env, or ../.env
+            # Strict production isolation: require ../.env.develop; NEVER fall back to ../.env.production, $REF_APP_DIR/.env, or ../.env
             DEV_ENV_FILE="../.env.develop"
             CANON_DEV_ENV="$(readlink -f "$DEV_ENV_FILE" 2>/dev/null || true)"
-            CANON_PROD_DIR_ENV="$(readlink -f "$PROD_DIR/.env" 2>/dev/null || true)"
+            CANON_PROD_DIR_ENV="$(readlink -f "$REF_APP_DIR/.env" 2>/dev/null || true)"
             CANON_PROD_PARENT_ENV="$(readlink -f "../.env.production" 2>/dev/null || true)"
             CANON_GENERIC_ENV="$(readlink -f "../.env" 2>/dev/null || true)"
-            if [ -L .env ] || [ -e .env ]; then
-              CURRENT_ENV_TARGET="$(readlink -f .env 2>/dev/null || true)"
-              if [ ! -L .env ] || [ -z "$CURRENT_ENV_TARGET" ] || [ "$CURRENT_ENV_TARGET" != "$CANON_DEV_ENV" ] || [ "$CURRENT_ENV_TARGET" = "$CANON_PROD_DIR_ENV" ] || [ "$CURRENT_ENV_TARGET" = "$CANON_PROD_PARENT_ENV" ] || [ "$CURRENT_ENV_TARGET" = "$CANON_GENERIC_ENV" ]; then
-                rm -f .env
-              fi
-            fi
-            if [ ! -f "$DEV_ENV_FILE" ] || [ ! -s "$DEV_ENV_FILE" ]; then
-              echo "ERROR: Isolated develop environment file ../.env.develop is missing or empty. Create an isolated ../.env.develop (non-production Supabase, Stripe test keys, Resend dev key) before deploying." >&2
+            if [ -L "$DEV_ENV_FILE" ] || [ ! -f "$DEV_ENV_FILE" ] || [ ! -s "$DEV_ENV_FILE" ]; then
+              echo "ERROR: Isolated develop environment file '$DEV_ENV_FILE' must be a regular, non-empty, non-symlink file. Create an isolated .env.develop before deploying." >&2
               exit 1
             fi
             if [ -z "$CANON_DEV_ENV" ] || { [ -n "$CANON_PROD_DIR_ENV" ] && [ "$CANON_DEV_ENV" = "$CANON_PROD_DIR_ENV" ]; } || { [ -n "$CANON_PROD_PARENT_ENV" ] && [ "$CANON_DEV_ENV" = "$CANON_PROD_PARENT_ENV" ]; } || { [ -n "$CANON_GENERIC_ENV" ] && [ "$CANON_DEV_ENV" = "$CANON_GENERIC_ENV" ]; }; then
-              echo "ERROR: ../.env.develop must be isolated and must NOT resolve to production ($PROD_DIR/.env, ../.env.production) or generic ../.env (resolved: $CANON_DEV_ENV)." >&2
+              echo "ERROR: '$DEV_ENV_FILE' must be isolated and must NOT resolve to production ($REF_APP_DIR/.env, .env.production) or generic .env (resolved: $CANON_DEV_ENV)." >&2
               exit 1
             fi
-            ln -sf ../.env.develop .env
             # Pre-flight validation of ../.env.develop WITHOUT sourcing or logging any secret values
             extract_env_val() {
               awk -v key="$1" '
@@ -121,6 +197,39 @@ jobs:
                 exit 1
                 ;;
             esac
+            WORKTREE_DIR="$(mktemp -d "${TMPDIR:-/tmp}/getxo-develop-worktree.XXXXXX")"
+            chmod 700 "$WORKTREE_DIR"
+            cleanup_worktree() {
+              local rc=$?
+              cd "$DEV_DIR" 2>/dev/null || cd /
+              if [ -n "${WORKTREE_DIR:-}" ] && [ -d "$WORKTREE_DIR" ]; then
+                if ! git -C "$DEV_DIR" worktree remove --force "$WORKTREE_DIR" 2>/dev/null; then
+                  rm -rf "$WORKTREE_DIR"
+                fi
+                if [ -d "$WORKTREE_DIR" ]; then
+                  echo "ERROR: Failed to clean up temporary worktree at '$WORKTREE_DIR'." >&2
+                  return 1
+                fi
+              fi
+              return "$rc"
+            }
+            trap cleanup_worktree EXIT
+            git -C "$DEV_DIR" worktree add --detach "$WORKTREE_DIR" "$TARGET_SHA"
+            ACTUAL_HEAD="$(git -C "$WORKTREE_DIR" rev-parse HEAD)"
+            if [ "$ACTUAL_HEAD" != "$TARGET_SHA" ]; then
+              echo "ERROR: Worktree HEAD '$ACTUAL_HEAD' does not match '$TARGET_SHA'." >&2
+              exit 1
+            fi
+            if [ -n "$(git -C "$WORKTREE_DIR" status --porcelain --untracked-files=all)" ]; then
+              echo "ERROR: Detached worktree '$WORKTREE_DIR' is not clean." >&2
+              exit 1
+            fi
+            ACTUAL_TOPLEVEL="$(cd "$WORKTREE_DIR" && git rev-parse --show-toplevel)"
+            CANON_WORKTREE="$(readlink -f "$WORKTREE_DIR")"
+            if [ "$ACTUAL_TOPLEVEL" != "$CANON_WORKTREE" ]; then
+              echo "ERROR: Worktree top-level '$ACTUAL_TOPLEVEL' does not match '$CANON_WORKTREE'." >&2
+              exit 1
+            fi
             (
               export APP_ENV=develop
               export NEXT_PUBLIC_SUPABASE_URL="$DEV_SUPABASE_URL"
@@ -128,12 +237,12 @@ jobs:
               export NEXT_PUBLIC_APP_URL="$DEV_APP_URL"
               export SUPABASE_SERVICE_ROLE_KEY="$DEV_SERVICE_ROLE_KEY"
               if command -v node >/dev/null 2>&1; then
-                node --input-type=module -e "import { assertValidDevelopSupabaseEnv, assertValidDevelopAppUrl } from './apps/getxobelaeskola-web/src/lib/supabase/env-validation.mjs'; const r = assertValidDevelopSupabaseEnv(process.env); const a = assertValidDevelopAppUrl(process.env, { requireHttps: true }); console.log('Validated isolated DEVELOP Supabase target:', r.projectRef, 'app origin:', a.origin);"
+                node --input-type=module -e "import { assertValidDevelopSupabaseEnv, assertValidDevelopAppUrl } from '$WORKTREE_DIR/apps/getxobelaeskola-web/src/lib/supabase/env-validation.mjs'; const r = assertValidDevelopSupabaseEnv(process.env); const a = assertValidDevelopAppUrl(process.env, { requireHttps: true }); console.log('Validated isolated DEVELOP Supabase target:', r.projectRef, 'app origin:', a.origin);"
               else
-                docker run --rm -e APP_ENV -e NEXT_PUBLIC_SUPABASE_URL -e NEXT_PUBLIC_SUPABASE_ANON_KEY -e NEXT_PUBLIC_APP_URL -e SUPABASE_SERVICE_ROLE_KEY -v "$PWD/apps/getxobelaeskola-web/src/lib/supabase/env-validation.mjs:/env-validation.mjs:ro" node:22-alpine node --input-type=module -e "import { assertValidDevelopSupabaseEnv, assertValidDevelopAppUrl } from '/env-validation.mjs'; const r = assertValidDevelopSupabaseEnv(process.env); const a = assertValidDevelopAppUrl(process.env, { requireHttps: true }); console.log('Validated isolated DEVELOP Supabase target:', r.projectRef, 'app origin:', a.origin);"
+                docker run --rm -e APP_ENV -e NEXT_PUBLIC_SUPABASE_URL -e NEXT_PUBLIC_SUPABASE_ANON_KEY -e NEXT_PUBLIC_APP_URL -e SUPABASE_SERVICE_ROLE_KEY -v "$WORKTREE_DIR/apps/getxobelaeskola-web/src/lib/supabase/env-validation.mjs:/env-validation.mjs:ro" node:22-alpine node --input-type=module -e "import { assertValidDevelopSupabaseEnv, assertValidDevelopAppUrl } from '/env-validation.mjs'; const r = assertValidDevelopSupabaseEnv(process.env); const a = assertValidDevelopAppUrl(process.env, { requireHttps: true }); console.log('Validated isolated DEVELOP Supabase target:', r.projectRef, 'app origin:', a.origin);"
               fi
             )
             unset DEV_SUPABASE_URL DEV_SUPABASE_ANON_KEY DEV_APP_URL DEV_APP_URL_LOWER DEV_SERVICE_ROLE_KEY
-            docker compose -p getxo-develop -f docker-compose.develop.yml up -d --build web-develop
-            docker network connect n8n_default getxo-web-develop 2>/dev/null || true
-            docker image prune -f >/dev/null 2>&1 || true
+            cd "$WORKTREE_DIR"
+            DEVELOP_ENV_FILE="$CANON_DEV_ENV" docker compose -p getxo-develop -f docker-compose.develop.yml --env-file "$CANON_DEV_ENV" up -d --build web-develop
+          EOF

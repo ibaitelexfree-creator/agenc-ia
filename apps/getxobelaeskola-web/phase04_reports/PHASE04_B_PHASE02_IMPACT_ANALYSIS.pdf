@@ -1,0 +1,31 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 642 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 04 ? WORKSTREAM B: PHASE 02 CHANGE IMPACT ANALYSIS) Tj T*
+() Tj T*
+(## Findings) Tj T*
+(- Phase 02 removed `jules-orchestrator`, `orchestrator_db`, `cerebro`, `manafish`, `inmobi) Tj T*
+(liaria`, `mission-control`, and `ollama`.) Tj T*
+(- **Did Phase 02 break the environmental cron?** **NO.**) Tj T*
+(- `sync-environmental-data.js` has **zero** dependency on Jules Orchestrator, `orchestrato) Tj T*
+(r_db`, Redis, or Qdrant.) Tj T*
+(- The failure is caused solely by `DATABASE_URL` being absent from `/opt/getxo-sailing/.en) Tj T*
+(v`, which causes `pg.Client` to fall back to `127.0.0.1:5432`.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1002
+%%EOF

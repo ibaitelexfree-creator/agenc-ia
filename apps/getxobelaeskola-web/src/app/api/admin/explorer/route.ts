@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/auth-guard';
+import { sanitizePostgrestFilter } from '@/lib/security/validation';
 
 // Simple map of important relations to check
 const RELATIONS: Record<string, { table: string, fk: string, label: string }[]> = {
@@ -38,14 +39,17 @@ interface SearchResult {
 }
 
 export async function GET(req: Request) {
+    const { supabaseAdmin, error: authError } = await requireAdmin();
+    if (authError) return authError;
+
     const { searchParams } = new URL(req.url);
-    const query = searchParams.get('q') || '';
+    const rawQuery = searchParams.get('q') || '';
+    const query = sanitizePostgrestFilter(rawQuery);
     const table = searchParams.get('table') || 'all';
 
     if (!query) return NextResponse.json({ results: [] });
 
-    // Ensure we await the client creation as per project convention
-    const supabase = await createClient();
+    const supabase = supabaseAdmin;
     let results: SearchResult[] = [];
 
     const searchTable = async (tableName: string) => {

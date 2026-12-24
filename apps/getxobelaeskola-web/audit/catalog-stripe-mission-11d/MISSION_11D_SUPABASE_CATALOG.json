@@ -1,0 +1,10 @@
+{
+  "mission": "MISSION_11D",
+  "project_ref": "wdxdxwwnvaekpttvchpy",
+  "supabase_url": "https://wdxdxwwnvaekpttvchpy.supabase.co",
+  "auth_role_used": "service_role",
+  "extracted_at": "2026-12-23T17:03:32.480Z",
+  "all_discovered_tables": [],
+  "queried_commercial_tables": [],
+  "tables": {}
+}

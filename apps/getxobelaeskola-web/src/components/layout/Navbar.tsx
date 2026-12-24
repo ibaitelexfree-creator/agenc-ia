@@ -49,6 +49,7 @@ const localizedLabels: Record<string, Record<string, string>> = {
     regatas: { es: 'Regatas', eu: 'Estropadak', en: 'Regattas', fr: 'Régates' },
     que_es_la_vela: { es: 'Qué es la vela', eu: 'Zer da bela', en: 'What is sailing', fr: 'Qu\'est-ce que la voile' },
     servicios: { es: 'Servicios', eu: 'Zerbitzuak', en: 'Services', fr: 'Services' },
+    compra_de_material: { es: 'Compra de material', eu: 'Materiala erosi', en: 'Buy equipment', fr: 'Achat de matériel' },
     cursos: { es: 'Cursos', eu: 'Ikastaroak', en: 'Courses', fr: 'Cours' },
     equipos_de_entrenamiento: { es: 'Equipos de entrenamiento', eu: 'Entrenamendu taldeak', en: 'Training teams', fr: 'Équipes d\'entraînement' },
     udalekuak: { es: 'Udalekuak', eu: 'Udalekuak', en: 'Summer camps', fr: 'Camps d\'été' },
@@ -275,6 +276,7 @@ export default function Navbar({ locale: propLocale, initialUser = null }: { loc
                 { href: 'servicios/team-building', label: 'team_building', icon: <Compass className="w-4 h-4" /> },
                 { href: 'servicios/cumpleanos', label: 'celebra_aqui_tu_dia', icon: <Sparkles className="w-4 h-4" /> },
                 { href: 'servicios/material', label: 'guarda_tu_material_deportivo', icon: <Anchor className="w-4 h-4" /> },
+                { href: 'material', label: 'compra_de_material', icon: <ShoppingBag className="w-4 h-4" /> },
                 ...(isAdmin ? [{ href: 'servicios/tienda', label: 'tienda', icon: <ShoppingBag className="w-4 h-4" /> }] : []),
             ],
         },
@@ -531,7 +533,7 @@ export default function Navbar({ locale: propLocale, initialUser = null }: { loc
                                         style={{ x: '-50%' }}
                                         className="absolute top-full left-1/2 pt-4 z-[10000]"
                                     >
-                                        <div className="w-64 py-3 bg-white border border-sea-foam/10 rounded-xl shadow-2xl shadow-black/10 overflow-hidden">
+                                        <div className="w-64 py-2 bg-white border border-sea-foam/10 rounded-xl shadow-2xl shadow-black/10 max-h-[calc(100vh-110px)] overflow-y-auto overscroll-contain">
                                             {/* Simple Arrow */}
                                             <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-white border-l border-t border-sea-foam/10 rotate-45" />
  
@@ -540,7 +542,7 @@ export default function Navbar({ locale: propLocale, initialUser = null }: { loc
                                                     key={sub.href}
                                                     href={`/${locale}/${sub.href}`}
                                                     prefetch={false}
-                                                    className="flex items-center gap-3 px-6 py-4 text-[10px] uppercase tracking-[0.25em] font-bold text-sea-foam/75 hover:text-sea-foam hover:bg-sea-foam/5 transition-all duration-200 group/sub"
+                                                    className="flex items-center gap-3 px-5 py-2.5 text-[10px] uppercase tracking-[0.25em] font-bold text-sea-foam/75 hover:text-sea-foam hover:bg-sea-foam/5 transition-all duration-200 group/sub"
                                                 >
                                                     <span className="text-sea-foam/75 group-hover/sub:text-sea-foam transition-colors">{sub.icon}</span>
                                                     {getLabel(sub.label)}

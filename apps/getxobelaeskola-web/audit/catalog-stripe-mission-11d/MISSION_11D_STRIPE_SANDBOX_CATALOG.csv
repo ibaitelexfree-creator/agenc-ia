@@ -1,0 +1,151 @@
+product_id,product_name,product_active,price_id,unit_amount_eur,currency,billing_type,recurring_interval,price_active,images_count
+prod_VGqPxiAOzJjJAp,Costura y reparación de velas,true,price_1UGIj0CkVFJsTE8LrouT06RC,90.00,eur,one_time,,true,0
+prod_VGqPq4B5qBBk4i,Mantenimiento Konpondu,true,price_1UGIizCkVFJsTE8L087rmY6i,100.00,eur,one_time,,true,0
+prod_VGqPfyc4DeolJN,Curso de Windsurf,true,price_1UGIiyCkVFJsTE8LTNK5iwtw,250.00,eur,one_time,,true,0
+prod_VGqPfyc4DeolJN,Curso de Windsurf,true,price_1UGIiyCkVFJsTE8LGsneGybO,150.00,eur,one_time,,true,0
+prod_VGqPfyc4DeolJN,Curso de Windsurf,true,price_1UGIixCkVFJsTE8LfmnqtvwC,45.00,eur,one_time,,true,0
+prod_VGqPWtsdfkAWqy,Regata corporativa / Teambuilding,true,,,,,,,0
+prod_VGqPkZ7WW4qnI1,Cursos personalizados a medida,true,,,,,,,0
+prod_VGqPPdf3ibtms7,Navegación en Familia,true,price_1UGIivCkVFJsTE8LNUxL9fbY,160.00,eur,one_time,,true,0
+prod_VGqPB0N5YQVrvY,Bautismos de mar,true,price_1UGIiuCkVFJsTE8LdBiPOG3s,45.00,eur,one_time,,true,0
+prod_VGqPh8PDfsGczC,Entrenamientos continuos para jóvenes,true,price_1UGIitCkVFJsTE8LvG3ISyvS,95.00,eur,recurring,month,true,0
+prod_VGqP8UAR2ZkvA5,Entrenamientos infantiles continuos,true,price_1UGIitCkVFJsTE8LUdFF0m8H,85.00,eur,recurring,month,true,0
+prod_VGqPLfqS0zW55e,Udalekuak (Campamentos de verano),true,price_1UGIisCkVFJsTE8LFLQWi9jC,130.00,eur,one_time,,true,0
+prod_VGqPVvpbBIE4Pg,Txikigune (Sábados de navegación),true,price_1UGIirCkVFJsTE8L3JIYmjm0,35.00,eur,one_time,,true,0
+prod_VGqPyZQo5eHZhh,Vela ligera avanzado,true,price_1UGIiqCkVFJsTE8LsihlQrNs,180.00,eur,one_time,,true,0
+prod_VGqPAoAeuMr944,Vela ligera iniciación,true,price_1UGIipCkVFJsTE8LRyIWVUkN,150.00,eur,one_time,,true,0
+prod_VGqPw3U0oL1juQ,Entrenamientos para adultas / Tecnificación,true,price_1UGIioCkVFJsTE8LaCMeAoW9,45.00,eur,one_time,,true,0
+prod_VGqPw3U0oL1juQ,Entrenamientos para adultas / Tecnificación,true,price_1UGIioCkVFJsTE8LhN9MZ3R5,110.00,eur,one_time,,true,0
+prod_VGqPw3U0oL1juQ,Entrenamientos para adultas / Tecnificación,true,price_1UGIioCkVFJsTE8LNU7AGJnn,100.00,eur,recurring,month,true,0
+prod_VGqP0D0Fp9mDfh,Crucero con gennaker,true,price_1UGIinCkVFJsTE8LbmIVEGzy,180.00,eur,one_time,,true,0
+prod_VGqP6zrBsINKdN,Crucero perfeccionamiento,true,price_1UGIimCkVFJsTE8LGmvZ2w5B,180.00,eur,one_time,,true,0
+prod_VGqPmM5uhYo3qJ,Iniciación J80,true,price_1UGIilCkVFJsTE8LLdj8c391,180.00,eur,one_time,,true,0
+prod_UAOWmFOUXh5KVB,Korean Style Fish Cake (v2),true,price_1TC3jdCkVFJsTE8Lg6P6gJCh,89.00,thb,one_time,,true,1
+prod_UAOW3oB0BImvzE,Satsuma Age Fish Bar (v2),true,price_1TC3jcCkVFJsTE8LEH8zlDMv,89.00,thb,one_time,,true,1
+prod_UAOWstIVQSMsPT,Fried Fish Cake Bar (v2),true,price_1TC3jcCkVFJsTE8LW2q25xZo,149.00,thb,one_time,,true,1
+prod_UAOWmK5ATbeI2y,Vietnamese Fish Sausage (v2),true,price_1TC3jbCkVFJsTE8LJV4JG0FC,92.00,thb,one_time,,true,1
+prod_UAOWqOHC4Zd6us,Golden Stick Fish Cake (v2),true,price_1TC3jbCkVFJsTE8LL7MyFBj3,89.00,thb,one_time,,true,1
+prod_UAOW7jfJyOHD82,Fried Fish Cake (v2),true,price_1TC3jaCkVFJsTE8L5DkuPFtS,85.00,thb,one_time,,true,1
+prod_UAOW6LAMn47XSM,Thai Fish Cake Ball (v2),true,price_1TC3jaCkVFJsTE8L0wNJ7bLR,82.00,thb,one_time,,true,1
+prod_UAOVKoun484ogr,Fish Cake Burger (v2),true,price_1TC3jZCkVFJsTE8Ltgk8wf1H,119.00,thb,one_time,,true,1
+prod_UAOVzxVmLgxBpO,Breaded Fish Cake (v2),true,price_1TC3jZCkVFJsTE8Ln7h26VjR,85.00,thb,one_time,,true,1
+prod_UAOVlb37zD3Aot,Beancurd Shrimp Roll (v2),true,price_1TC3jYCkVFJsTE8LTexoSWm6,92.00,thb,one_time,,true,1
+prod_UAOVkI5qVAMmSV,Fish Dumpling (v2),true,price_1TC3jYCkVFJsTE8LJ42YnQ2z,89.00,thb,one_time,,true,1
+prod_UAOV4btmfyYwMe,Hors Doeuvre Fish Ball (v2),true,price_1TC3jYCkVFJsTE8Lym4ADLoB,59.00,thb,one_time,,true,1
+prod_UAOV0DPz93F38q,Kamaboko (v2),true,price_1TC3jXCkVFJsTE8LVhiVYLur,59.00,thb,one_time,,true,1
+prod_UAOVvvshqAHrD1,Fish Noodle (v2),true,price_1TC3jSCkVFJsTE8LSxpwb891,79.00,thb,one_time,,true,1
+prod_UAOVARwhqVYvbO,Sun Dried Marlin (v2),true,price_1TC3jSCkVFJsTE8LjbQbUJ68,169.00,thb,one_time,,true,1
+prod_UAOVCRPVjTGrkI,Fish Bun Cheese (v2),true,price_1TC3jRCkVFJsTE8LtMyMXuzl,125.00,thb,one_time,,true,1
+prod_UAOVO173EAqwpf,Fish Bun Mushroom (v2),true,price_1TC3jRCkVFJsTE8Lwi0YENJk,115.00,thb,one_time,,true,1
+prod_UAOVRyBjCVVlJV,Fish Tofu Truffle Sauce (v2),true,price_1TC3jQCkVFJsTE8LjdZAuQFD,115.00,thb,one_time,,true,1
+prod_UAOVecJOWrhQL3,Fish Tofu Fish Shape (v2),true,price_1TC3jQCkVFJsTE8LUt9y9APT,89.00,thb,one_time,,true,1
+prod_UAOVF7jPldH7Rq,Fish Tofu Moon Shape (v2),true,price_1TC3jQCkVFJsTE8LNPz3uKsv,89.00,thb,one_time,,true,1
+prod_UAOV0shPEQIx02,Fish Tofu Star Shape (v2),true,price_1TC3jPCkVFJsTE8LW5NCMvkn,89.00,thb,one_time,,true,1
+prod_UAOVlTCdTxjihZ,Sandwich Fish Tofu (v2),true,price_1TC3jPCkVFJsTE8LK6YTxXDS,88.00,thb,one_time,,true,1
+prod_UAOVhOsOROvYJa,Prefried Fish Tofu Prawn (v2),true,price_1TC3jOCkVFJsTE8LO2SW5W3A,95.00,thb,one_time,,true,1
+prod_UAOVDLBSXhDvAT,Fish Tofu With Cheese (v2),true,price_1TC3jKCkVFJsTE8L9JxLFpiq,105.00,thb,one_time,,true,1
+prod_UAOVwAeXUSJonw,A Fish Tofu (v2),true,price_1TC3jKCkVFJsTE8LeAfa2VpT,82.00,thb,one_time,,true,1
+prod_UAOVhpRlRAYXzc,Fish Tofu (v2),true,price_1TC3jJCkVFJsTE8LlHIUQpdD,82.00,thb,one_time,,true,1
+prod_UAOVVqbhT45KF0,Mini Fish Ball (v2),true,price_1TC3jJCkVFJsTE8LmfWAlJe4,75.00,thb,one_time,,true,1
+prod_UAOVlxxgJbXfwq,Fried Fish Ball Shrimp (v2),true,price_1TC3jICkVFJsTE8LHEl1tXVN,85.00,thb,one_time,,true,1
+prod_UAOVgBZBPiUP39,L Fish Ball (v2),true,price_1TC3jICkVFJsTE8LIjj33bNS,79.00,thb,one_time,,true,1
+prod_UAOVDFnj5nrxDJ,Rugby A Fish Ball (v2),true,price_1TC3jHCkVFJsTE8LA2xgoWIv,79.00,thb,one_time,,true,1
+prod_UAOVjKKJTaI6sj,Premium Fish Ball Tai Tung (v2),true,price_1TC3jHCkVFJsTE8LsR7tcIg7,85.00,thb,one_time,,true,1
+prod_UAOVf7JOvMA77M,Man A Fish Ball (v2),true,price_1TC3jGCkVFJsTE8LqQJ0Mrua,75.00,thb,one_time,,true,1
+prod_UAOVTWvaHqMx8e,Jellyfish Fish Ball (v2),true,price_1TC3jGCkVFJsTE8LSQqOkwZj,79.00,thb,one_time,,true,1
+prod_UAOV4Pg7S3hSIc,Crispy Fish Bomb (v2),true,price_1TC3jCCkVFJsTE8L1LJUTMop,82.00,thb,one_time,,true,1
+prod_UAOVtJ18zDUkdu,Lobster Flavoured Fish Ball (v2),true,price_1TC3jBCkVFJsTE8LIOC3hq3N,89.00,thb,one_time,,true,1
+prod_UAOVRrvTnm8zdR,Fried Fish Ball (v2),true,price_1TC3jBCkVFJsTE8L3P510Rrh,79.00,thb,one_time,,true,1
+prod_UAOVTB6Be4kovW,Japanese Style Fish Ball (v2),true,price_1TC3jACkVFJsTE8LCsJvEcAO,82.00,thb,one_time,,true,1
+prod_UAOVPRl5xgmrf9,Yaowarach Fish Ball Mini (v2),true,price_1TC3jACkVFJsTE8LQQdOhjix,79.00,thb,one_time,,true,1
+prod_UAOVfUGoTlP4lA,Yaowarach Fish Ball Large (v2),true,price_1TC3j9CkVFJsTE8LSMBcBj9C,79.00,thb,one_time,,true,1
+prod_UAOVTR5byMMG3e,B Fish Ball (v2),true,price_1TC3j9CkVFJsTE8Lii9B0HHj,92.00,thb,one_time,,true,1
+prod_UAOVCY914X9dHO,Fried Rugby Fish Ball (v2),true,price_1TC3j8CkVFJsTE8LIzif40oX,85.00,thb,one_time,,true,1
+prod_UAOVMv5YMOlzSM,B Jumbo Fish Ball (v2),true,price_1TC3j8CkVFJsTE8LNCY6yOkL,95.00,thb,one_time,,true,1
+prod_UAOVaqnx1Jr78t,Super Premium Fish Ball (v2),true,price_1TC3j7CkVFJsTE8LhLaMCCJP,89.00,thb,one_time,,true,1
+prod_UAOPd2HOmFnTif,Jellyfish Fish Ball,true,price_1TC3cpCkVFJsTE8LHrCrjhAV,79.00,thb,one_time,,true,1
+prod_UAMyf1fQM8Ssfs,Beancurd Shrimp Roll,true,price_1TC3cgCkVFJsTE8L6luNe7UZ,92.00,thb,one_time,,true,1
+prod_UAMyafZSxHvlvE,Fish Dumpling,true,price_1TC3cgCkVFJsTE8LSwvRMad5,89.00,thb,one_time,,true,1
+prod_UAMydiqblqwl7R,Hors Doeuvre Fish Ball,true,price_1TC3cfCkVFJsTE8LajaqbxjZ,59.00,thb,one_time,,true,1
+prod_UAMymp1fLOAwbT,Kamaboko,true,price_1TC3cfCkVFJsTE8LVvs8hYYQ,59.00,thb,one_time,,true,1
+prod_UAMyykSi91TZdn,Sun Dried Marlin,true,price_1TC3ceCkVFJsTE8LRy267KnG,169.00,thb,one_time,,true,1
+prod_UAMyVLVxfHWJnk,Fish Noodle,true,price_1TC3ceCkVFJsTE8LpJTkhH1h,79.00,thb,one_time,,true,1
+prod_UAMykLOTNowKFP,Korean Style Fish Cake,true,price_1TC3dRCkVFJsTE8L8olXt9vx,79.00,thb,one_time,,true,1
+prod_UAMykLOTNowKFP,Korean Style Fish Cake,true,price_1TC2EtCkVFJsTE8LhDFGAatT,89.00,thb,one_time,,true,1
+prod_UAMyxCeHPIzbkD,Satsuma Age Fish Bar,true,price_1TC3dRCkVFJsTE8L0hRM10fD,79.00,thb,one_time,,true,1
+prod_UAMyxCeHPIzbkD,Satsuma Age Fish Bar,true,price_1TC2EsCkVFJsTE8LbvueixIB,89.00,thb,one_time,,true,1
+prod_UAMyunC94t8kAp,Fried Fish Cake Bar,true,price_1TC3dQCkVFJsTE8LXXr8YbGD,120.00,thb,one_time,,true,1
+prod_UAMyunC94t8kAp,Fried Fish Cake Bar,true,price_1TC2EsCkVFJsTE8L5sC3q5SM,149.00,thb,one_time,,true,1
+prod_UAMyGNw6xweLvj,Vietnamese Fish Sausage,true,price_1TC3dQCkVFJsTE8L48uetmFI,85.00,thb,one_time,,true,1
+prod_UAMyGNw6xweLvj,Vietnamese Fish Sausage,true,price_1TC2ErCkVFJsTE8LlNJt6NQM,92.00,thb,one_time,,true,1
+prod_UAMyYduwH39L1C,Golden Stick Fish Cake,true,price_1TC3dQCkVFJsTE8LTx0ZlkCm,79.00,thb,one_time,,true,1
+prod_UAMyYduwH39L1C,Golden Stick Fish Cake,true,price_1TC2ErCkVFJsTE8LfFKGDx4I,89.00,thb,one_time,,true,1
+prod_UAMyyI47l8L9Kv,Fried Fish Cake,true,price_1TC2EgCkVFJsTE8LFp8pNxUH,85.00,thb,one_time,,true,1
+prod_UAMyAKZ09cnoJM,Thai Fish Cake Ball,true,price_1TC3dPCkVFJsTE8L9NtBrS1D,79.00,thb,one_time,,true,1
+prod_UAMyAKZ09cnoJM,Thai Fish Cake Ball,true,price_1TC2EgCkVFJsTE8LkSobIjOg,82.00,thb,one_time,,true,1
+prod_UAMyPqKwe4WJmq,Fish Cake Burger,true,price_1TC3dPCkVFJsTE8Ls736cDQX,92.00,thb,one_time,,true,1
+prod_UAMyPqKwe4WJmq,Fish Cake Burger,true,price_1TC2EfCkVFJsTE8LOZK7PK79,119.00,thb,one_time,,true,1
+prod_UAMyhplMVlDmIP,Breaded Fish Cake,true,price_1TC2EfCkVFJsTE8LKN68A8P8,85.00,thb,one_time,,true,1
+prod_UAMy1mVeCHlOB2,Fish Bun Cheese,true,price_1TC3dOCkVFJsTE8LqiGF1WDR,129.00,thb,one_time,,true,1
+prod_UAMy1mVeCHlOB2,Fish Bun Cheese,true,price_1TC2EeCkVFJsTE8LxcnGwOJN,125.00,thb,one_time,,true,1
+prod_UAMyIyflB2G5R2,Fish Bun Mushroom,true,price_1TC3dOCkVFJsTE8LBw0OQSiG,115.00,thb,one_time,,true,1
+prod_UAMyIyflB2G5R2,Fish Bun Mushroom,true,price_1TC2ENCkVFJsTE8LpsNIvpW8,125.00,thb,one_time,,true,1
+prod_UAMyN6EVe8dBHX,Sandwich Fish Tofu,true,price_1TC3dNCkVFJsTE8LyN2euLEK,88.00,thb,one_time,,true,1
+prod_UAMyN6EVe8dBHX,Sandwich Fish Tofu,true,price_1TC2ENCkVFJsTE8LqAuO7zmH,85.00,thb,one_time,,true,1
+prod_UAMyk2pEaE8wIg,Prefried Fish Tofu Prawn,true,price_1TC3dNCkVFJsTE8LBiQaPuDs,95.00,thb,one_time,,true,1
+prod_UAMyk2pEaE8wIg,Prefried Fish Tofu Prawn,true,price_1TC2EMCkVFJsTE8LSfTcsf6h,92.00,thb,one_time,,true,1
+prod_UAMyyT6C87s7bf,Fish Tofu With Cheese,true,price_1TC3dMCkVFJsTE8LASTpE0l1,105.00,thb,one_time,,true,1
+prod_UAMyyT6C87s7bf,Fish Tofu With Cheese,true,price_1TC2EMCkVFJsTE8L1mBULHnY,92.00,thb,one_time,,true,1
+prod_UAMyaI3jkuK2EI,Fish Tofu,true,price_1TC3dMCkVFJsTE8Lm4f1xdEf,79.00,thb,one_time,,true,1
+prod_UAMyaI3jkuK2EI,Fish Tofu,true,price_1TC2ELCkVFJsTE8LqAEf5cth,82.00,thb,one_time,,true,1
+prod_UAMxaFtMV2cHlu,Fish Tofu Star Shape,true,price_1TC3dLCkVFJsTE8LVG2lN3Iq,85.00,thb,one_time,,true,1
+prod_UAMxaFtMV2cHlu,Fish Tofu Star Shape,true,price_1TC2E6CkVFJsTE8LGQPkcN3J,89.00,thb,one_time,,true,1
+prod_UAMxKLg3QrRLds,A Fish Tofu,true,price_1TC3dLCkVFJsTE8LSCJxpnTa,89.00,thb,one_time,,true,1
+prod_UAMxKLg3QrRLds,A Fish Tofu,true,price_1TC2E5CkVFJsTE8LvlPY9yi1,82.00,thb,one_time,,true,1
+prod_UAMxqx2Pw4ZYZU,Fish Tofu Fish Shape,true,price_1TC3dKCkVFJsTE8LMyCpgzFy,85.00,thb,one_time,,true,1
+prod_UAMxqx2Pw4ZYZU,Fish Tofu Fish Shape,true,price_1TC2E5CkVFJsTE8LBPByUJvd,89.00,thb,one_time,,true,1
+prod_UAMxtlFX7YzaOm,Fish Tofu Moon Shape,true,price_1TC3dKCkVFJsTE8LYG28UKoh,85.00,thb,one_time,,true,1
+prod_UAMxtlFX7YzaOm,Fish Tofu Moon Shape,true,price_1TC2E4CkVFJsTE8LlHwwKfGk,89.00,thb,one_time,,true,1
+prod_UAMxgHVV1uRiof,Mini Fish Ball,true,price_1TC2E4CkVFJsTE8LyN2YwOIz,75.00,thb,one_time,,true,1
+prod_UAMxk1qmlpN5rO,Fried Fish Ball Shrimp,true,price_1TC2DwCkVFJsTE8L17gQ68rA,85.00,thb,one_time,,true,1
+prod_UAMxlRdVC3Aa83,L Fish Ball,true,price_1TC2DvCkVFJsTE8LgzmsJLn8,79.00,thb,one_time,,true,1
+prod_UAMxQ4YG2N2awx,Rugby A Fish Ball,true,price_1TC2DvCkVFJsTE8L7PivxQCd,79.00,thb,one_time,,true,1
+prod_UAMxC8A1Q4NH1X,Premium Fish Ball Tai Tung,true,price_1TC2DuCkVFJsTE8Lg7B659Kj,85.00,thb,one_time,,true,1
+prod_UAMxOV3fnhynC5,Man A Fish Ball,true,price_1TC2DuCkVFJsTE8L5oRN7jvM,75.00,thb,one_time,,true,1
+prod_UAMxPISiKEsMFi,Lobster Flavoured Fish Ball,true,price_1TC2DlCkVFJsTE8LszozAcrd,89.00,thb,one_time,,true,1
+prod_UAMxFKh143s7mu,Fried Fish Ball,true,price_1TC2DkCkVFJsTE8LO5LdbR13,79.00,thb,one_time,,true,1
+prod_UAMxoTGjKz2bGo,Japanese Style Fish Ball,true,price_1TC2DkCkVFJsTE8LsRQehZXZ,82.00,thb,one_time,,true,1
+prod_UAMx4dVfvYBMz6,Yaowarach Fish Ball Large,true,price_1TC2DjCkVFJsTE8LCvjBQFNn,79.00,thb,one_time,,true,1
+prod_UAMxuIs3E48KAx,B Fish Ball,true,price_1TC2DjCkVFJsTE8LmSh5yBn2,92.00,thb,one_time,,true,1
+prod_UAMxnbmsrwt7ia,Yaowarach Fish Ball Mini,true,price_1TC2DaCkVFJsTE8L7C41ZKjs,79.00,thb,one_time,,true,1
+prod_UAMxBr4OhfY4ZO,Fish Tofu Truffle Sauce,true,price_1TC3dJCkVFJsTE8L2qZAPndx,135.00,thb,one_time,,true,1
+prod_UAMxBr4OhfY4ZO,Fish Tofu Truffle Sauce,true,price_1TC2DZCkVFJsTE8LIGzHPOYu,115.00,thb,one_time,,true,1
+prod_UAMx06QldewtpJ,Fried Rugby Fish Ball,true,price_1TC2DZCkVFJsTE8LTbMRvJoO,85.00,thb,one_time,,true,1
+prod_UAMxI5UtFR4L9v,B Jumbo Fish Ball,true,price_1TC2DYCkVFJsTE8Lk9sUlAz4,95.00,thb,one_time,,true,1
+prod_UAMx4i2lDcBcWr,Super Premium Fish Ball,true,price_1TC2DYCkVFJsTE8LOMvzQ5Ze,89.00,thb,one_time,,true,1
+prod_UAMxWRsa0owrVK,Crispy Fish Bomb,true,price_1TC3dJCkVFJsTE8Lzl6bZ8S3,82.00,thb,one_time,,true,1
+prod_UAMwFPdd9zVtrH,Lobster Flavoured Fish Ball,true,,,,,,,0
+prod_UAMwXc8fEkkmz8,Japanese Style Fish Ball,true,,,,,,,0
+prod_UAMwLIgWx6K4NX,Yaowarach Fish Ball Large,true,,,,,,,0
+prod_UAMw1AXOC5GuNv,B Fish Ball,true,,,,,,,0
+prod_UAMw48cwZNA6x3,Fried Rugby Fish Ball,true,price_1TC2DKCkVFJsTE8LJ4hWmO4R,85.00,thb,one_time,,true,0
+prod_UAMw0WHF7wfIFz,B Jumbo Fish Ball,true,price_1TC2DJCkVFJsTE8L76MH5CA2,95.00,thb,one_time,,true,0
+prod_UAMwh9VJkSSOy7,Super Premium Fish Ball,true,price_1TC2DJCkVFJsTE8LMoTGMdmU,89.00,thb,one_time,,true,0
+prod_Tyh67LLJAD1xHb,myproduct,true,price_1T0jieCkVFJsTE8LK9HH4qJa,15.00,usd,one_time,,true,0
+prod_Tyh6mrOSsqqrd9,myproduct,true,price_1T0jiECkVFJsTE8LfV0LybhA,15.00,usd,one_time,,true,0
+prod_Tyh4hGSfcqO7uP,myproduct,true,price_1T0jg3CkVFJsTE8Lk2qkXRJS,15.00,usd,one_time,,true,0
+prod_TyYDfaEgxLB4Be,Raquero,true,price_1T0b72CkVFJsTE8LF1dOLPd2,35.00,eur,one_time,,true,1
+prod_TyYCAC78QfFKH7,Velero J80,true,price_1T0b60CkVFJsTE8LpVw7QPmF,60.00,eur,one_time,,true,1
+prod_TyYAvgHy2h0Xx3,Laser,true,price_1T0b48CkVFJsTE8LsaZ47ed1,25.00,eur,one_time,,true,1
+prod_TyY9gZ6jPpXEXK,Optimist,true,price_1T0b2xCkVFJsTE8LpzrKqSoW,20.00,eur,one_time,,true,1
+prod_TyY7qrpGE5qICW,Windsurf,true,price_1T0b1NCkVFJsTE8LHJfrzBQu,25.00,eur,one_time,,true,1
+prod_TyY4aQfPjM4me0,Piragua (2 Personas),true,price_1T0aycCkVFJsTE8LJcJmKTrN,18.00,eur,one_time,,true,1
+prod_TyXzszdLv6Dmex,Piragua (1 Persona),true,price_1T0at9CkVFJsTE8LhhhHmyc1,12.00,eur,one_time,,true,1
+prod_TyXx2eo4hlBlPI,Paddle Surf,true,price_1T0arQCkVFJsTE8LpClOcTSO,15.00,eur,one_time,,true,1
+prod_TyXvxsizYikBjn,Kayak (2 Personas),true,price_1T0apFCkVFJsTE8LYyt9dNvZ,18.00,eur,one_time,,true,1
+prod_TyXs9y6Y4Ljwun,Kayak (1 Persona),true,price_1T0amYCkVFJsTE8LeY51oxlH,12.00,eur,one_time,,true,1
+prod_TyXmDGJSGYtOq4,Iniciación J80,true,price_1T0ah7CkVFJsTE8L2hOYTKcE,150.00,eur,one_time,,true,1
+prod_TyXlTf08jPFwVT,Curso de Perfeccionamiento,true,price_1T0afoCkVFJsTE8L8lyzlzPF,220.00,eur,one_time,,true,1
+prod_TyXjaKMjPoGegp,Licencia de Navegación,true,price_1T0aeTCkVFJsTE8LdPr6exl1,120.00,eur,one_time,,true,1
+prod_TyXgLNS5hFjfQw,Curso de Vela Ligera,true,price_1T0abZCkVFJsTE8L1uJgkNRl,180.00,eur,one_time,,true,1
+prod_TyXb9W8QGiDJPw,Membresía Socio Getxo Bela Eskola,true,price_1T0aVoCkVFJsTE8Lxd2SX92B,20.00,eur,recurring,month,true,1

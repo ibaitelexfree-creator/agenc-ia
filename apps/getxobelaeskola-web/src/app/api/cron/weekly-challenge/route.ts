@@ -1,19 +1,20 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { timingSafeEqualSecret } from '@/lib/security/validation';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: Request) {
     try {
-        const authHeader = request.headers.get('authorization');
         const cronSecret = process.env.CRON_SECRET;
+        if (!cronSecret) {
+            return NextResponse.json({ error: 'Server configuration error' }, { status: 500 });
+        }
 
-        // Allow if CRON_SECRET matches or if we are in development (localhost)
-        // Vercel Cron jobs send the secret in the Authorization header
-        const isCron = cronSecret && authHeader === `Bearer ${cronSecret}`;
-        const isDev = process.env.NODE_ENV === 'development';
+        const authHeader = request.headers.get('authorization');
+        const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
 
-        if (!isCron && !isDev) {
+        if (!timingSafeEqualSecret(token, cronSecret)) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 

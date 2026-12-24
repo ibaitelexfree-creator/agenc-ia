@@ -92,12 +92,45 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
     }
 
+    if (!intentoId || !moduleId || typeof puntuacion !== 'number' || !Number.isFinite(puntuacion) || puntuacion < 0 || puntuacion > 100) {
+        return NextResponse.json({ error: 'Datos de revisión inválidos' }, { status: 400 });
+    }
+
     const isCompleted = await checkModuleCompletion(user.id, moduleId);
     if (!isCompleted) {
         return NextResponse.json({ error: 'No autorizado: Debes completar el módulo primero.' }, { status: 403 });
     }
 
     const adminClient = createAdminClient() as any;
+
+    const { data: intento, error: intentoError } = await adminClient
+        .from('intentos_actividad')
+        .select('id, alumno_id, estado_revision, actividad_id')
+        .eq('id', intentoId)
+        .single();
+
+    if (intentoError || !intento) {
+        return NextResponse.json({ error: 'Ejercicio no encontrado' }, { status: 404 });
+    }
+
+    if (intento.alumno_id === user.id) {
+        return NextResponse.json({ error: 'No puedes revisar tu propio ejercicio' }, { status: 403 });
+    }
+
+    if (intento.estado_revision !== 'pendiente') {
+        return NextResponse.json({ error: 'Este ejercicio ya ha sido revisado' }, { status: 409 });
+    }
+
+    const { data: activity } = await adminClient
+        .from('actividades')
+        .select('id, unidad:unidades_didacticas!inner(modulo_id)')
+        .eq('id', intento.actividad_id)
+        .eq('unidad.modulo_id', moduleId)
+        .single();
+
+    if (!activity) {
+        return NextResponse.json({ error: 'El ejercicio no pertenece a este módulo' }, { status: 403 });
+    }
 
     const { error: insertError } = await adminClient
         .from('peer_reviews')
