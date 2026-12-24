@@ -351,23 +351,28 @@ export default function FacilitiesBlobGallery({ items }: FacilitiesBlobGalleryPr
         }
         @media (orientation: landscape) and (max-width: 1023px) {
           :global(.facility-gallery-root) {
-            padding-top: 0.5rem !important;
-            padding-bottom: 1.5rem !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
           }
           :global(.facility-container) {
             max-width: 100% !important;
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
+            padding-left: 3.5rem !important;
+            padding-right: 3.5rem !important;
           }
           :global(.facility-grid) {
-            gap: 2rem !important;
+            gap: 0 !important;
           }
           :global(.facility-card) {
             gap: 1.25rem !important;
+            min-height: 100dvh !important;
+            padding-top: 4.5rem !important;
+            padding-bottom: 1rem !important;
+            box-sizing: border-box !important;
+            scroll-snap-align: start !important;
           }
           :global(.facility-blob) {
-            width: min(34vw, 48vh, 210px) !important;
-            height: min(34vw, 48vh, 210px) !important;
+            width: min(30vw, 42vh, 185px) !important;
+            height: min(30vw, 42vh, 185px) !important;
             flex-shrink: 0 !important;
           }
           :global(.facility-badge) {
