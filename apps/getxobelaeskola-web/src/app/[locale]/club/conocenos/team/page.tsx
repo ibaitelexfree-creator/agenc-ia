@@ -24,9 +24,21 @@ export default async function TeamPage({
     const t = await getTranslations({ locale, namespace: 'team_page' });
 
     return (
-        <main className="min-h-screen bg-nautical-deep text-foreground pt-24 sm:pt-32 pb-20 sm:pb-32">
+        <main className="relative min-h-screen bg-nautical-deep text-foreground pt-24 sm:pt-32 pb-20 sm:pb-32 overflow-hidden">
+            {/* Background Image */}
+            <div className="fixed inset-0 z-0 pointer-events-none">
+                <Image
+                    src="/images/team/team-bg.jpg"
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover object-center opacity-20"
+                />
+                <div className="absolute inset-0 bg-nautical-deep/75" />
+            </div>
+
             {/* Header Section */}
-            <section className="container mx-auto px-4 sm:px-6 max-w-7xl mb-14 sm:mb-20">
+            <section className="container mx-auto px-4 sm:px-6 max-w-7xl mb-14 sm:mb-20 relative z-10">
                 <Link
                     href={`/${locale}/club/conocenos`}
                     className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-sea-foam/70 hover:text-accent transition-colors mb-8 sm:mb-10"
@@ -46,7 +58,7 @@ export default async function TeamPage({
             </section>
 
             {/* Team Members List */}
-            <section className="container mx-auto px-4 sm:px-6 max-w-7xl space-y-16 sm:space-y-24">
+            <section className="container mx-auto px-4 sm:px-6 max-w-7xl space-y-16 sm:space-y-24 relative z-10">
                 {TEAM_KEYS.map((member, index) => {
                     const isEven = index % 2 === 1;
                     const name = t(`members.${member.id}.name`);
