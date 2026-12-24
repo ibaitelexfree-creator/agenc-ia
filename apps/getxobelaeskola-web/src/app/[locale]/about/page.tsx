@@ -34,7 +34,7 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
     return (
         <main className="min-h-screen bg-nautical-black text-sea-foam selection:bg-accent selection:text-nautical-black">
             {/* 1. Cinematic Hero Section */}
-            <section className="relative min-h-[85vh] sm:min-h-[100dvh] w-full flex items-center justify-center overflow-hidden py-12 sm:py-20 lg:py-0">
+            <section className="relative min-h-[85vh] sm:min-h-[100dvh] w-full flex items-center justify-center overflow-hidden pt-28 pb-12 sm:py-20 lg:py-0">
                 <div className="absolute inset-0 z-0 w-full h-full">
                     <Image
                         src="/images/about-hero-heritage.webp"
@@ -64,8 +64,9 @@ export default async function AboutPage({ params: { locale } }: { params: { loca
                             </span>
                         </h1>
                         <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-3 sm:gap-6 md:gap-8 w-full max-w-4xl px-2 mt-48 sm:mt-60 md:mt-72 lg:mt-80">
+                            <style>{`@media (max-width: 639px) { .hero-suffix-mobile { font-size: clamp(11.5px, 4.5vw, 22px) !important; letter-spacing: 0.04em !important; } }`}</style>
                             <div className="hidden sm:block h-[1.5px] flex-grow bg-gradient-to-l from-black/60 to-transparent" />
-                            <p className="text-sm sm:text-lg md:text-xl lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-black text-center sm:text-left text-black drop-shadow-[0_1px_2px_rgba(255,255,255,0.4)]">
+                            <p className="hero-suffix-mobile text-sm sm:text-lg md:text-xl lg:text-2xl uppercase tracking-[0.2em] sm:tracking-[0.4em] font-black text-center sm:text-left text-black whitespace-nowrap drop-shadow-[0_1px_2px_rgba(255,255,255,0.4)]">
                                 {t('header_suffix')}
                             </p>
                             <div className="hidden sm:block h-[1.5px] flex-grow bg-gradient-to-r from-black/60 to-transparent" />
