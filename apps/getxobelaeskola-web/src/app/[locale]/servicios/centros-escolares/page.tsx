@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import CentrosEscolaresSection from '@/components/sections/CentrosEscolares';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
     const isEu = locale === 'eu';
     const isEn = locale === 'en';
