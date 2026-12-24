@@ -3,8 +3,11 @@ export const SHELL_NAMESPACES = [
   'footer',
   'common',
   'cookies',
+  'cookies_banner',
   'auth',
   'search',
+  'newsletter',
+  'club_socias',
 ] as const;
 
 export const HOME_NAMESPACES = [

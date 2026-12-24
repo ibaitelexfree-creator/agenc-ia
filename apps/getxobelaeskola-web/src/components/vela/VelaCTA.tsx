@@ -10,8 +10,13 @@ export default function VelaCTA() {
   const locale = (params?.locale as string) || "es";
 
   return (
-    <section className="bg-[#F5F5F7] py-16 sm:py-24 md:py-32 px-4 sm:px-6">
-      <div className="max-w-4xl mx-auto text-center">
+    <section
+      className="bg-[#F5F5F7] bg-cover bg-center bg-no-repeat py-16 sm:py-24 md:py-32 px-4 sm:px-6 relative overflow-hidden"
+      style={{ backgroundImage: "url('/images/vela/cta-bg.png')" }}
+    >
+      {/* Light overlay for text readability */}
+      <div className="absolute inset-0 bg-[#F5F5F7]/80 backdrop-blur-[1px] pointer-events-none" />
+      <div className="max-w-4xl mx-auto text-center relative z-10">
 
         {/* Decorative divider line */}
         <motion.div
