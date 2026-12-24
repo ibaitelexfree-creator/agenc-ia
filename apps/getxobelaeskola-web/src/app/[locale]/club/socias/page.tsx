@@ -49,7 +49,7 @@ export default function ClubSociasPage() {
     return (
         <main className="min-h-[100dvh] w-full bg-nautical-black text-sea-foam selection:bg-accent selection:text-nautical-black">
             {/* Cinematic Hero */}
-            <section className="relative pt-20 max-md:pt-[calc(2.5rem+7vh)] max-md:landscape:pt-[calc(2rem+7vh)] md:pt-32 lg:pt-36 pb-10 max-md:landscape:pb-10 md:pb-28 overflow-hidden bg-nautical-deep w-full">
+            <section className="relative pt-20 max-md:pt-[calc(2.5rem+7vh)] max-md:landscape:pt-28 md:pt-32 lg:pt-36 pb-10 max-md:landscape:pb-10 md:pb-28 overflow-hidden bg-nautical-deep w-full">
                 <div className="absolute inset-0 bg-maps opacity-10 pointer-events-none" />
                 <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
 
