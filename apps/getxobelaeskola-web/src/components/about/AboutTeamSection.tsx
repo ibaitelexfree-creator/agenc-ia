@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import HoverVideoOrImage from '@/components/shared/HoverVideoOrImage';
 import StaggeredEntrance from '@/components/shared/StaggeredEntrance';
@@ -32,7 +33,18 @@ export default function AboutTeamSection({
 
     return (
         <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden flex items-center min-h-0 sm:min-h-[75vh] w-full border-t border-sea-foam/10">
-            <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            {/* Background Image */}
+            <div className="absolute inset-0 z-0 pointer-events-none">
+                <Image
+                    src="/images/team/team-bg.jpg"
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover object-center opacity-20"
+                />
+                <div className="absolute inset-0 bg-nautical-deep/75" />
+            </div>
+            <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
                 <StaggeredEntrance className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     {/* Visual Media Column (Left on desktop to alternate rhythm with Story section) */}
                     <div className="lg:col-span-6 order-2 lg:order-1">

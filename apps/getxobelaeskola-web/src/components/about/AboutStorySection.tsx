@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import HoverVideoOrImage from '@/components/shared/HoverVideoOrImage';
@@ -53,7 +54,18 @@ export default function AboutStorySection({
 
     return (
         <section className="py-12 sm:py-16 md:py-24 relative overflow-hidden flex items-center min-h-0 sm:min-h-[85vh] lg:min-h-[100dvh] w-full">
-            <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+            {/* Background Image */}
+            <div className="absolute inset-0 z-0 pointer-events-none">
+                <Image
+                    src="/images/team/team-bg.jpg"
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover object-center opacity-20"
+                />
+                <div className="absolute inset-0 bg-nautical-deep/75" />
+            </div>
+            <div className="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
                 <StaggeredEntrance className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                     <div className="lg:col-span-6 space-y-4 sm:space-y-6 relative">
                         <div className="space-y-2 md:space-y-3">
