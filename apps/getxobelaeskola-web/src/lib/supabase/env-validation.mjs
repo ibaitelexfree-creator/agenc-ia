@@ -316,6 +316,11 @@ export function validateDevelopSupabaseEnv(env = process.env) {
 
     if (!anonKey || anonKey.toLowerCase() === 'placeholder') {
         errors.push('NEXT_PUBLIC_SUPABASE_ANON_KEY is missing, empty, or placeholder.');
+    } else if (anonKey.startsWith('sb_publishable_')) {
+        // New opaque Supabase publishable key format (replaces legacy JWT anon keys)
+        if (anonKey.length < 20) {
+            errors.push('NEXT_PUBLIC_SUPABASE_ANON_KEY publishable key appears truncated.');
+        }
     } else {
         const payload = decodeSupabaseJwtPayload(anonKey);
         if (!payload) {
@@ -351,23 +356,30 @@ export function validateDevelopSupabaseEnv(env = process.env) {
                 `Forbidden production Supabase project reference '${FORBIDDEN_PROD_SUPABASE_REF}' detected in SUPABASE_SERVICE_ROLE_KEY for DEVELOP build.`
             );
         }
-        const srPayload = decodeSupabaseJwtPayload(serviceRoleKey);
-        if (!srPayload) {
-            errors.push('SUPABASE_SERVICE_ROLE_KEY is not a valid JWT.');
+        if (serviceRoleKey.startsWith('sb_secret_')) {
+            // New opaque Supabase secret key format (replaces legacy JWT service_role keys)
+            if (serviceRoleKey.length < 20) {
+                errors.push('SUPABASE_SERVICE_ROLE_KEY secret key appears truncated.');
+            }
         } else {
-            const srRef = typeof srPayload.ref === 'string' ? srPayload.ref.trim().toLowerCase() : '';
-            if (!srRef) {
-                errors.push("SUPABASE_SERVICE_ROLE_KEY JWT payload is missing a valid 'ref' claim.");
+            const srPayload = decodeSupabaseJwtPayload(serviceRoleKey);
+            if (!srPayload) {
+                errors.push('SUPABASE_SERVICE_ROLE_KEY is not a valid JWT.');
             } else {
-                if (srRef === FORBIDDEN_PROD_SUPABASE_REF) {
-                    errors.push(
-                        `Forbidden production Supabase project reference '${FORBIDDEN_PROD_SUPABASE_REF}' detected in SUPABASE_SERVICE_ROLE_KEY for DEVELOP build.`
-                    );
-                }
-                if (urlRef && srRef !== urlRef) {
-                    errors.push(
-                        `SUPABASE_SERVICE_ROLE_KEY JWT 'ref' claim (${srRef}) does not match NEXT_PUBLIC_SUPABASE_URL project reference (${urlRef}).`
-                    );
+                const srRef = typeof srPayload.ref === 'string' ? srPayload.ref.trim().toLowerCase() : '';
+                if (!srRef) {
+                    errors.push("SUPABASE_SERVICE_ROLE_KEY JWT payload is missing a valid 'ref' claim.");
+                } else {
+                    if (srRef === FORBIDDEN_PROD_SUPABASE_REF) {
+                        errors.push(
+                            `Forbidden production Supabase project reference '${FORBIDDEN_PROD_SUPABASE_REF}' detected in SUPABASE_SERVICE_ROLE_KEY for DEVELOP build.`
+                        );
+                    }
+                    if (urlRef && srRef !== urlRef) {
+                        errors.push(
+                            `SUPABASE_SERVICE_ROLE_KEY JWT 'ref' claim (${srRef}) does not match NEXT_PUBLIC_SUPABASE_URL project reference (${urlRef}).`
+                        );
+                    }
                 }
             }
         }
