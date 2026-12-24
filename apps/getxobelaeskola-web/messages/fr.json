@@ -2322,5 +2322,12 @@
         "bio3": "Il est aussi notre chef cuisinier lors des événements du club, en collaboration avec La Forja Berria, célèbre pour sa tortilla de Barakaldo. Sa gentillesse et son dévouement incarnent l'esprit de Getxo Bela Eskola, sur l'eau comme autour de la table."
       }
     }
+  },
+  "regatas_hero": {
+    "eyebrow": "GETXO BELA ESKOLA",
+    "title": "RÉGATES",
+    "subtitle_line": "La compétition comme apprentissage et plaisir",
+    "subtitle_body": "La compétition comme apprentissage et plaisir, pas comme une obligation. Nous participons aux régates locales pour améliorer la technique et la confiance avec une approche humaine. Nous ne cherchons pas des championnes, mais à grandir en naviguant et à vivre la mer intensément.",
+    "cta": "Découvrez notre philosophie de régate"
   }
 }

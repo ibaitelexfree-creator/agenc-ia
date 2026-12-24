@@ -2701,5 +2701,12 @@
         "bio3": "He is also our head chef at school events and gatherings, collaborating with La Forja Berria—famous for its Spanish tortilla from Barakaldo. His warmth, generosity, and dedication are part of the spirit of Getxo Bela Eskola, where club life is built both on the water and around the table with friends."
       }
     }
+  },
+  "regatas_hero": {
+    "eyebrow": "GETXO BELA ESKOLA",
+    "title": "REGATTAS",
+    "subtitle_line": "Competition as learning and enjoyment",
+    "subtitle_body": "Competition as learning and enjoyment, not an obligation. We take part in local regattas to improve technique and confidence from a human approach. We are not looking for champions, but to grow sailing and experience the sea intensely.",
+    "cta": "Discover our racing philosophy"
   }
 }

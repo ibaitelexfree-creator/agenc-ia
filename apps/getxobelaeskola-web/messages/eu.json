@@ -2753,5 +2753,12 @@
         "bio3": "Gainera, gure sukaldari nagusia da ekitaldi eta topaketetan, Barakaldoko tortilla ospetsuagatik ezaguna den La Forja Berria jatetxearekin elkarlanean. Bere gertutasuna, eskuzabaltasuna eta dedikazioa Getxo Bela Eskolaren arimaren parte dira."
       }
     }
+  },
+  "regatas_hero": {
+    "eyebrow": "GETXO BELA ESKOLA",
+    "title": "ESTROPADAK",
+    "subtitle_line": "Lehiaketa ikaskuntza eta gozamen gisa",
+    "subtitle_body": "Lehiaketa ikaskuntza eta gozamen gisa, ez betebehar gisa. Tokiko estropadetan parte hartzen dugu teknika eta konfiantza hobetzeko, ikuspegi gizatiar batetik. Ez dugu txapeldunik bilatzen, nabigatzen haztea eta itsasoa biziki bizitzea baizik.",
+    "cta": "Ezagutu gure estropada filosofia"
   }
 }

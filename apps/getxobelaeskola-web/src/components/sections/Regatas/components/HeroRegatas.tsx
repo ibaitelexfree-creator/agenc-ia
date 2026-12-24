@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView, Variants } from "framer-motion";
 import styles from "../Regatas.module.css";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronRight, Sparkles } from "lucide-react";
 import RegatasModal from "./RegatasModal";
 
@@ -33,9 +33,44 @@ export default function HeroRegatas() {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: false });
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const t = useTranslations('equipos_entrenamiento.hero');
+  const t = useTranslations('regatas_hero');
+  const locale = useLocale();
 
-  const TITLE_WORD = "REGATAS";
+  const FALLBACK: Record<string, Record<string, string>> = {
+    es: {
+      eyebrow: 'GETXO BELA ESKOLA',
+      title: 'REGATAS',
+      subtitle_line: 'La competición como aprendizaje y disfrute',
+      subtitle_body: 'La competición como aprendizaje y disfrute, no obligación. Participamos en regatas locales para mejorar técnica y confianza desde un enfoque humano. No buscamos campeonas, sino crecer navegando y vivir la mar intensamente.',
+      cta: 'Conoce nuestra filosofía de regata',
+    },
+    en: {
+      eyebrow: 'GETXO BELA ESKOLA',
+      title: 'REGATTAS',
+      subtitle_line: 'Competition as learning and enjoyment',
+      subtitle_body: 'Competition as learning and enjoyment, not an obligation. We take part in local regattas to improve technique and confidence from a human approach. We are not looking for champions, but to grow sailing and experience the sea intensely.',
+      cta: 'Discover our racing philosophy',
+    },
+    eu: {
+      eyebrow: 'GETXO BELA ESKOLA',
+      title: 'ESTROPADAK',
+      subtitle_line: 'Lehiaketa ikaskuntza eta gozamen gisa',
+      subtitle_body: 'Lehiaketa ikaskuntza eta gozamen gisa, ez betebehar gisa. Tokiko estropadetan parte hartzen dugu teknika eta konfiantza hobetzeko, ikuspegi gizatiar batetik. Ez dugu txapeldunik bilatzen, nabigatzen haztea eta itsasoa biziki bizitzea baizik.',
+      cta: 'Ezagutu gure estropada filosofia',
+    },
+    fr: {
+      eyebrow: 'GETXO BELA ESKOLA',
+      title: 'RÉGATES',
+      subtitle_line: 'La compétition comme apprentissage et plaisir',
+      subtitle_body: 'La compétition comme apprentissage et plaisir, pas comme une obligation. Nous participons aux régates locales pour améliorer la technique et la confiance avec une approche humaine. Nous ne cherchons pas des championnes, mais à grandir en naviguant et à vivre la mer intensément.',
+      cta: 'Découvrez notre philosophie de régate',
+    },
+  };
+
+  const getText = (key: string) =>
+    t.has(key) ? t(key) : (FALLBACK[locale]?.[key] ?? FALLBACK.es[key]);
+
+  const TITLE_WORD = getText('title');
 
   return (
     <>
@@ -50,7 +85,7 @@ export default function HeroRegatas() {
           }
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          GETXO BELA ESKOLA
+          {getText('eyebrow')}
         </motion.span>
 
         {/* Título — letras individuales con perspectiva 3D */}
@@ -103,23 +138,23 @@ export default function HeroRegatas() {
           animate={isInView ? "visible" : "hidden"}
         >
           <p className={styles['hero-eq__subtitle-line']}>
-            La competición como aprendizaje y disfrute
+            {getText('subtitle_line')}
           </p>
 
           <p className={styles['hero-eq__subtitle-body']}>
-            La competición como aprendizaje y disfrute, no obligación. Participamos en regatas locales para mejorar técnica y confianza desde un enfoque humano. No buscamos campeonas, sino crecer navegando y vivir la mar intensamente.
+            {getText('subtitle_body')}
           </p>
 
           {/* Botón interactivo para desplegar texto largo en modal emergente con blur */}
-          <div className="mt-8 flex justify-center">
+          <div className={`mt-3 sm:mt-5 flex justify-center ${styles['hero-eq__cta-wrap']}`}>
             <motion.button
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#E63900] to-[#ff5722] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-lg shadow-[#E63900]/25 hover:shadow-[#E63900]/40 transition-all duration-300"
+              className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#E63900] to-[#ff5722] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-lg shadow-[#E63900]/25 hover:shadow-[#E63900]/40 transition-all duration-300 ${styles['hero-eq__cta-btn']}`}
             >
               <Sparkles className="w-4 h-4 text-white/90" />
-              <span>Conoce nuestra filosofía de regata</span>
+              <span>{getText('cta')}</span>
               <ChevronRight className="w-4 h-4" />
             </motion.button>
           </div>
