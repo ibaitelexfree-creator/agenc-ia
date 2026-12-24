@@ -318,37 +318,6 @@ export default function FacilitiesBlobGallery({ items }: FacilitiesBlobGalleryPr
   return (
     <div className="facility-gallery-root relative w-full py-6 md:py-14">
       <style jsx>{`
-        @media (min-width: 1024px), (orientation: landscape) {
-          :global(.facility-grid) {
-            grid-template-columns: 1fr !important;
-            gap: 3.5rem !important;
-          }
-          :global(.facility-card) {
-            align-items: center !important;
-            justify-content: space-between !important;
-            gap: 2.5rem !important;
-            width: 100%;
-          }
-          :global(.facility-card--even) {
-            flex-direction: row-reverse !important;
-          }
-          :global(.facility-card--odd) {
-            flex-direction: row !important;
-          }
-          :global(.facility-blob-col) {
-            flex: 1 1 0% !important;
-            min-width: 0 !important;
-          }
-          :global(.facility-text) {
-            margin-top: 0 !important;
-            max-width: none !important;
-            flex: 1 1 0% !important;
-            min-width: 0 !important;
-            text-align: left !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
-          }
-        }
         @media (orientation: landscape) and (max-width: 1023px) {
           :global(.facility-gallery-root) {
             padding-top: 0 !important;
@@ -360,15 +329,29 @@ export default function FacilitiesBlobGallery({ items }: FacilitiesBlobGalleryPr
             padding-right: 3.5rem !important;
           }
           :global(.facility-grid) {
+            grid-template-columns: 1fr !important;
             gap: 0 !important;
           }
           :global(.facility-card) {
+            align-items: center !important;
+            justify-content: space-between !important;
             gap: 1.25rem !important;
+            width: 100%;
             min-height: 100dvh !important;
             padding-top: 4.5rem !important;
             padding-bottom: 1rem !important;
             box-sizing: border-box !important;
             scroll-snap-align: start !important;
+          }
+          :global(.facility-card--even) {
+            flex-direction: row-reverse !important;
+          }
+          :global(.facility-card--odd) {
+            flex-direction: row !important;
+          }
+          :global(.facility-blob-col) {
+            flex: 1 1 0% !important;
+            min-width: 0 !important;
           }
           :global(.facility-blob) {
             width: min(30vw, 42vh, 185px) !important;
@@ -379,6 +362,15 @@ export default function FacilitiesBlobGallery({ items }: FacilitiesBlobGalleryPr
             margin-top: 0.5rem !important;
             font-size: 0.65rem !important;
             padding: 0.25rem 0.75rem !important;
+          }
+          :global(.facility-text) {
+            margin-top: 0 !important;
+            max-width: none !important;
+            flex: 1 1 0% !important;
+            min-width: 0 !important;
+            text-align: left !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
           }
           :global(.facility-text h3) {
             font-size: clamp(1.25rem, 3vw, 1.75rem) !important;
