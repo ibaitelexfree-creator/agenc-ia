@@ -56,20 +56,28 @@ export default function HeroEquipos() {
 
         {/* Título — letras individuales con perspectiva 3D */}
         <div className={styles['hero-eq__title-wrapper']} style={{ perspective: "600px" }}>
-          <h1 className={styles['hero-eq__title']} style={{ fontSize: 'clamp(2.5rem, 6.5vw, 5.5rem)' }}>
-            {TITLE_WORD.split("").map((char, i) => (
-              <motion.span
-                key={char + i}
-                className={styles['hero-eq__letter']}
-                custom={i}
-                variants={letterVariants}
-                initial="hidden"
-                animate={isInView ? "visible" : "hidden"}
-                aria-hidden="true"
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
+          <h1 className={styles['hero-eq__title']}>
+            {TITLE_WORD.split(" ").map((word, wIdx, words) => {
+              const charOffset = words.slice(0, wIdx).join(" ").length + (wIdx > 0 ? 1 : 0);
+              return (
+                <span key={word + wIdx} className="inline-block whitespace-nowrap">
+                  {word.split("").map((char, cIdx) => (
+                    <motion.span
+                      key={char + (charOffset + cIdx)}
+                      className={styles['hero-eq__letter']}
+                      custom={charOffset + cIdx}
+                      variants={letterVariants}
+                      initial="hidden"
+                      animate={isInView ? "visible" : "hidden"}
+                      aria-hidden="true"
+                    >
+                      {char}
+                    </motion.span>
+                  ))}
+                  {wIdx < words.length - 1 ? "\u00A0" : ""}
+                </span>
+              );
+            })}
             <span className="sr-only">{TITLE_WORD}</span>
           </h1>
         </div>
@@ -112,16 +120,16 @@ export default function HeroEquipos() {
           </p>
 
           {/* Botón Popup para ver la información completa / dossier */}
-          <div className="mt-8 flex justify-center">
+          <div className="mt-5 sm:mt-8 flex justify-center">
             <motion.button
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setIsFlyerOpen(true)}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-[#0f4080] to-[#1a5eb0] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-lg shadow-[#0f4080]/25 hover:shadow-[#0f4080]/40 transition-all duration-300"
+              className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#0f4080] to-[#1a5eb0] text-white text-[10px] sm:text-sm font-semibold tracking-wider uppercase shadow-lg shadow-[#0f4080]/25 hover:shadow-[#0f4080]/40 transition-all duration-300"
             >
-              <FileText className="w-4 h-4 text-white/90" />
+              <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-white/90" />
               <span>Ver Dossier Completo (Horarios, Precios y Condiciones)</span>
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             </motion.button>
           </div>
         </motion.div>

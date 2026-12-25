@@ -73,9 +73,9 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  justify-content: center;
-  min-height: 85vh;
-  padding: var(--space-xl) var(--space-md);
+  justify-content: flex-start;
+  min-height: 75vh;
+  padding: clamp(7.25rem, 8vh, 7.5rem) var(--space-md) var(--space-xl);
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
@@ -87,7 +87,7 @@
   font-size: var(--text-label);
   color: var(--color-bio);
   text-transform: uppercase;
-  margin-top: clamp(2rem, 15vh, 6rem);
+  margin-top: 0;
   margin-bottom: var(--space-md);
 }
 
@@ -98,7 +98,7 @@
 
 .hero-eq__title {
   font-family: var(--font-display);
-  font-size: var(--text-titan);
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
   font-weight: 800;
   line-height: 0.88;
   color: var(--color-buoy);
@@ -165,13 +165,13 @@
 @media (max-width: 767px), (orientation: landscape) and (max-height: 600px) {
   .hero-equipos {
     min-height: auto;
-    padding: clamp(1.5rem, 5vh, 3rem) var(--space-sm);
+    padding: 6.5rem var(--space-sm) 1.5rem;
     justify-content: center;
   }
 
   .hero-eq__eyebrow {
-    margin-top: clamp(2rem, 15vh, 6rem);
-    margin-bottom: clamp(0.25rem, 1vh, 0.5rem);
+    margin-top: 0;
+    margin-bottom: 0.25rem;
     font-size: clamp(0.65rem, 2vh, 0.8rem);
   }
 
@@ -180,7 +180,7 @@
   }
 
   .hero-eq__title {
-    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-size: clamp(1.5rem, 6.5vw, 2.75rem);
     line-height: 0.95;
   }
 
@@ -216,12 +216,12 @@
   .hero-equipos {
     min-height: 100dvh;
     justify-content: center;
-    padding-top: clamp(2.5rem, 15vh, 5.5rem);
-    padding-bottom: clamp(2rem, 8vh, 3.5rem);
+    padding-top: 6.5rem;
+    padding-bottom: 2rem;
   }
 
   .hero-eq__eyebrow {
-    margin-top: clamp(2rem, 15vh, 6rem);
+    margin-top: 0;
   }
 }
 
