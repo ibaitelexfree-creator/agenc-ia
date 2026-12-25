@@ -1,4 +1,6 @@
 import { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
 import CelebraTuDia from '@/components/sections/CelebraTuDia';
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
@@ -31,10 +33,19 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     };
 }
 
-export default function CumpleanosPage() {
+export default async function CumpleanosPage({ params: { locale } }: { params: { locale: string } }) {
+    const messages = await getMessages();
+    const msgRecord = messages as Record<string, unknown>;
+    const pageMessages = {
+        celebra_dia: msgRecord.celebra_dia,
+        guarda_material: msgRecord.guarda_material,
+    };
+
     return (
-        <main className="birthday-page-wrapper min-h-[100dvh] w-full bg-[#FAFAFA] text-[#0D2B45] selection:bg-[#EF6351] selection:text-white">
-            <CelebraTuDia />
-        </main>
+        <NextIntlClientProvider messages={pageMessages} locale={locale} timeZone="Europe/Madrid">
+            <main className="birthday-page-wrapper min-h-[100dvh] w-full bg-[#FAFAFA] text-[#0D2B45] selection:bg-[#EF6351] selection:text-white">
+                <CelebraTuDia />
+            </main>
+        </NextIntlClientProvider>
     );
 }
