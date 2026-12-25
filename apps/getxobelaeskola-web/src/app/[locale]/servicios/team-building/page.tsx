@@ -1,4 +1,7 @@
 import { Metadata } from 'next';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import { pickMessages } from '@/i18n/messages';
 import TeamBuilding from '@/components/sections/TeamBuilding';
 
 interface PageProps {
@@ -37,10 +40,15 @@ export async function generateMetadata({ params: { locale } }: PageProps): Promi
     };
 }
 
-export default function TeamBuildingPage() {
+export default async function TeamBuildingPage({ params: { locale } }: PageProps) {
+    const messages = await getMessages();
+    const pageMessages = pickMessages(messages, ['team_building']);
+
     return (
-        <main className="min-h-[100dvh] w-full pt-20 md:pt-28 bg-white selection:bg-[#005F8A] selection:text-white">
-            <TeamBuilding />
-        </main>
+        <NextIntlClientProvider messages={pageMessages} locale={locale} timeZone="Europe/Madrid">
+            <main className="min-h-[100dvh] w-full pt-20 md:pt-28 bg-white selection:bg-[#005F8A] selection:text-white">
+                <TeamBuilding />
+            </main>
+        </NextIntlClientProvider>
     );
 }
