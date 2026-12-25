@@ -1,0 +1,2 @@
+type,id,name,price,currency,status,notes
+NOT_VERIFIED,N/A,Supabase DEVELOP access blocked in sandbox,N/A,N/A,BLOCKED,wdxdxwwnvaekpttvchpy unreachable from sandbox

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
+import { sanitizeReturnTo } from '@/lib/security/url-validator';
 import { Suspense } from 'react';
 
 import { Anchor } from 'lucide-react';
@@ -12,7 +13,10 @@ import { Anchor } from 'lucide-react';
 function RegisterPageContent({ locale }: { locale: string }) {
     const t = useTranslations('auth');
     const searchParams = useSearchParams();
-    const returnTo = searchParams.get('returnTo');
+    const returnTo = sanitizeReturnTo(
+        searchParams.get('returnTo'),
+        typeof window !== 'undefined' ? window.location.origin : undefined
+    );
 
     return (
         <main className="min-h-screen bg-[#0D2137] text-white flex flex-col md:grid md:grid-cols-2 relative">

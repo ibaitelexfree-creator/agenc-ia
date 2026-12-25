@@ -12,21 +12,26 @@ export async function checkAuth(): Promise<{
     supabase: any;
     error: any;
 }> {
-    const supabase = createClient();
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    try {
+        const supabase = createClient();
+        const { data: { user }, error: authError } = await supabase.auth.getUser();
 
-    if (authError || !user) {
-        return { user: null, profile: null, supabaseAdmin: null, supabase, error: authError || { message: 'No session', status: 401 } };
+        if (authError || !user) {
+            return { user: null, profile: null, supabaseAdmin: null, supabase, error: authError || { message: 'No session', status: 401 } };
+        }
+
+        const supabaseAdmin = createAdminClient();
+        const { data: profile, error: profileError } = await supabaseAdmin
+            .from('profiles')
+            .select('*')
+            .eq('id', user.id)
+            .single();
+
+        return { user, profile: profile as any, supabaseAdmin, supabase, error: profileError || null };
+    } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Authentication configuration error';
+        return { user: null, profile: null, supabaseAdmin: null, supabase: null, error: { message, status: 500 } };
     }
-
-    const supabaseAdmin = createAdminClient();
-    const { data: profile, error: profileError } = await supabaseAdmin
-        .from('profiles')
-        .select('*')
-        .eq('id', user.id)
-        .single();
-
-    return { user, profile: profile as any, supabaseAdmin, supabase, error: profileError || null };
 }
 
 

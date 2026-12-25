@@ -8,7 +8,11 @@ services:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/prometheus
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     command:
       - '--config.file=/etc/prometheus/prometheus.yml'
       - '--storage.tsdb.path=/prometheus'
@@ -21,16 +25,24 @@ services:
       - ./monitoring/grafana-dashboards:/etc/grafana/provisioning/dashboards
       - ./monitoring/grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml
     ports:
-      - "3001:3000"
+      - "127.0.0.1:3001:3000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD:?GF_SECURITY_ADMIN_PASSWORD must be set}
       - GF_USERS_ALLOW_SIGN_UP=false
     restart: unless-stopped
 
   node-exporter:
     image: prom/node-exporter:latest
     ports:
-      - "9100:9100"
+      - "127.0.0.1:9100:9100"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     restart: unless-stopped
 
 volumes:

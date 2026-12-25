@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2026 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05B - ROOT CAUSE ANALYSIS) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Chain of causes \(evidence-based\)) Tj T*
+(1. Original failure ECONNREFUSED 127.0.0.1:5432: DATABASE_URL missing in /opt/getxo-sailin) Tj T*
+(g/.env, so pg defaulted to localhost \(Phase 04\).) Tj T*
+(2. Intended DB is Supabase Cloud project xbledhifomblirxurtyv: authentication verified in ) Tj T*
+(this run.) Tj T*
+(3. Even with a correct DATABASE_URL the script would fail: relation "public.api_cache" doe) Tj T*
+(s not exist \(matches the earlier 42P01 report\), and weather_history does not exist either.) Tj T*
+(4. Why weather_history is missing: migration 20260218203000_weather_history.sql was never ) Tj T*
+(applied to the remote project \(absent from schema_migrations; repo has it\). Classification) Tj T*
+(: MIGRATION NOT APPLIED.) Tj T*
+(5. Why api_cache is missing: no repository migration creates it and no remote object exist) Tj T*
+(s. Classification: NEVER DEFINED in the repo / created only in some other \(possibly older ) Tj T*
+(or different\) environment. Origin unverified.) Tj T*
+(6. Not the cause: wrong schema \(searched all schemas\), renamed tables \(none by name; weath) Tj T*
+(er_logs exists but is unverified as equivalent\), wrong database \(identity confirmed\), Jule) Tj T*
+(s cleanup \(no dependency\).) Tj T*
+() Tj T*
+(## Earlier 28P01) Tj T*
+(Same script parameters as the successful run; most probable cause is a different password ) Tj T*
+(entered at that prompt. Unproven.) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Root cause of ECONNREFUSED: PASS \(proven\). Root cause of missing tables: PASS for weather_) Tj T*
+(history \(migration not applied\); WARNING for api_cache \(origin unknown\).) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2387
+%%EOF

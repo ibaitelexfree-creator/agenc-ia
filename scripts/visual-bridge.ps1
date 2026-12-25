@@ -75,8 +75,11 @@ if ($null -ne $TunnelUrl) {
     $JsonData | Out-File -FilePath $UrlFile -Encoding ASCII
 
     # 4. Notificar por Telegram
-    $BotToken = "8182239815:AAFHtrRnwN3oHnah0zo-SbzAZzmeaAtU9tI"
-    $ChatId = "1567383226"
+    $BotToken = $env:TELEGRAM_BOT_TOKEN
+    $ChatId = $env:TELEGRAM_CHAT_ID
+    if (-not $BotToken -or -not $ChatId) {
+        throw "Missing required environment variables: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID"
+    }
     $Msg = "Visual Bridge (Cloudflare)`n`nURL: $TunnelUrl`nAcceso: Directo (sin password)"
 
     try {

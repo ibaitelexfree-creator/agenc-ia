@@ -348,13 +348,28 @@ export default async function CourseDetailPage({
             nombre_eu: 'Iniciación',
             descripcion_es: 'Windsurf: Iniciación y perfeccionamiento. Aprendizaje progresivo para quien empieza desde cero o quiere avanzar en técnica.',
             descripcion_eu: 'Windsurf: Iniciación y perfeccionamiento. Aprendizaje progresivo para quien empieza desde cero o quiere avanzar en técnica.',
-            precio: 45,
+            precio: 150,
             duracion_h: 2.5,
             nivel: 'iniciacion',
             imagen_url: '/images/experiences/windsurf-iniciacion.jpg',
             detalles: {
                 es: ['Windsurf: Iniciación y perfeccionamiento', 'Duración: 2,5h', 'Tabla, vela, neopreno y chaleco incluidos'],
                 eu: ['Windsurf: Iniciación y perfeccionamiento', 'Iraupena: 2,5h', 'Ohola, bela, neoprenoa eta salbagailua barne']
+            }
+        },
+        'bautismo-windsurf': {
+            id: 'c-bautismo-windsurf',
+            nombre_es: 'Bautismo de windsurf',
+            nombre_eu: 'Windsurf bataioa',
+            descripcion_es: 'Bautismo de windsurf. Actividad de iniciación de un solo día.',
+            descripcion_eu: 'Windsurf bataioa. Egun bakarreko hastapen jarduera.',
+            precio: 45,
+            duracion_h: 2.5,
+            nivel: 'iniciacion',
+            imagen_url: '/images/experiences/windsurf-iniciacion.jpg',
+            detalles: {
+                es: ['Actividad de iniciación de un solo día', 'Duración: 2,5h', 'Tabla, vela, neopreno y chaleco incluidos'],
+                eu: ['Egun bakarreko hastapen jarduera', 'Iraupena: 2,5h', 'Ohola, bela, neoprenoa eta salbagailua barne']
             }
         },
         'mantenimiento-embarcaciones': {

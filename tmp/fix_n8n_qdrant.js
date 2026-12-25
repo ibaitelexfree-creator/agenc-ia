@@ -3,7 +3,10 @@ import fs from 'fs';
 const filePath = 'c:/Users/User/Desktop/getxobelaeskola/orchestration/n8n-workflows/Pipeline_5_Agentes.json';
 const workflow = JSON.parse(fs.readFileSync(filePath, 'utf8'));
 
-const QDRANT_API_KEY = 'maestro_seguro_qdrant_2026';
+const QDRANT_API_KEY = process.env.QDRANT_API_KEY;
+if (!QDRANT_API_KEY) {
+    throw new Error('Missing required environment variable: QDRANT_API_KEY');
+}
 
 // Update nodes in the main object
 workflow.nodes.forEach(node => {

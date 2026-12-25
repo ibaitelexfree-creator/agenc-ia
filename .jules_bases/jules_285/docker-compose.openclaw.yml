@@ -32,7 +32,7 @@ services:
       - C:/Users/User/.openclaw:/root/.openclaw
       - .:/workspace
     environment:
-      - OPENCLAW_TELEGRAM_TOKEN=8375089119:AAFC4svZTAYtIRG13rwlgLOdpZjfVLMXt5U
+      - OPENCLAW_TELEGRAM_TOKEN=${OPENCLAW_TELEGRAM_TOKEN:?OPENCLAW_TELEGRAM_TOKEN is required}
       - OPENCLAW_WORKSPACE=/workspace
       - OPENCLAW_WORKSPACE=/workspace
     command: [ "openclaw", "gateway", "run", "--bind", "lan", "--auth", "token", "--token", "clawdebot-fixed", "--allow-unconfigured", "--verbose" ]

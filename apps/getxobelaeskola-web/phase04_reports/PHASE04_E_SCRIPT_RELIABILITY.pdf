@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 852 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 04 ? WORKSTREAM E: SCRIPT RELIABILITY REVIEW) Tj T*
+() Tj T*
+(## Read-Only Code Review \(`/opt/getxo-sailing/scripts/sync-environmental-data.js`\)) Tj T*
+(- **Error Handling:** Top-level `try/catch/finally` ensures `client.end\(\)` is called, prev) Tj T*
+(enting hung connections.) Tj T*
+(- **Connection Timeout & Retry:** No `connectionTimeoutMillis` configured on `pg.Client`, ) Tj T*
+(and no retry logic on transient network/API errors.) Tj T*
+(- **Concurrency:** No lockfile \(`flock`\), though external HTTP fetches \(`fetch`\) are fast ) Tj T*
+(enough that 5-minute overlaps are unlikely unless a network call hangs.) Tj T*
+(- **Recommendations \(for future authorized update\):** Add `connectionTimeoutMillis: 10000`) Tj T*
+( to `pg.Client` and wrap `cron` with `flock -n /tmp/getxo-env-sync.lock`.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1212
+%%EOF

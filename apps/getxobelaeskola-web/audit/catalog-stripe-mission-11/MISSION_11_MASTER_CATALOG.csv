@@ -1,0 +1,9 @@
+catalog_key,category,name_original,price_amount_cents,currency,billing_type,stripe_product_id,stripe_price_id,image_primary,source_file,status
+MEMBERSHIP-SOCIO,membresia,Socio Getxo Bela Eskola,2000,EUR,recurring,prod_TyXb9W8QGiDJPw,,null,src/app/api/membership/subscribe/route.ts,completo
+RENTAL-J80-PATRON,alquiler,Alquiler J-80 con patron,25000,EUR,por_sesion,,,null,src/lib/rentalPricing.ts,completo
+RENTAL-J80-SIN-PATRON,alquiler,Alquiler J-80 sin patron,18000,EUR,por_sesion,,,null,src/lib/rentalPricing.ts,completo
+RENTAL-OMEGA-PATRON,alquiler,Alquiler Omega/Raquero con patron,20000,EUR,por_sesion,,,null,src/lib/rentalPricing.ts,completo
+RENTAL-OMEGA-SIN-PATRON,alquiler,Alquiler Omega/Raquero sin patron,14000,EUR,por_sesion,,,null,src/lib/rentalPricing.ts,completo
+PRODUCT-SUDADERA-REGATA,material,01. Sudadera Regata Oficial,4900,EUR,unico,,,/images/sudadera-regata-j80.jpg,src/app/[locale]/tienda/page.tsx,no_comercializable_sin_checkout
+PRODUCT-GORRA-PRO,material,02. Gorra Getxo Bela Pro,1800,EUR,unico,,,null,src/app/[locale]/tienda/page.tsx,incompleto_sin_imagen
+BONO-BAUTISMO-VELA-2H,bono,03. Bono Bautismo de Vela (2h),6500,EUR,unico,,,null,src/app/[locale]/tienda/page.tsx,no_comercializable_sin_checkout

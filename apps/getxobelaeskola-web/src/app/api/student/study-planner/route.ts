@@ -78,12 +78,15 @@ export async function POST(request: Request) {
 
         if (authError || !user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
+        const allowedFields = ['title', 'description', 'date', 'start_time', 'end_time', 'duration_minutes', 'completed', 'topic', 'module_id', 'notes'];
+        const insertPayload: Record<string, unknown> = { user_id: user.id };
+        for (const key of allowedFields) {
+            if (json[key] !== undefined) insertPayload[key] = json[key];
+        }
+
         const { data, error } = await supabase
             .from('study_plans')
-            .insert({
-                user_id: user.id,
-                ...json
-            })
+            .insert(insertPayload)
             .select()
             .single();
 
@@ -114,8 +117,14 @@ export async function PUT(request: Request) {
         }
 
         // Handle Session Update
-        const { id, ...updates } = json;
+        const { id } = json;
         if (!id) return NextResponse.json({ error: 'Missing ID' }, { status: 400 });
+
+        const allowedFields = ['title', 'description', 'date', 'start_time', 'end_time', 'duration_minutes', 'completed', 'topic', 'module_id', 'notes'];
+        const updates: Record<string, unknown> = {};
+        for (const key of allowedFields) {
+            if (json[key] !== undefined) updates[key] = json[key];
+        }
 
         const { data, error } = await supabase
             .from('study_plans')

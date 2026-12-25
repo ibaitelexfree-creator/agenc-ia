@@ -1,0 +1,80 @@
+name: Linux CI Recovered
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-linux:
+    name: Linux CI (Typecheck, Lint, Vitest, Build, Playwright & A11y)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: 'true'
+      NODE_ENV: test
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key-for-ci-only
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install clean Linux dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium and OS dependencies
+        working-directory: apps/getxobelaeskola-web
+        run: npx playwright install --with-deps chromium
+
+      - name: Run secret scanner
+        run: node scripts/secret-scan.mjs
+
+      - name: Run TypeScript typecheck
+        working-directory: apps/getxobelaeskola-web
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: npx tsc --noEmit
+
+      - name: Run ESLint
+        working-directory: apps/getxobelaeskola-web
+        run: npm run lint
+
+      - name: Run Vitest unit & integration tests
+        working-directory: apps/getxobelaeskola-web
+        run: npm test
+
+      - name: Run production build
+        working-directory: apps/getxobelaeskola-web
+        env:
+          NODE_ENV: production
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: npm run build
+
+      - name: Execute Playwright E2E & Accessibility tests
+        working-directory: apps/getxobelaeskola-web
+        env:
+          NODE_ENV: production
+        run: npm run test:e2e
+
+      - name: Upload Playwright & Accessibility diagnostic artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: playwright-and-a11y-reports
+          path: |
+            apps/getxobelaeskola-web/playwright-report/
+            apps/getxobelaeskola-web/test-results/
+          retention-days: 14

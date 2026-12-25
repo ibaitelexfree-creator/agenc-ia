@@ -105,7 +105,7 @@ export default function JornadaTimeline({ sectionRef }: JornadaTimelineProps) {
                 alignItems: 'center',
                 paddingLeft: '10vw',
                 transform: 'translateX(var(--scroll-translate))',
-                // @ts-ignore
+                // @ts-expect-error CSS custom property with MotionValue
                 '--scroll-translate': x
               }}
             >

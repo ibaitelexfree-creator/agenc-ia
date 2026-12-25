@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2096 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05B - GATE RESULT) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Decision: CONDITIONAL PASS for the audit \(complete, evidence obtained\) / FAIL for readi) Tj T*
+(ness to connect the cron.) Tj T*
+() Tj T*
+(Technical verdict: it is NOT safe to add DATABASE_URL to /opt/getxo-sailing/.env yet. The ) Tj T*
+(cron would swap ECONNREFUSED for 42P01 on every run, and the first query would fail \(a fai) Tj T*
+(led INSERT in the script does not corrupt data, but sync stays broken and logs keep growin) Tj T*
+(g\).) Tj T*
+() Tj T*
+(| Check | Verdict |) Tj T*
+(|---|---|) Tj T*
+(| Authentication / DB identity | PASS |) Tj T*
+(| api_cache exists | FAIL |) Tj T*
+(| weather_history exists | FAIL |) Tj T*
+(| Columns/constraints/indexes | NOT VERIFIED \(no tables\) |) Tj T*
+(| Privileges / RLS | NOT VERIFIED \(role bypasses RLS\) |) Tj T*
+(| Duplicate protection | WARNING \(design\) |) Tj T*
+(| TLS certificate validation | WARNING \(rejectUnauthorized:false, not validated\) |) Tj T*
+(| Changes to VPS/DB | NONE |) Tj T*
+() Tj T*
+(## Blockers for Phase 05C) Tj T*
+(1. Tables api_cache and weather_history must exist remotely. This needs an explicit, separ) Tj T*
+(ately authorized DDL change to the production Supabase DB, with api_cache structure approv) Tj T*
+(ed by the owner \(columns key text unique/PK, data jsonb, updated_at timestamptz inferred f) Tj T*
+(rom the script\).) Tj T*
+(2. Decide whether weather_logs / processed_weather_alerts are related and should be used i) Tj T*
+(nstead \(requires inspecting their columns, not done here\).) Tj T*
+(3. Decide on TLS: validate with Supabase CA instead of rejectUnauthorized:false \(script ch) Tj T*
+(ange, separate authorization\).) Tj T*
+(4. Add a unique/dedup rule for weather_history only if the owner defines one.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2457
+%%EOF

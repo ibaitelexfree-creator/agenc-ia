@@ -1,0 +1,94 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 4122 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.2 - COMPATIBILITY WITH CRON AND APPLICATION) Tj T*
+(Timestamp: 2026-12-20 22:00 +07) Tj T*
+(Mode: documentation/code review only. NO SQL executed, NO database connection made in this) Tj T*
+( phase.) Tj T*
+(Evidence base: Phase 05B/05C.1 live results, repo migration 20260218203000, src/app/api/we) Tj T*
+(ather/route.ts, src/app/api/tools/wind/route.ts, sync-environmental-data.js.) Tj T*
+() Tj T*
+(## weather_history vs original migration 20260218203000) Tj T*
+(Identical: id uuid PK default gen_random_uuid\(\); timestamp timestamptz NOT NULL default no) Tj T*
+(w\(\); station text; wind_speed, wind_gust, wind_direction, temperature, pressure, tide_heig) Tj T*
+(ht, visibility double precision; condition text; created_at timestamptz default now\(\); ind) Tj T*
+(ex idx_weather_history_timestamp \(timestamp DESC\).) Tj T*
+(Differences \(intentional\): \(a\) the public SELECT policy is omitted; \(b\) privileges revoked) Tj T*
+( from anon/authenticated; \(c\) "timestamp" quoted \(cosmetic\); \(d\) IF NOT EXISTS and guards ) Tj T*
+(added. FLOAT = double precision, so types are the same.) Tj T*
+() Tj T*
+(## Cron operations \(sync-environmental-data.js\)) Tj T*
+(| Operation | Needs | Result |) Tj T*
+(|---|---|---|) Tj T*
+(| INSERT INTO api_cache \(key,data,updated_at\) ... ON CONFLICT \(key\) DO UPDATE SET data=$2,) Tj T*
+( updated_at=NOW\(\) | PK/unique on key; data accepts JS object/array | PASS: key is PK. pg s) Tj T*
+(erializes objects and arrays to JSON; jsonb accepts both. Note: a JS array passed to pg is) Tj T*
+( sent as a PostgreSQL ARRAY literal, not JSON, for the euskalmet_alerts value \(array of ob) Tj T*
+(jects\). RISK, see below. |) Tj T*
+(| SELECT updated_at FROM api_cache WHERE key='aemet_coastal_forecast' AND updated_at > NOW) Tj T*
+(\(\) - INTERVAL '1 hour' | key, updated_at | PASS \(only runs if AEMET_API_KEY is set; curren) Tj T*
+(tly absent from .env\) |) Tj T*
+(| INSERT INTO weather_history \(station, wind_speed, wind_gust, wind_direction, temperature) Tj T*
+(, timestamp\) VALUES \(...\) | those 6 columns | PASS |) Tj T*
+(| Role | postgres \(BYPASSRLS, owner\) | PASS |) Tj T*
+() Tj T*
+(### Risk found: array parameter to jsonb) Tj T*
+(node-postgres converts JavaScript arrays into PostgreSQL array literals \('{...}'\), not JSO) Tj T*
+(N. The script passes the Euskalmet alerts array \(and an empty array [] when no alerts\) as ) Tj T*
+(parameter $2 for a jsonb column. A jsonb column given '{}' \(empty PG array literal\) is par) Tj T*
+(sed as invalid JSON for jsonb input \("{}" is valid JSON object, empty\) but a non-empty arr) Tj T*
+(ay of objects serializes to a form like '{"{\\"level\\":...}"}' which is not valid jsonb. Ob) Tj T*
+(jects \(weather_current, sea_state, aemet\) are fine \(pg JSON-stringifies plain objects\). Co) Tj T*
+(nclusion: with data typed jsonb the euskalmet_alerts upsert is likely to fail when alerts ) Tj T*
+(are non-empty, and for an empty array it would store {} instead of []. Not testable here w) Tj T*
+(ithout writing. Mitigations \(choose one, needs your decision\): \(1\) type data as json/jsonb) Tj T*
+( and change the script to JSON.stringify the array \(script change, separate authorization\)) Tj T*
+(; \(2\) leave the script untouched and make data a column that accepts the pg array form, e.) Tj T*
+(g. type jsonb is NOT suitable; there is no safe untouched-script option. The other three k) Tj T*
+(eys work with jsonb. The web route treats missing alerts as [] and checks Array.isArray, s) Tj T*
+(o even when the alerts key fails to write, the app degrades gracefully. Severity: MEDIUM, ) Tj T*
+(functional, no data risk.) Tj T*
+(This is documented as an unresolved item; the original \(unknown\) api_cache definition migh) Tj T*
+(t have used json with the same issue, so it is not provable which type the original used.) Tj T*
+() Tj T*
+(## Application) Tj T*
+(| Consumer | Query | Result |) Tj T*
+(|---|---|---|) Tj T*
+(| /api/weather | admin client select key,data from api_cache where key in \(weather_current) Tj T*
+(, euskalmet_alerts, sea_state\) | PASS \(service_role\) |) Tj T*
+ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 710 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(| /api/weather?history=true | select * from weather_history order by timestamp desc limit ) Tj T*
+(48; uses wind_speed, wind_gust, wind_direction, temperature, tide_height, timestamp | PASS) Tj T*
+( |) Tj T*
+(| /api/tools/wind | writes to public.weather_logs \(IoT sensor\), NOT to the new tables | NO) Tj T*
+(T AFFECTED |) Tj T*
+(Only two source files touch api_cache/weather_history \(route.ts lines 24 and 65\). Writers:) Tj T*
+( cron only.) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Cron INSERT/UPSERT on weather_history and 3 of 4 api_cache keys: PASS. euskalmet_alerts ar) Tj T*
+(ray write: WARNING \(probable failure with jsonb; needs decision\). App compatibility: PASS.) Tj T*
+ET
+endstream endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000315 00000 n 
+0000004489 00000 n 
+0000004615 00000 n 
+trailer << /Size 8 /Root 1 0 R >>
+startxref
+5376
+%%EOF

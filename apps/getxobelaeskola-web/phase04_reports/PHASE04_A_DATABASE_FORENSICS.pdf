@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2043 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 04 ? WORKSTREAM A: DATABASE DEPENDENCY FORENSICS) Tj T*
+() Tj T*
+(## 1. Script Inspection \(`/opt/getxo-sailing/scripts/sync-environmental-data.js`\)) Tj T*
+(- **Connection:** Uses `pg.Client\({ connectionString: process.env.DATABASE_URL, ssl: isLoc) Tj T*
+(al ? false : { rejectUnauthorized: false } }\)` loaded via `require\('dotenv'\).config\(\)`.) Tj T*
+(- **Tables written:**) Tj T*
+(  - `api_cache` \(`key`, `data`, `updated_at`\) ? `INSERT ... ON CONFLICT \(key\) DO UPDATE` f) Tj T*
+(or keys `weather_current`, `euskalmet_alerts`, `aemet_coastal_forecast`, `sea_state`.) Tj T*
+(  - `weather_history` \(`station`, `wind_speed`, `wind_gust`, `wind_direction`, `temperatur) Tj T*
+(e`, `timestamp`\) ? `INSERT`.) Tj T*
+(- **Extensions/Transactions:** No PostGIS or special extensions required. No explicit tran) Tj T*
+(sactions or retry logic.) Tj T*
+() Tj T*
+(## 2. Configuration Inspection) Tj T*
+(- `/opt/getxo-sailing/.env` contains `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANO) Tj T*
+(N_KEY`, `IOT_API_KEY`, `INTERNAL_API_SECRET`, `EUSKALMET_PRIVATE_KEY`.) Tj T*
+(- **`DATABASE_URL` is MISSING from `/opt/getxo-sailing/.env` and `/opt/getxo-sailing/.env.) Tj T*
+(local`.**) Tj T*
+(- Because `process.env.DATABASE_URL` is `undefined`, `pg.Client` defaults to `localhost:54) Tj T*
+(32` \(`127.0.0.1:5432` and `::1:5432`\), causing `AggregateError [ECONNREFUSED]`.) Tj T*
+() Tj T*
+(## 3. PostgreSQL Services on VPS) Tj T*
+(| Candidate | Exists | Running | Database identified | Suitable |) Tj T*
+(|---|---|---|---|---|) Tj T*
+(| Local host PostgreSQL \(`127.0.0.1:5432`\) | No | No | No | No |) Tj T*
+(| `n8n-postgres` \(`postgres:15`\) | Yes | Yes | n8n internal | **NO \(Protected\)** |) Tj T*
+(| `postgres_evolution` \(`postgres:15-alpine`\) | Yes | Yes | Evolution API | **NO \(Protecte) Tj T*
+(d\)** |) Tj T*
+(| Remote Supabase PostgreSQL \(`NEXT_PUBLIC_SUPABASE_URL`\) | Yes | Yes | Getxo Bela Eskola ) Tj T*
+(DB \(`api_cache`, `weather_history`\) | **YES \(Intended DB\)** |) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2404
+%%EOF

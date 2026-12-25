@@ -284,6 +284,18 @@ export class StripeHandlers {
         const { bono_id, horas } = session.metadata || {};
         if (!bono_id) throw new Error('Missing bono_id in metadata');
 
+        const purchaseDesc = `Compra de bono: ${session.id}`;
+        const { data: existingMov } = await this.supabase
+            .from('movimientos_bono')
+            .select('id')
+            .eq('descripcion', purchaseDesc)
+            .maybeSingle();
+
+        if (existingMov) {
+            console.log(`♻️  Bono already granted for session ${session.id} (Skipping)`);
+            return;
+        }
+
         const horasTotales = parseFloat(horas || '0');
         const fechaExpiracion = new Date();
         fechaExpiracion.setFullYear(fechaExpiracion.getFullYear() + 1); // 1 year validity by default

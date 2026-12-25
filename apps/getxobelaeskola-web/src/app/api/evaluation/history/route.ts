@@ -15,6 +15,18 @@ export async function GET(request: Request) {
             return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
         }
 
+        const targetAlumnoId = alumnoId || user.id;
+        if (targetAlumnoId !== user.id) {
+            const { data: requesterProfile } = await supabase
+                .from('profiles')
+                .select('rol')
+                .eq('id', user.id)
+                .single();
+            if (requesterProfile?.rol !== 'admin' && requesterProfile?.rol !== 'instructor') {
+                return NextResponse.json({ error: 'No autorizado' }, { status: 403 });
+            }
+        }
+
         let query = supabase
             .from('intentos_evaluacion')
             .select(`
@@ -26,7 +38,7 @@ export async function GET(request: Request) {
                     nota_aprobado
                 )
             `)
-            .eq('alumno_id', alumnoId || user.id)
+            .eq('alumno_id', targetAlumnoId)
             .order('created_at', { ascending: false });
 
         if (evaluacionId) {

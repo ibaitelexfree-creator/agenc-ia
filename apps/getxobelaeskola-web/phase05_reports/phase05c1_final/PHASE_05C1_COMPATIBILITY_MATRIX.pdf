@@ -1,0 +1,51 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 2172 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.1 - COMPATIBILITY MATRIX vs sync-environmental-data.js) Tj T*
+(Timestamp: 2026-12-20 21:55 +07 \(inspection run 2026-12-20T14:48:35Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY, SELECT/catalog only\). No secrets.) Tj T*
+(Evidence: phase05_reports/phase05c1-result.json \(13,756 B; first line is an ls header from) Tj T*
+( the SSH copy, JSON body intact\)) Tj T*
+() Tj T*
+(Script operations: \(1\) UPSERT api_cache\(key,data,updated_at\) ON CONFLICT \(key\) for weather) Tj T*
+(_current, euskalmet_alerts, aemet_coastal_forecast, sea_state; \(2\) SELECT updated_at FROM ) Tj T*
+(api_cache WHERE key='aemet_coastal_forecast'; \(3\) INSERT weather_history\(station, wind_spe) Tj T*
+(ed, wind_gust, wind_direction, temperature, timestamp\).) Tj T*
+() Tj T*
+(| Script need | weather_logs | processed_weather_alerts | Verdict |) Tj T*
+(|---|---|---|---|) Tj T*
+(| api_cache key column | none | none \(alert_hash is different\) | FAIL |) Tj T*
+(| api_cache data JSON column | none | none | FAIL |) Tj T*
+(| ON CONFLICT \(key\) unique | none | unique on alert_hash only | FAIL |) Tj T*
+(| weather_history.station | MISSING | n/a | FAIL |) Tj T*
+(| weather_history.timestamp | MISSING \(created_at exists\) | n/a | FAIL |) Tj T*
+(| wind_speed / wind_gust / wind_direction / temperature | present, float8 | n/a | PASS |) Tj T*
+(| Extra columns \(pressure, tide_height, visibility, condition\) | present, nullable | n/a |) Tj T*
+( PASS |) Tj T*
+(| Write permission for cron role | postgres bypasses RLS, has INSERT | postgres has INSERT) Tj T*
+( | PASS |) Tj T*
+(| Semantics | historical log, 46 rows of unknown origin | alert dedup | WARNING |) Tj T*
+() Tj T*
+(Reuse of weather_logs would require the script to change column names \(station dropped, ti) Tj T*
+(mestamp -> created_at\) and would lose the station field; it would also mix 5-minute cron r) Tj T*
+(ows with 46 existing rows of unknown provenance. Duplicates risk: no unique constraint \(sa) Tj T*
+(me as proposed weather_history\). Information-loss risk: station is discarded.) Tj T*
+(Verdict: neither table satisfies api_cache or weather_history. FAIL as replacement.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+2533
+%%EOF

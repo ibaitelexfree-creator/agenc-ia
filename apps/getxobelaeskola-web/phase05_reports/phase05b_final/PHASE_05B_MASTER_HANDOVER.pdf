@@ -1,0 +1,294 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R] /Count 5 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 3318 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05B - MASTER HANDOVER) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Authentication to Supabase \(project ref xbledhifomblirxurtyv, PostgreSQL 17.6\) succeeded. ) Tj T*
+(The live database contains neither public.api_cache nor public.weather_history. Connecting) Tj T*
+( the cron now would only change the error from ECONNREFUSED to 42P01. Decision: audit COND) Tj T*
+(ITIONAL PASS; cron connection NOT safe yet.) Tj T*
+() Tj T*
+(## Scope and safety) Tj T*
+(Read-only. Changes made: NONE \(only staged /tmp/phase05b-oneshot.js and its result file in) Tj T*
+( /tmp on the VPS\). .env, .env.local, sync script, cron, n8n, Evolution API, Qdrant, Traefi) Tj T*
+(k, production, DEVELOP and staging were not touched. No secrets in reports.) Tj T*
+() Tj T*
+(## Next steps for Phase 05C \(needs explicit authorization\)) Tj T*
+(1. Inspect columns of weather_logs and processed_weather_alerts \(read-only\) to rule out eq) Tj T*
+(uivalents.) Tj T*
+(2. Author and review SQL for api_cache and weather_history; apply to Supabase only with yo) Tj T*
+(ur approval and a backup/snapshot plan.) Tj T*
+(3. Only then add DATABASE_URL to /opt/getxo-sailing/.env \(with root-only backup\) and let t) Tj T*
+(he cron run once.) Tj T*
+(Estimated remaining: ~2-4 engineering hours. Phase 05 progress: about 45% \(root cause and ) Tj T*
+(DB identified; schema and config recovery pending\).) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 05B - CONNECTION FORENSICS) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Authentication succeeded in the one-shot run. Connection facts come from the live server, ) Tj T*
+(not from assumptions.) Tj T*
+() Tj T*
+(## Evidence) Tj T*
+(- auth: AUTHENTICATION SUCCESSFUL) Tj T*
+(- current_database\(\): postgres | current_user: postgres | current_schema\(\): public) Tj T*
+(- search_path: "$user", public, extensions) Tj T*
+(- Server: PostgreSQL 17.6 on aarch64-unknown-linux-gnu) Tj T*
+(- Client used host aws-1-eu-west-1.pooler.supabase.com:5432, user postgres.xbledhifomblirx) Tj T*
+(urtyv, TLS with rejectUnauthorized:false \(encrypted, certificate chain NOT validated\).) Tj T*
+(- Role flags: rolbypassrls=true, rolsuper=false.) Tj T*
+() Tj T*
+(## Diagnosis of the earlier 28P01) Tj T*
+(- The audit and schema scripts had identical host/port/db/user/TLS/password source \(see ea) Tj T*
+(rlier forensics\).) Tj T*
+(- This run used the same parameters and succeeded. The pooler reports current_user as "pos) Tj T*
+(tgres" \(tenant suffix stripped\), which confirms the earlier error text user "postgres" was) Tj T*
+( NOT evidence of a wrong username.) Tj T*
+(- Therefore the earlier 28P01 is consistent with a different password value typed at that ) Tj T*
+ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 3492 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(prompt. Not provable retroactively. Verdict: WARNING \(probable, unproven\).) Tj T*
+(- The project ref in the pooler username matches the intended project \(the server accepted) Tj T*
+( tenant xbledhifomblirxurtyv\). Whether this is the very project behind https://xbledhifomb) Tj T*
+(lirxurtyv.supabase.co used by prod/DEV is supported by the matching ref, not by a separate) Tj T*
+( DB-side check.) Tj T*
+() Tj T*
+(## Queries) Tj T*
+(identity: SELECT current_database\(\), current_user, current_schema\(\), current_setting\('sear) Tj T*
+(ch_path'\), version\(\)) Tj T*
+(rolemeta: SELECT rolname, rolbypassrls, rolsuper FROM pg_roles WHERE rolname=current_user) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Authentication: PASS. TLS certificate validation: NOT VERIFIED \(disabled\). Earlier 28P01 r) Tj T*
+(oot cause: WARNING.) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 05B - LIVE SCHEMA DISCOVERY) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Neither public.api_cache nor public.weather_history exists in ANY schema of the live datab) Tj T*
+(ase.) Tj T*
+() Tj T*
+(## Evidence) Tj T*
+(- Schemas: auth, extensions, graphql, graphql_public, net, public, realtime, storage, supa) Tj T*
+(base_functions, supabase_migrations, vault.) Tj T*
+(- pg_class search for relname IN \('api_cache','weather_history'\) across all schemas: 0 row) Tj T*
+(s \(targets = []\).) Tj T*
+(- columns, constraints, indexes, privileges, policies for those names: all empty \(nothing ) Tj T*
+(to describe\).) Tj T*
+(- Application tables in public \(56\): actividades, audit_logs, blog_posts, bonos_usuario, b) Tj T*
+(ranch_prices, branches, categorias, certificados, cursos, desafios_diarios, ediciones_curs) Tj T*
+(o, embarcaciones, evaluaciones, experiencias, financial_edits, habilidades, habilidades_al) Tj T*
+(umno, horas_navegacion, indexing_log, inscripciones, instructores, intentos_desafios, inte) Tj T*
+(ntos_evaluacion, legal_consents, logros, logros_alumno, mantenimiento_logs, marketing_camp) Tj T*
+(aigns, marketing_history, modulos, movimientos_bono, newsletter_subscriptions, newsletters) Tj T*
+(, niveles_formacion, order_items, orders, post_translations, posts, preguntas, processed_w) Tj T*
+(eather_alerts, product_translations, products, profiles, progreso_alumno, reservas_alquile) Tj T*
+(r, reviews, servicios_alquiler, sesion_asistentes, sesiones, stripe_events_log, tenants, t) Tj T*
+(ipos_bono, unidades_didacticas, user_weekly_challenge_progress, weather_logs, weekly_chall) Tj T*
+(enge_templates, weekly_challenges.) Tj T*
+(- Weather-related tables that DO exist: public.weather_logs, public.processed_weather_aler) Tj T*
+(ts. Their columns were not inspected in this run; they must NOT be assumed to be renamed v) Tj T*
+(ersions of the target tables.) Tj T*
+(- Row counts and cache keys: not applicable \(no tables\). The script's count/key/duplicate ) Tj T*
+(probes were correctly skipped.) Tj T*
+() Tj T*
+(## Queries) Tj T*
+(schemas \(information_schema.schemata\), appTables \(information_schema.tables excl. system s) Tj T*
+(chemas\), targets \(pg_class JOIN pg_namespace\), columns, constraints \(pg_constraint\), index) Tj T*
+(es \(pg_indexes\).) Tj T*
+ET
+endstream endobj
+8 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >> endobj
+9 0 obj << /Length 3182 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+() Tj T*
+(## Results) Tj T*
+(api_cache exists: FAIL \(absent\). weather_history exists: FAIL \(absent\). Matches repository) Tj T*
+( migration state: FAIL.) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 05B - PERMISSIONS AND RLS AUDIT) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Privileges and RLS on the target tables could not be audited because the tables do not exi) Tj T*
+(st. Only role-level facts are available.) Tj T*
+() Tj T*
+(## Evidence) Tj T*
+(- Connected role \(postgres via pooler\): rolsuper=false, rolbypassrls=true.) Tj T*
+(- privileges query for the targets: [] ; policies: [] ; RLS/FORCE RLS flags: unavailable \() Tj T*
+(no relation\).) Tj T*
+(- Because the role has BYPASSRLS, RLS policies defined by the repository migration \(SELECT) Tj T*
+(-only public policy on weather_history\) would NOT block this role's writes. This is inferr) Tj T*
+(ed from the role flag, not tested \(no write test performed\).) Tj T*
+(- CREATE privilege in schema public was not queried in this run. Whether the role could cr) Tj T*
+(eate the tables is NOT VERIFIED \(and creation is out of scope\).) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Table SELECT/INSERT/UPDATE/DELETE: NOT VERIFIED \(no tables\). RLS state: NOT VERIFIED. Role) Tj T*
+( bypasses RLS: PASS \(fact\).) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 05B - DATA INTEGRITY AUDIT) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(There is no existing environmental data in the target tables \(they do not exist\), so there) Tj T*
+( is nothing to lose or duplicate today. Design risks remain for after the tables are creat) Tj T*
+(ed.) Tj T*
+() Tj T*
+(## Evidence) Tj T*
+(- Row counts, cache-key presence, duplicate groups: not applicable \(no tables\).) Tj T*
+(- Repository migration 20260218203000 defines weather_history with UUID primary key and NO) Tj T*
+( unique constraint on \(station, timestamp\); an index on timestamp only. The script uses pl) Tj T*
+(ain INSERT with timestamp NOW\(\), so every 5-minute run adds a row: duplicates by station+t) Tj T*
+(imestamp are not prevented, but exact equality is unlikely because NOW\(\) differs each run.) Tj T*
+( Growth is about 288 rows/day.) Tj T*
+(- api_cache has no definition anywhere in the repository; the script requires a UNIQUE or ) Tj T*
+(PRIMARY KEY on key for ON CONFLICT \(key\), plus columns key, data \(json/jsonb\), updated_at.) Tj T*
+( Exact structure must be defined and approved; it must not be guessed.) Tj T*
+(- Migration state: latest remote migrations 20260315170001, 20260315170000, 20260315153235) Tj T*
+ET
+endstream endobj
+10 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >> endobj
+11 0 obj << /Length 3296 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(, 20260217210508, then 20240101000058... Version 20260218203000 is absent from the descend) Tj T*
+(ing list although versions on both sides of it are present, so that migration was not appl) Tj T*
+(ied remotely.) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Existing data at risk: PASS \(none\). Duplicate protection on weather_history: WARNING \(none) Tj T*
+( by design\). api_cache uniqueness: FAIL \(table missing\).) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 05B - ROOT CAUSE ANALYSIS) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Chain of causes \(evidence-based\)) Tj T*
+(1. Original failure ECONNREFUSED 127.0.0.1:5432: DATABASE_URL missing in /opt/getxo-sailin) Tj T*
+(g/.env, so pg defaulted to localhost \(Phase 04\).) Tj T*
+(2. Intended DB is Supabase Cloud project xbledhifomblirxurtyv: authentication verified in ) Tj T*
+(this run.) Tj T*
+(3. Even with a correct DATABASE_URL the script would fail: relation "public.api_cache" doe) Tj T*
+(s not exist \(matches the earlier 42P01 report\), and weather_history does not exist either.) Tj T*
+(4. Why weather_history is missing: migration 20260218203000_weather_history.sql was never ) Tj T*
+(applied to the remote project \(absent from schema_migrations; repo has it\). Classification) Tj T*
+(: MIGRATION NOT APPLIED.) Tj T*
+(5. Why api_cache is missing: no repository migration creates it and no remote object exist) Tj T*
+(s. Classification: NEVER DEFINED in the repo / created only in some other \(possibly older ) Tj T*
+(or different\) environment. Origin unverified.) Tj T*
+(6. Not the cause: wrong schema \(searched all schemas\), renamed tables \(none by name; weath) Tj T*
+(er_logs exists but is unverified as equivalent\), wrong database \(identity confirmed\), Jule) Tj T*
+(s cleanup \(no dependency\).) Tj T*
+() Tj T*
+(## Earlier 28P01) Tj T*
+(Same script parameters as the successful run; most probable cause is a different password ) Tj T*
+(entered at that prompt. Unproven.) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Root cause of ECONNREFUSED: PASS \(proven\). Root cause of missing tables: PASS for weather_) Tj T*
+(history \(migration not applied\); WARNING for api_cache \(origin unknown\).) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 05B - GATE RESULT) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Decision: CONDITIONAL PASS for the audit \(complete, evidence obtained\) / FAIL for readi) Tj T*
+(ness to connect the cron.) Tj T*
+() Tj T*
+(Technical verdict: it is NOT safe to add DATABASE_URL to /opt/getxo-sailing/.env yet. The ) Tj T*
+(cron would swap ECONNREFUSED for 42P01 on every run, and the first query would fail \(a fai) Tj T*
+(led INSERT in the script does not corrupt data, but sync stays broken and logs keep growin) Tj T*
+ET
+endstream endobj
+12 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >> endobj
+13 0 obj << /Length 1325 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(g\).) Tj T*
+() Tj T*
+(| Check | Verdict |) Tj T*
+(|---|---|) Tj T*
+(| Authentication / DB identity | PASS |) Tj T*
+(| api_cache exists | FAIL |) Tj T*
+(| weather_history exists | FAIL |) Tj T*
+(| Columns/constraints/indexes | NOT VERIFIED \(no tables\) |) Tj T*
+(| Privileges / RLS | NOT VERIFIED \(role bypasses RLS\) |) Tj T*
+(| Duplicate protection | WARNING \(design\) |) Tj T*
+(| TLS certificate validation | WARNING \(rejectUnauthorized:false, not validated\) |) Tj T*
+(| Changes to VPS/DB | NONE |) Tj T*
+() Tj T*
+(## Blockers for Phase 05C) Tj T*
+(1. Tables api_cache and weather_history must exist remotely. This needs an explicit, separ) Tj T*
+(ately authorized DDL change to the production Supabase DB, with api_cache structure approv) Tj T*
+(ed by the owner \(columns key text unique/PK, data jsonb, updated_at timestamptz inferred f) Tj T*
+(rom the script\).) Tj T*
+(2. Decide whether weather_logs / processed_weather_alerts are related and should be used i) Tj T*
+(nstead \(requires inspecting their columns, not done here\).) Tj T*
+(3. Decide on TLS: validate with Supabase CA instead of rejectUnauthorized:false \(script ch) Tj T*
+(ange, separate authorization\).) Tj T*
+(4. Add a unique/dedup rule for weather_history only if the owner defines one.) Tj T*
+() Tj T*
+(---) Tj T*
+ET
+endstream endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000141 00000 n 
+0000000209 00000 n 
+0000000335 00000 n 
+0000003705 00000 n 
+0000003831 00000 n 
+0000007375 00000 n 
+0000007501 00000 n 
+0000010735 00000 n 
+0000010863 00000 n 
+0000014212 00000 n 
+0000014340 00000 n 
+trailer << /Size 14 /Root 1 0 R >>
+startxref
+15718
+%%EOF

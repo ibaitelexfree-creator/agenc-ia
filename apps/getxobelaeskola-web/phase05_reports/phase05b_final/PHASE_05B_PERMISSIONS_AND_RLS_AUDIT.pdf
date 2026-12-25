@@ -1,0 +1,44 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1419 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05B - PERMISSIONS AND RLS AUDIT) Tj T*
+(Timestamp: 2026-12-20 21:50 +07 \(audit run 2026-12-20T14:44:36Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY transaction, SELECT only\). No secrets included.) Tj T*
+(Evidence file: phase05_reports/phase05b-oneshot-result.json \(copy of /tmp/phase05b-oneshot) Tj T*
+(-result.json, 8981 B, root 600\)) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(Privileges and RLS on the target tables could not be audited because the tables do not exi) Tj T*
+(st. Only role-level facts are available.) Tj T*
+() Tj T*
+(## Evidence) Tj T*
+(- Connected role \(postgres via pooler\): rolsuper=false, rolbypassrls=true.) Tj T*
+(- privileges query for the targets: [] ; policies: [] ; RLS/FORCE RLS flags: unavailable \() Tj T*
+(no relation\).) Tj T*
+(- Because the role has BYPASSRLS, RLS policies defined by the repository migration \(SELECT) Tj T*
+(-only public policy on weather_history\) would NOT block this role's writes. This is inferr) Tj T*
+(ed from the role flag, not tested \(no write test performed\).) Tj T*
+(- CREATE privilege in schema public was not queried in this run. Whether the role could cr) Tj T*
+(eate the tables is NOT VERIFIED \(and creation is out of scope\).) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Table SELECT/INSERT/UPDATE/DELETE: NOT VERIFIED \(no tables\). RLS state: NOT VERIFIED. Role) Tj T*
+( bypasses RLS: PASS \(fact\).) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1780
+%%EOF

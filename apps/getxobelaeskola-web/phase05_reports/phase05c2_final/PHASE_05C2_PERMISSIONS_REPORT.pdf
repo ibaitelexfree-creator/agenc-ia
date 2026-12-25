@@ -1,0 +1,71 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 3408 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.2 - PERMISSIONS REPORT) Tj T*
+(Timestamp: 2026-12-20 22:00 +07) Tj T*
+(Mode: documentation/code review only. NO SQL executed, NO database connection made in this) Tj T*
+( phase.) Tj T*
+(Evidence base: Phase 05B/05C.1 live results, repo migration 20260218203000, src/app/api/we) Tj T*
+(ather/route.ts, src/app/api/tools/wind/route.ts, sync-environmental-data.js.) Tj T*
+() Tj T*
+(## Executive summary) Tj T*
+(The final SQL grants ALL to postgres and service_role, nothing to PUBLIC/anon/authenticate) Tj T*
+(d, enables RLS with no policies, and verifies the result inside the same transaction.) Tj T*
+() Tj T*
+(## Findings) Tj T*
+(1. Supabase default privileges \(VERIFIED only indirectly\): the live weather_logs table sho) Tj T*
+(ws anon, authenticated, service_role and postgres all holding ALL privileges, which is the) Tj T*
+( signature of Supabase's ALTER DEFAULT PRIVILEGES in schema public. New tables will theref) Tj T*
+(ore be created with ALL for anon/authenticated unless revoked. The pg_default_acl catalog ) Tj T*
+(was NOT queried \(no connection in this phase\); a read-only pre-flight query is listed in t) Tj T*
+(he execution plan.) Tj T*
+(2. TRUNCATE/REFERENCES/TRIGGER are not governed by RLS, so enabling RLS alone is not enoug) Tj T*
+(h. The SQL REVOKEs ALL from PUBLIC, anon and authenticated and the verification block chec) Tj T*
+(ks SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES and TRIGGER for both roles \(has_ta) Tj T*
+(ble_privilege includes PUBLIC grants\).) Tj T*
+(3. postgres: table owner \(creator\) and BYPASSRLS=true \(verified in Phase 05B\). service_rol) Tj T*
+(e: BYPASSRLS in Supabase; explicit GRANT ALL added. The verification block asserts SELECT/) Tj T*
+(INSERT/UPDATE/DELETE for both. postgres is also named in GRANT for clarity \(no-op for the ) Tj T*
+(owner\).) Tj T*
+(4. Sequences: none \(uuid default via gen_random_uuid\(\), core in PostgreSQL 13+\). No sequen) Tj T*
+(ce grants needed.) Tj T*
+(5. Default privileges are NOT altered: that is a project-wide change and out of scope.) Tj T*
+() Tj T*
+(## Public read on weather_history: decision) Tj T*
+(- The repo migration creates a public SELECT policy \("Public weather history access", USIN) Tj T*
+(G true\).) Tj T*
+(- The only reader found in src is src/app/api/weather/route.ts using createAdminClient \(se) Tj T*
+(rvice role\), which bypasses RLS. No browser-side supabase query to weather_history exists ) Tj T*
+(in src.) Tj T*
+(- Recommendation: service_role-only read \(least privilege\), so no public policy and no SEL) Tj T*
+(ECT grant to anon/authenticated. Weather data is not sensitive, so the original public pol) Tj T*
+(icy is acceptable if you prefer it; it would need an extra policy plus GRANT SELECT to ano) Tj T*
+(n, authenticated. Your decision required \(default in the SQL: service_role only\).) Tj T*
+(- Consequence: the live table will intentionally differ from the original migration \(no pu) Tj T*
+(blic policy\). Document in migration history \(see plan\).) Tj T*
+() Tj T*
+(## Existing-table observation \(not changed\)) Tj T*
+(weather_logs gives anon/authenticated ALL incl. TRUNCATE \(RLS blocks DML but not TRUNCATE\)) Tj T*
+(. Not part of this SQL; separate hardening proposal.) Tj T*
+() Tj T*
+(## Results) Tj T*
+(Privilege design: PASS. Live default-ACL confirmation: NOT VERIFIED \(pre-flight query plan) Tj T*
+(ned\).) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+3769
+%%EOF

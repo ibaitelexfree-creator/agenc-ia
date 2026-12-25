@@ -2,6 +2,7 @@ import React from 'react';
 import { createClient } from '@/lib/supabase/server';
 import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
+import { escapeJsonLd } from '@/lib/security/privacy-sanitizer';
 import ExperiencesClient from '@/components/experiences/ExperiencesClient';
 import { getSeoAlternates, siteUrl } from '@/lib/seo';
 
@@ -184,7 +185,7 @@ export default async function ExperiencesPage({ params: { locale } }: { params: 
         <main className="min-h-[100dvh] w-full bg-nautical-black text-sea-foam selection:bg-accent selection:text-nautical-black overflow-x-hidden">
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+                dangerouslySetInnerHTML={{ __html: escapeJsonLd(jsonLd) }}
             />
 
             {/* Cinematic Header */}

@@ -1,0 +1,12 @@
+# PHASE 10F-14 — DUPLICATE TIMESTAMP ANALYSIS
+- **Total Files:** 118
+- **Duplicate Groups:** 8 (41 affected files)
+- **Groups:**
+  - `20240101000003` (2 files): 20240101000003_academia_fase3_evaluacion.sql, 20240101000003_fix_phase2_rls.sql
+  - `20240101000004` (2 files): 20240101000004_progreso_academico_recalculo.sql, 20240101000004_update_evaluaciones_schema.sql
+  - `20240101000032` (2 files): 20240101000032_refactor_progress_calculation.sql, 20240101000032_support_specific_level_badges.sql
+  - `20240101000050` (2 files): 20240101000050_fix_boats_schema.sql, 20240101000050_premium_stripe_audit.sql
+  - `20240523000000` (13 files): 20240523000000_add_badges_and_update_logic.sql, 20240523000000_add_onboarding.sql, 20240523000000_add_ripa_quiz.sql, 20240523000000_bitacora_multimedia.sql, 20240523000000_create_instructor_feedback.sql, 20240523000000_create_user_devices.sql, 20240523000000_gamification_badges.sql, 20240523000000_interactive_missions.sql, 20240523000000_iot_wind.sql, 20240523000000_multiplayer_regatta.sql, 20240523000000_srs_system.sql, 20240523000000_study_planner.sql, 20240523000000_update_bitacora_logbook.sql
+  - `20260219000000` (2 files): 20260219000000_fix_habilidades_slugs.sql, 20260219000000_fix_recursive_unlock_bug.sql
+  - `20260222` (14 files): 20260222_add_bitacora_photos.sql, 20260222_add_image_to_bonos.sql, 20260222_gis_logbook.sql, 20260222_leaderboard.sql, 20260222_leaderboard_system.sql, 20260222_mochila_dudas.sql, 20260222_mochila_errores.sql, 20260222_module_qa_system.sql, 20260222_peer_review_system.sql, 20260222_regatta_multiplayer.sql, 20260222_semantic_cache.sql, 20260222_srs_system.sql, 20260222_study_planner.sql, 20260222_token_metering.sql
+  - `20260222000000` (4 files): 20260222000000_atomic_course_registration.sql, 20260222000000_create_bitacora_rutas.sql, 20260222000000_create_forum_tables.sql, 20260222000000_multi_tenancy.sql

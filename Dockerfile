@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 # Cache npm dependencies
 RUN --mount=type=cache,target=/root/.npm \
-    npm install --legacy-peer-deps
+    npm ci --legacy-peer-deps
 
 # -----------------------------
 # Stage 2: Builder
@@ -18,31 +18,17 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 
-# ----- BUILD ARGS -----
+# ----- BUILD ARGS (Public / Non-Sensitive Only) -----
 ARG NEXT_PUBLIC_SUPABASE_URL
 ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
-ARG SUPABASE_SERVICE_ROLE_KEY
-ARG STRIPE_SECRET_KEY
 ARG NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
 ARG NEXT_PUBLIC_APP_URL
-ARG GOOGLE_CALENDAR_ID
-ARG GOOGLE_SERVICE_ACCOUNT_EMAIL
-ARG GOOGLE_PRIVATE_KEY
-ARG STRIPE_WEBHOOK_SECRET
-ARG RESEND_API_KEY
 
-# ----- ENV VARS -----
+# ----- ENV VARS (Public Build Configuration Only) -----
 ENV NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
 ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
-ENV SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY}
-ENV STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
 ENV NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
 ENV NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
-ENV GOOGLE_CALENDAR_ID=${GOOGLE_CALENDAR_ID}
-ENV GOOGLE_SERVICE_ACCOUNT_EMAIL=${GOOGLE_SERVICE_ACCOUNT_EMAIL}
-ENV GOOGLE_PRIVATE_KEY=${GOOGLE_PRIVATE_KEY}
-ENV STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
-ENV RESEND_API_KEY=${RESEND_API_KEY}
 
 # Cache Next.js build cache
 RUN --mount=type=cache,target=/app/apps/getxobelaeskola-web/.next/cache \
@@ -78,5 +64,8 @@ USER nextjs
 EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:3000', (r) => process.exit(r.statusCode < 500 ? 0 : 1))"
 
 CMD ["sh", "-c", "if [ -f apps/getxobelaeskola-web/server.js ]; then exec node apps/getxobelaeskola-web/server.js; else exec node server.js; fi"]

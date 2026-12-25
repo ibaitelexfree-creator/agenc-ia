@@ -1,0 +1,773 @@
+{
+  "total": 118,
+  "dup_groups": {
+    "20240101000003": [
+      "20240101000003_academia_fase3_evaluacion.sql",
+      "20240101000003_fix_phase2_rls.sql"
+    ],
+    "20240101000004": [
+      "20240101000004_progreso_academico_recalculo.sql",
+      "20240101000004_update_evaluaciones_schema.sql"
+    ],
+    "20240101000032": [
+      "20240101000032_refactor_progress_calculation.sql",
+      "20240101000032_support_specific_level_badges.sql"
+    ],
+    "20240101000050": [
+      "20240101000050_fix_boats_schema.sql",
+      "20240101000050_premium_stripe_audit.sql"
+    ],
+    "20240523000000": [
+      "20240523000000_add_badges_and_update_logic.sql",
+      "20240523000000_add_onboarding.sql",
+      "20240523000000_add_ripa_quiz.sql",
+      "20240523000000_bitacora_multimedia.sql",
+      "20240523000000_create_instructor_feedback.sql",
+      "20240523000000_create_user_devices.sql",
+      "20240523000000_gamification_badges.sql",
+      "20240523000000_interactive_missions.sql",
+      "20240523000000_iot_wind.sql",
+      "20240523000000_multiplayer_regatta.sql",
+      "20240523000000_srs_system.sql",
+      "20240523000000_study_planner.sql",
+      "20240523000000_update_bitacora_logbook.sql"
+    ],
+    "20260219000000": [
+      "20260219000000_fix_habilidades_slugs.sql",
+      "20260219000000_fix_recursive_unlock_bug.sql"
+    ],
+    "20260222000000": [
+      "20260222000000_atomic_course_registration.sql",
+      "20260222000000_create_bitacora_rutas.sql",
+      "20260222000000_create_forum_tables.sql",
+      "20260222000000_multi_tenancy.sql"
+    ],
+    "20260222": [
+      "20260222_add_bitacora_photos.sql",
+      "20260222_add_image_to_bonos.sql",
+      "20260222_gis_logbook.sql",
+      "20260222_leaderboard.sql",
+      "20260222_leaderboard_system.sql",
+      "20260222_mochila_dudas.sql",
+      "20260222_mochila_errores.sql",
+      "20260222_module_qa_system.sql",
+      "20260222_peer_review_system.sql",
+      "20260222_regatta_multiplayer.sql",
+      "20260222_semantic_cache.sql",
+      "20260222_srs_system.sql",
+      "20260222_study_planner.sql",
+      "20260222_token_metering.sql"
+    ]
+  },
+  "affected": 41,
+  "files": [
+    {
+      "filename": "20240101000000_fix_missing_cursos.sql",
+      "sha256": "48bb75c3cc22096584ff1948ecdcc565835defa2bf2976f356a4887282fbf600",
+      "size": 1380,
+      "prefix": "20240101000000"
+    },
+    {
+      "filename": "20240101000001_academia_fase1_niveles.sql",
+      "sha256": "88dce690118cc902eae95443184ff68cae19fc08c12d2e913c7b4072cae99b84",
+      "size": 7212,
+      "prefix": "20240101000001"
+    },
+    {
+      "filename": "20240101000002_academia_fase2_progreso.sql",
+      "sha256": "de5b4d02b1309eac0c690bbb3f21f42e86610b129bfb31e3bdec4a9268e77363",
+      "size": 10828,
+      "prefix": "20240101000002"
+    },
+    {
+      "filename": "20240101000003_academia_fase3_evaluacion.sql",
+      "sha256": "64dcf990200f96ca8902f1a91d57e5fffe5708412075a8ec89ce576ec0749dd2",
+      "size": 11300,
+      "prefix": "20240101000003"
+    },
+    {
+      "filename": "20240101000003_fix_phase2_rls.sql",
+      "sha256": "c757f688b1091d037308801260fe07d8b17b657b1893e9c85a30261214411ede",
+      "size": 1305,
+      "prefix": "20240101000003"
+    },
+    {
+      "filename": "20240101000004_progreso_academico_recalculo.sql",
+      "sha256": "d7be661315a9d0ae3c54105d2aba0e3a83a22d473c025394456ef8bb90760fb6",
+      "size": 10313,
+      "prefix": "20240101000004"
+    },
+    {
+      "filename": "20240101000004_update_evaluaciones_schema.sql",
+      "sha256": "2b8e8169e0106731157dd9636f8cb0b73537596f8e0d76375ba70d6eef01a8b6",
+      "size": 3737,
+      "prefix": "20240101000004"
+    },
+    {
+      "filename": "20240101000005_desbloqueo_secuencial.sql",
+      "sha256": "205755c8c8e2e2aafaf107a3e559c9e062ae3fd5d9c5a71b283c3532405f7991",
+      "size": 10896,
+      "prefix": "20240101000005"
+    },
+    {
+      "filename": "20240101000006_hardening_desbloqueo.sql",
+      "sha256": "29125043ad7b0cae753376f3532fd451ddeb6ff26477629c8ecf5e3ae57a23bd",
+      "size": 5499,
+      "prefix": "20240101000006"
+    },
+    {
+      "filename": "20240101000007_motor_habilidades.sql",
+      "sha256": "5485a20105bf46099c921e33cd3d6e17ecd39346a8bd09cf258e1b86af226415",
+      "size": 16397,
+      "prefix": "20240101000007"
+    },
+    {
+      "filename": "20240101000008_evaluaciones_cooldowns.sql",
+      "sha256": "63e546a576db741f00c6e41f58e668c18f0f9d1a26bd3d56cee68b6a8db42f83",
+      "size": 1655,
+      "prefix": "20240101000008"
+    },
+    {
+      "filename": "20240101000009_motor_certificados.sql",
+      "sha256": "16d453b22f84325e1e90a8bda146d9675b31cf4f7e48bee60791788aac15d0ce",
+      "size": 6547,
+      "prefix": "20240101000009"
+    },
+    {
+      "filename": "20240101000010_habilidades_alumno.sql",
+      "sha256": "8b945a005f6f2763cc13c2f5458cd42dabb0a6ee91a4f54732a61ef0e5faaa82",
+      "size": 149,
+      "prefix": "20240101000010"
+    },
+    {
+      "filename": "20240101000011_intentos_ultima_actividad.sql",
+      "sha256": "cd5f43ee70a46e284b034c6e08985a4ba24addc65e181d85c302647e2256fe7c",
+      "size": 1191,
+      "prefix": "20240101000011"
+    },
+    {
+      "filename": "20240101000012_student_skills_system.sql",
+      "sha256": "9593dbd7f9d0df187fae182f1133a8919bfbfe194a12cfb14db6331a34f68481",
+      "size": 4321,
+      "prefix": "20240101000012"
+    },
+    {
+      "filename": "20240101000013_fix_evaluacion_race_conditions.sql",
+      "sha256": "d58ff42bcb583fc8d76449d265e8e1448e69da740adf707b753d743f0a4d98a5",
+      "size": 369,
+      "prefix": "20240101000013"
+    },
+    {
+      "filename": "20240101000014_fix_skills_system.sql",
+      "sha256": "faa1190714effd93fc9f5fce6b7e607187aabd39b609f2368661e43a01df93ff",
+      "size": 3843,
+      "prefix": "20240101000014"
+    },
+    {
+      "filename": "20240101000015_motor_logros.sql",
+      "sha256": "651ab2190569d26efa6aebc402fde6a9a2b0853d467d1f710369882b5e80c54d",
+      "size": 5608,
+      "prefix": "20240101000015"
+    },
+    {
+      "filename": "20240101000016_motor_certificados.sql",
+      "sha256": "db4b9331b755b357deb705e4ca64f377b522c1a7a14698e52df7e99cdf66fc0e",
+      "size": 7613,
+      "prefix": "20240101000016"
+    },
+    {
+      "filename": "20240101000017_bloqueo_recursivo.sql",
+      "sha256": "5a1615a026384fb4505432ab62a56dda03d57def642373c2b15489806058eb5d",
+      "size": 2939,
+      "prefix": "20240101000017"
+    },
+    {
+      "filename": "20240101000018_tracking_accesos_logros.sql",
+      "sha256": "8cdc618bd601d6c7b89bccfd28ed35d3e538b544e8db3f00fc186f79c09ec2a6",
+      "size": 16160,
+      "prefix": "20240101000018"
+    },
+    {
+      "filename": "20240101000019_bitacora_personal.sql",
+      "sha256": "e0817a95dc240b021e28d5873b2e4062d115467f3e50b2d6d7466ad4008f5188",
+      "size": 1442,
+      "prefix": "20240101000019"
+    },
+    {
+      "filename": "20240101000020_dashboard_helpers.sql",
+      "sha256": "43be604ec20c6aaea9b11b8634adc3443ee94c984955c89d4111b80766ec9e77",
+      "size": 1836,
+      "prefix": "20240101000020"
+    },
+    {
+      "filename": "20240101000021_mejor_puntuacion_progreso.sql",
+      "sha256": "954ff1c6bfc547128f02a43505ad9d57a84780e16bab7c1c9c8f27e4d371eab5",
+      "size": 9929,
+      "prefix": "20240101000021"
+    },
+    {
+      "filename": "20240101000022_legal_consents.sql",
+      "sha256": "02afefd4dbcf0ad3a9346c5705b476e0bfedef1bd12bc59891f87b7e86189d61",
+      "size": 1179,
+      "prefix": "20240101000022"
+    },
+    {
+      "filename": "20240101000023_motor_logros_completo.sql",
+      "sha256": "403c96fb4bede81450d8bc22a6eb40cf082a3d86dba58fe06ce5cfd0055970dc",
+      "size": 17515,
+      "prefix": "20240101000023"
+    },
+    {
+      "filename": "20240101000024_certificados_distinciones.sql",
+      "sha256": "db0f9cfd5873677a14b42a405b29f36300f7d9db9bf927fec4d207db81b3303e",
+      "size": 3532,
+      "prefix": "20240101000024"
+    },
+    {
+      "filename": "20240101000025_refactor_motor_certificados.sql",
+      "sha256": "834e6956d22cc919338ebd28e99077d9ad97a690f789a2f48cf1541bd6ee0ac5",
+      "size": 8428,
+      "prefix": "20240101000025"
+    },
+    {
+      "filename": "20240101000026_security_hardening.sql",
+      "sha256": "cfc744eea4ebf25d769fbe022faf629d8af27f0df66bd370d5621c5f4ed81a47",
+      "size": 2592,
+      "prefix": "20240101000026"
+    },
+    {
+      "filename": "20240101000027_hardening_concurrencia.sql",
+      "sha256": "92e44a3212f6913f2727ce3f0083e7ef91016c0015eadd34411cd9b1f920e2b1",
+      "size": 3328,
+      "prefix": "20240101000027"
+    },
+    {
+      "filename": "20240101000028_fix_desbloqueo_transversal.sql",
+      "sha256": "67818eaa95264d788b213f62a47c55f5710ea398694973bdb3c6e2cb483c88be",
+      "size": 6088,
+      "prefix": "20240101000028"
+    },
+    {
+      "filename": "20240101000029_smart_unlock_rpc.sql",
+      "sha256": "3e4db7397b37239080dddea7d40bf995d4dcea245855d5cc7bb9b638b567c0c8",
+      "size": 6521,
+      "prefix": "20240101000029"
+    },
+    {
+      "filename": "20240101000030_gamification_xp.sql",
+      "sha256": "30422f5eb1e48a3bc1112cdb63c0568b8df93ba656d1f5daf31f6c7180174ad7",
+      "size": 2159,
+      "prefix": "20240101000030"
+    },
+    {
+      "filename": "20240101000031_hardening_pago_obligatorio.sql",
+      "sha256": "eeb02ae597efac32202c770ef641d1ceead47d202838472badaca0512e4c9ad3",
+      "size": 3801,
+      "prefix": "20240101000031"
+    },
+    {
+      "filename": "20240101000032_refactor_progress_calculation.sql",
+      "sha256": "427ed9e6ce332a9ff1b6e40fc1cac4b4a3442a6bdaf78bf5ea24edd8a8a11dce",
+      "size": 9940,
+      "prefix": "20240101000032"
+    },
+    {
+      "filename": "20240101000032_support_specific_level_badges.sql",
+      "sha256": "19f74eb27a72eb895747a37d255279c04b71f80cc00addb8f9fce7186c0ee9ea",
+      "size": 7965,
+      "prefix": "20240101000032"
+    },
+    {
+      "filename": "20240101000033_gamification_support.sql",
+      "sha256": "a8b85af6f4f872d5cfe1ebcf2fb6daf939ec8363390d97da19da41e949591643",
+      "size": 563,
+      "prefix": "20240101000033"
+    },
+    {
+      "filename": "20240101000034_evaluaciones_unique.sql",
+      "sha256": "5b1e5bba8815698cb6ca16f1f3ff0a09e2e46c21f108d3a7913951999d227b1d",
+      "size": 178,
+      "prefix": "20240101000034"
+    },
+    {
+      "filename": "20240101000035_add_membership_support.sql",
+      "sha256": "6135860bbbe68fbcddf0a540fe5fb536e453e2f9be7bbfd9dff005d4993eb851",
+      "size": 639,
+      "prefix": "20240101000035"
+    },
+    {
+      "filename": "20240101000036_add_stripe_product_ids.sql",
+      "sha256": "e034404e771fa487f17cd5c722cf7a9c1e04ce8c7fe43ce092728a96a32d00f3",
+      "size": 213,
+      "prefix": "20240101000036"
+    },
+    {
+      "filename": "20240101000037_robust_stripe_system.sql",
+      "sha256": "a7f220c6b1c6c8961973ab526d3957688ce7db428ac791a7d3ebec489791539c",
+      "size": 2134,
+      "prefix": "20240101000037"
+    },
+    {
+      "filename": "20240101000038_robust_courses_rentals.sql",
+      "sha256": "44b6e23cc45ae2818f41b91bf77963c388527555f3918ab4860e8ca5a8bf2433",
+      "size": 910,
+      "prefix": "20240101000038"
+    },
+    {
+      "filename": "20240101000039_link_services_to_fleet.sql",
+      "sha256": "a6642a224d09e9d96e4573ccd3b09b307b440acf071b9d94a68bf26602fe8a37",
+      "size": 1308,
+      "prefix": "20240101000039"
+    },
+    {
+      "filename": "20240101000040_marketing_automation.sql",
+      "sha256": "b1e46fb3042b39336ae6b49ee57f34f44ddc34acac1d0af212e671e7bb09df0d",
+      "size": 1833,
+      "prefix": "20240101000040"
+    },
+    {
+      "filename": "20240101000041_daily_challenges.sql",
+      "sha256": "fd434d757b1dfdfafbaa33895bceb3df565c0a0525ecb13826fd1187d49d00c2",
+      "size": 5059,
+      "prefix": "20240101000041"
+    },
+    {
+      "filename": "20240101000042_mapa_experiencia.sql",
+      "sha256": "f89c2f34ffb408fb7cd08a17239c417aedf25dc79daee6f44e03f8099d6ef559",
+      "size": 877,
+      "prefix": "20240101000042"
+    },
+    {
+      "filename": "20240101000043_track_coupons.sql",
+      "sha256": "f0cb4067a58101c9dead023d408f5b98eac4ad0d166ef4ec2fbe442fc03666cf",
+      "size": 529,
+      "prefix": "20240101000043"
+    },
+    {
+      "filename": "20240101000044_gpx_support.sql",
+      "sha256": "8f0081913da3959e2497925695215f3689469410efcb53fed01e95248ffa3d54",
+      "size": 356,
+      "prefix": "20240101000044"
+    },
+    {
+      "filename": "20240101000045_add_fecha_pago.sql",
+      "sha256": "e045c035baf74863b2a90bad596ec5e0c84b1d223f9ed7b1d18bc7efa44cb850",
+      "size": 303,
+      "prefix": "20240101000045"
+    },
+    {
+      "filename": "20240101000046_add_google_event_id.sql",
+      "sha256": "8315ceb9f1c8150ee6497348962c2a95d705e9944dff6e1adc1dd9df2dde1bbd",
+      "size": 136,
+      "prefix": "20240101000046"
+    },
+    {
+      "filename": "20240101000047_create_boats.sql",
+      "sha256": "1935f21f4574d9fc06af0ec8d91d3a2fbb99cf763e84108b7057ac53df971768",
+      "size": 1887,
+      "prefix": "20240101000047"
+    },
+    {
+      "filename": "20240101000048_create_maintenance_logs.sql",
+      "sha256": "6970e1111567c7e12c19148bdc44b89c39932a2d4fef564f7052a3565bcc5f0c",
+      "size": 2371,
+      "prefix": "20240101000048"
+    },
+    {
+      "filename": "20240101000049_create_sessions.sql",
+      "sha256": "b80b0ba57d2b4daf9b9f38030e9014e41f07670fc7f1df195217f9be338e53b4",
+      "size": 2779,
+      "prefix": "20240101000049"
+    },
+    {
+      "filename": "20240101000050_fix_boats_schema.sql",
+      "sha256": "919714cd8458b39ae378ea47b27ae7ebd0142277721719bf7c5e3bac20d86e59",
+      "size": 711,
+      "prefix": "20240101000050"
+    },
+    {
+      "filename": "20240101000050_premium_stripe_audit.sql",
+      "sha256": "79d487e8e773a668412af4c5bb76bb7053a321a3000067ccbbab197baf0c5940",
+      "size": 3293,
+      "prefix": "20240101000050"
+    },
+    {
+      "filename": "20240101000051_seed_boats.sql",
+      "sha256": "57009e22b470c15c594b2860697a89f6a073159dbc56b898de132e0c5bf2daf6",
+      "size": 1552,
+      "prefix": "20240101000051"
+    },
+    {
+      "filename": "20240101000052_seed_sessions.sql",
+      "sha256": "a6063bf282f290910d0e08426fafe4437a820570899316e3ee2eb4a56046043c",
+      "size": 2331,
+      "prefix": "20240101000052"
+    },
+    {
+      "filename": "20240101000053_create_session_edits.sql",
+      "sha256": "abc7cd8bd3189d2a7e5e4fc9061c90902b5736740f2e0f03407ead2c4ac3bccd",
+      "size": 1025,
+      "prefix": "20240101000053"
+    },
+    {
+      "filename": "20240101000054_financial_edit_history.sql",
+      "sha256": "2b8f6fe2ba24252a13b2b12532b92c7ebbc0935d693fe9b0f00365dff35250c8",
+      "size": 1101,
+      "prefix": "20240101000054"
+    },
+    {
+      "filename": "20240101000055_add_curso_id_to_inscripciones.sql",
+      "sha256": "08e469173b871b2184ca1d01469035d76b4457af281d402f0a4ed1c254a941be",
+      "size": 499,
+      "prefix": "20240101000055"
+    },
+    {
+      "filename": "20240101000056_fix_dashboard_crash.sql",
+      "sha256": "5f0fbf4a40501d41759418727c196aee2239ce6400cb5187ad3284a7bf8e3b8c",
+      "size": 2082,
+      "prefix": "20240101000056"
+    },
+    {
+      "filename": "20240101000057_add_fcm_token_to_profiles.sql",
+      "sha256": "9b4a1417cce2c56bde443be9e0464247c10b7c0eda09166169d3004d0175b753",
+      "size": 294,
+      "prefix": "20240101000057"
+    },
+    {
+      "filename": "20240101000058_consolidated_fix.sql",
+      "sha256": "dfe084c7fd5e1e663f6725642981eb14ee7c9f837dc48fb9ac4a4ca3d0899fc4",
+      "size": 1768,
+      "prefix": "20240101000058"
+    },
+    {
+      "filename": "20240101000059_experiencias.sql",
+      "sha256": "76797b8be5cc885a09c078368b071ee43670cd35c744cc6db8c4c1874bc94ed4",
+      "size": 3725,
+      "prefix": "20240101000059"
+    },
+    {
+      "filename": "20240101000060_seed_experiencias.sql",
+      "sha256": "88de98689d3d2ec84468a634945e3e1a003c1ba95bcdebd0e2a1289fc9f55c5a",
+      "size": 4335,
+      "prefix": "20240101000060"
+    },
+    {
+      "filename": "20240101000061_peer_reviews.sql",
+      "sha256": "3b9916bcbe4609b1fbc3bd5707524f4773eb1341e0aa33515f96c1d53176c912",
+      "size": 2457,
+      "prefix": "20240101000061"
+    },
+    {
+      "filename": "20240324000000_weekly_challenges.sql",
+      "sha256": "3a85f396f975bec6578b7ac3d19dfe1c6c81182313b177f676de9ed208f6be05",
+      "size": 10387,
+      "prefix": "20240324000000"
+    },
+    {
+      "filename": "20240522000001_enhance_logbook.sql",
+      "sha256": "658cd6518bfef0e6b5ae23c1869b22de0fe3136069d4b2f102f56c71f5c31a61",
+      "size": 307,
+      "prefix": "20240522000001"
+    },
+    {
+      "filename": "20240523000000_add_badges_and_update_logic.sql",
+      "sha256": "e9507420f5759f48f4c4d29b068316392bce037f09cb3663a19095530265b949",
+      "size": 10384,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_add_onboarding.sql",
+      "sha256": "5d7ea299b7818130e29a7202bc86c1642de529b2a3f469f5373fa29926012a4d",
+      "size": 676,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_add_ripa_quiz.sql",
+      "sha256": "ef53cdc638f88c7471fc599c8b89e77d75dcc0d9de6980b72322e22c7c1e4b01",
+      "size": 38955,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_bitacora_multimedia.sql",
+      "sha256": "819990217f6c895418d0181ca6549a902e5c69db433b744e3a8540ca8b049313",
+      "size": 3425,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_create_instructor_feedback.sql",
+      "sha256": "a496aaf3af222933057422dd0357c194dcc0b020373a6ec621bd210a1226659c",
+      "size": 1595,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_create_user_devices.sql",
+      "sha256": "d873803a0c58ab81df54ed1996195867f8206aa0c699ae117c44471f1a864f7b",
+      "size": 818,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_gamification_badges.sql",
+      "sha256": "4f4ef29ac64817bfcfd65b4c62bf092fc91093a190282a617967012698080059",
+      "size": 6460,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_interactive_missions.sql",
+      "sha256": "9ee0165f793c0a8956ff2505111eebebf5d23c08d3678e06d7a49ae255555c3f",
+      "size": 5968,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_iot_wind.sql",
+      "sha256": "33493a77a95f7118378edbb19aca7ce1816acaceaa09e6c1c75ca876408362d8",
+      "size": 963,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_multiplayer_regatta.sql",
+      "sha256": "ed44fa85a851231ea256c55e2acbe7034e3a7fadee8d0b024da0e8d0f24a5d9a",
+      "size": 1733,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_srs_system.sql",
+      "sha256": "ebd5a0691ea4ffd12fed72d929a0608d75dec5f12e8a4c85187d13027e5f6fc2",
+      "size": 1570,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_study_planner.sql",
+      "sha256": "538f17ade8ed1ee91990eac5748116c15e1c4afe4fc2ed8ec5f65e017595d913",
+      "size": 1466,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523000000_update_bitacora_logbook.sql",
+      "sha256": "59aa4ddbd20c867f1c192604aef3e6aa899a9fe4762217dcd3babbd5c82497c6",
+      "size": 581,
+      "prefix": "20240523000000"
+    },
+    {
+      "filename": "20240523_feedback_system.sql",
+      "sha256": "a446a95b7712b6ea837d9a4f341b3efd93d3465db9b65b17aac19b67e6376956",
+      "size": 5306,
+      "prefix": "20240523"
+    },
+    {
+      "filename": "20240624000000_create_micro_lecciones.sql",
+      "sha256": "5669312e945a29829ba64e5f75c3cc4af8cfb211650c0c17ba81c229bd81415a",
+      "size": 1922,
+      "prefix": "20240624000000"
+    },
+    {
+      "filename": "20250223000000_atomic_enrollment.sql",
+      "sha256": "977dd6572d4456720e80dc3914a4386cd89bcf2d3c942ef8f8596ce3f008c018",
+      "size": 6982,
+      "prefix": "20250223000000"
+    },
+    {
+      "filename": "20250224000000_multitenancy_enforcement.sql",
+      "sha256": "34b89b01d2ae59d183d7baf7127451ba340efd697e8a475c218d2dbf7b6f0482",
+      "size": 7503,
+      "prefix": "20250224000000"
+    },
+    {
+      "filename": "20260217210508_remote_schema.sql",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "prefix": "20260217210508"
+    },
+    {
+      "filename": "20260218203000_weather_history.sql",
+      "sha256": "d89775545d02500ed6a578994b5da61b0bbee50ed80cccdbbf119e1cf6bcb4d4",
+      "size": 922,
+      "prefix": "20260218203000"
+    },
+    {
+      "filename": "20260219000000_fix_habilidades_slugs.sql",
+      "sha256": "8d0c2fe44e193d6309c508cfcd58acf3e1965fa955b0afbf991245bdb83d91cf",
+      "size": 10725,
+      "prefix": "20260219000000"
+    },
+    {
+      "filename": "20260219000000_fix_recursive_unlock_bug.sql",
+      "sha256": "1196564ce2e500aeb181ec9f1a045b4dbd64147d6992320686853a8cc9619da3",
+      "size": 2684,
+      "prefix": "20260219000000"
+    },
+    {
+      "filename": "20260220_create_bonos_system.sql",
+      "sha256": "0ff929a06be3790556bba1e23f17dd4fb4beff83b89faa9e11e11f5d018a902c",
+      "size": 4583,
+      "prefix": "20260220"
+    },
+    {
+      "filename": "20260221_platform_redesign.sql",
+      "sha256": "08d6bb85b311477dfddba3bb53536291f9eb88cd8aaf422db5eaa6599fdb27e1",
+      "size": 10171,
+      "prefix": "20260221"
+    },
+    {
+      "filename": "20260222000000_atomic_course_registration.sql",
+      "sha256": "09bf148dd0445f4688cc1dd5a00d27d5f487db27fab611f14b96450e27cde9a0",
+      "size": 3531,
+      "prefix": "20260222000000"
+    },
+    {
+      "filename": "20260222000000_create_bitacora_rutas.sql",
+      "sha256": "a7e31588c80493b4983f2278105631b1489971a7310c8f7fcf500e9910500bb4",
+      "size": 2060,
+      "prefix": "20260222000000"
+    },
+    {
+      "filename": "20260222000000_create_forum_tables.sql",
+      "sha256": "8c82b0c837642549889f8101b1db68d5c122b1a666a964e7dcfdf2e605990b60",
+      "size": 4435,
+      "prefix": "20260222000000"
+    },
+    {
+      "filename": "20260222000000_multi_tenancy.sql",
+      "sha256": "011a8556d65437e9a248c1678ad4738b49c13ef6396938e4d4fb83c962b8f7a1",
+      "size": 6927,
+      "prefix": "20260222000000"
+    },
+    {
+      "filename": "20260222120000_add_ripa_quiz.sql",
+      "sha256": "fb16f817e03efe5b25d31c3ae74214eec26f8659be876cf302f5db11c85d0b09",
+      "size": 53692,
+      "prefix": "20260222120000"
+    },
+    {
+      "filename": "20260222_add_bitacora_photos.sql",
+      "sha256": "a7cc87d8819ec8069da836fc05b4563ffe205b986472ed667493a75ad0633769",
+      "size": 1439,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_add_image_to_bonos.sql",
+      "sha256": "223a1b7c409338fd1bd4857e80736cd6c378083a74437ab50e267cb4839dc523",
+      "size": 783,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_gis_logbook.sql",
+      "sha256": "b8f3ad99d3dd0334fcc5e33dcbed60e466825be196c29213f0c5026d6c78cac7",
+      "size": 2502,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_leaderboard.sql",
+      "sha256": "81a3f7880571b30d8752bbc0860575c736296ed3fe5df10cf5f9921846dc2084",
+      "size": 869,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_leaderboard_system.sql",
+      "sha256": "6bc36694afc8350c3a9e7df3fb8bca108f770e5a6873ca8bc0cfd406a2ab4e46",
+      "size": 1561,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_mochila_dudas.sql",
+      "sha256": "a1c0ce00444a26e786481c4b0f405861b9d1fb7ed5c70688d959e910d6a74188",
+      "size": 1225,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_mochila_errores.sql",
+      "sha256": "7862f2020f216804d92926cde27007ae6e170bd201f1a1e9a690e6b585cdae86",
+      "size": 1218,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_module_qa_system.sql",
+      "sha256": "764367ae144f7459f13fa79e0e12e281ef14a4e2fb4ecbd1f090f8a8531a7371",
+      "size": 7535,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_peer_review_system.sql",
+      "sha256": "a207712af7163e0696f1c48ee7ef7df7bae17083dd7305b425667b9975f957b8",
+      "size": 4770,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_regatta_multiplayer.sql",
+      "sha256": "8713fbf16e0222d7bb65e75052ffde367329cf23e540074c5df4236232068a60",
+      "size": 1663,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_semantic_cache.sql",
+      "sha256": "4ef73f20619e7f90668b5536485ea47ab36e15114af62262b2b77740cfffa10d",
+      "size": 1265,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_srs_system.sql",
+      "sha256": "db24b7ab50a64fc75510e31e2c1d113219ce73859fa7a0bf19af2e62f9d2f0b0",
+      "size": 5642,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_study_planner.sql",
+      "sha256": "2d49de8f2528446c70138f8600efa5e82b8df2d1c90fa5f4d60961eaffa41429",
+      "size": 2615,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260222_token_metering.sql",
+      "sha256": "78cfa447fc9bd151484f5992b87de82b16d97d16a834097876557966b67c3174",
+      "size": 966,
+      "prefix": "20260222"
+    },
+    {
+      "filename": "20260223000000_mission_progress.sql",
+      "sha256": "22364b82b33ac0939a83b4c995bc4e91cd0b4f2fc16292098213939b4953a007",
+      "size": 879,
+      "prefix": "20260223000000"
+    },
+    {
+      "filename": "20260325000000_public_profiles.sql",
+      "sha256": "7cc47e72a0b525b3763053899fae45dce9782b6257e555508cf4638628b9cdeb",
+      "size": 1703,
+      "prefix": "20260325000000"
+    },
+    {
+      "filename": "20260326000000_photo_voting_system.sql",
+      "sha256": "f91abc3b44edf979b52eb55f1614501ad64e1fd3417d863c4f9fe494e55b6beb",
+      "size": 5165,
+      "prefix": "20260326000000"
+    },
+    {
+      "filename": "20260401000000_security_remediation_rls.sql",
+      "sha256": "41abd869e26b03c7472beda6d28e36425abb4c2be97beffc696c8dd873d1850b",
+      "size": 3353,
+      "prefix": "20260401000000"
+    },
+    {
+      "filename": "20260401000001_security_remediation_rpc_and_integrity.sql",
+      "sha256": "0635ca23de7b62ae0e1a225e710d598e3de1b502aeb1600ee458ffe81ef105c7",
+      "size": 5908,
+      "prefix": "20260401000001"
+    },
+    {
+      "filename": "20260402000000_mission13_db_remediation.sql",
+      "sha256": "3e02bf616713324f55523d4a009d1d1587b385c1332beb089d53ec85eb44461b",
+      "size": 10868,
+      "prefix": "20260402000000"
+    },
+    {
+      "filename": "20260403000000_notion_m2m_idempotency.sql",
+      "sha256": "a92b2b50fefde50e49948f738ecc72e55a140fd8d169473b3234911a916bd7aa",
+      "size": 1229,
+      "prefix": "20260403000000"
+    },
+    {
+      "filename": "20260403000001_notion_m2m_trigger_candidate.sql",
+      "sha256": "bb86be27722c998af982834f5249cf09cc1b6942c78263018f5698b839ccf3ce",
+      "size": 1849,
+      "prefix": "20260403000001"
+    }
+  ]
+}

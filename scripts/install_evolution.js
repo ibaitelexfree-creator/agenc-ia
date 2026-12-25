@@ -1,5 +1,15 @@
 const { Client } = require('ssh2');
 
+const sshHost = process.env.VPS_HOST || '76.13.52.6';
+const sshUser = process.env.VPS_USER || 'root';
+const sshPassword = process.env.VPS_SSH_PASSWORD;
+const evolutionApiKey = process.env.EVOLUTION_API_KEY;
+const evolutionPgPassword = process.env.EVOLUTION_PG_PASSWORD;
+
+if (!sshPassword || !evolutionApiKey || !evolutionPgPassword) {
+  throw new Error('Missing required environment variables: VPS_SSH_PASSWORD, EVOLUTION_API_KEY, EVOLUTION_PG_PASSWORD');
+}
+
 const conn = new Client();
 conn.on('ready', () => {
     console.log('Client :: ready');
@@ -16,11 +26,11 @@ echo "services:
       - SERVER_TYPE=http
       - SERVER_PORT=8080
       - AUTH_TYPE=apikey
-      - API_KEY=N8N_MISSIONCONTROL_2026_SECRET
+      - API_KEY=${evolutionApiKey}
       - REDIS_ENABLED=true
       - REDIS_URI=redis://redis-evolution:6379/1
       - DATABASE_PROVIDER=postgresql
-      - DATABASE_CONNECTION_URI=postgresql://user:pass@postgres-evolution:5432/evolution?schema=public
+      - DATABASE_CONNECTION_URI=postgresql://user:${evolutionPgPassword}@postgres-evolution:5432/evolution?schema=public
 
   redis-evolution:
     image: redis:alpine
@@ -33,7 +43,7 @@ echo "services:
     restart: always
     environment:
       - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=pass
+      - POSTGRES_PASSWORD=${evolutionPgPassword}
       - POSTGRES_DB=evolution
 " > docker-compose.yml
 
@@ -49,8 +59,8 @@ docker compose up -d || docker-compose up -d`, (err, stream) => {
         });
     });
 }).connect({
-    host: '76.13.52.6',
+    host: sshHost,
     port: 22,
-    username: 'root',
-    password: 'Ab794146352303-'
+    username: sshUser,
+    password: sshPassword
 });

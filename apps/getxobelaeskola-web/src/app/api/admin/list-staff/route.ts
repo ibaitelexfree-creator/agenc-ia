@@ -1,4 +1,5 @@
 import { requireInstructor } from '@/lib/auth-guard';
+import { sanitizePostgrestFilter } from '@/lib/security/validation';
 import { NextResponse } from 'next/server';
 
 export async function GET(request: Request) {
@@ -7,7 +8,7 @@ export async function GET(request: Request) {
         if (authError) return authError;
 
         const { searchParams } = new URL(request.url);
-        const query = searchParams.get('q') || '';
+        const query = sanitizePostgrestFilter(searchParams.get('q'));
 
         let dbQuery = supabaseAdmin
             .from('profiles')

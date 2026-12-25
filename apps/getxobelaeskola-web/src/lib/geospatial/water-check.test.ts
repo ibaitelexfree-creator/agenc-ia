@@ -67,6 +67,7 @@ describe('isPointInWater', () => {
         if ((mod as any)._reloadWaterData_TEST_ONLY) {
             (mod as any)._reloadWaterData_TEST_ONLY();
         }
+        await mod.initializeSpatialIndex();
         return mod.isPointInWater;
     }
 

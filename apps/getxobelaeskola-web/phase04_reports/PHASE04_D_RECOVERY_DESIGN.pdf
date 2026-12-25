@@ -1,0 +1,32 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 803 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 04 ? WORKSTREAM D: SAFE RECOVERY DESIGN) Tj T*
+() Tj T*
+(## Recommended Solution: Option 1 ? Configure `DATABASE_URL` in `/opt/getxo-sailing/.env`) Tj T*
+(- **What must change:** Add `DATABASE_URL="<supabase_postgres_connection_string>"` to `/op) Tj T*
+(t/getxo-sailing/.env` \(and `AEMET_API_KEY` if desired\).) Tj T*
+(- **Affected files:** `/opt/getxo-sailing/.env` only.) Tj T*
+(- **Restarts required:** **None** \(the cron invokes `node` fresh every 5 minutes\).) Tj T*
+(- **Estimated execution time:** < 2 minutes.) Tj T*
+(- **Data-loss risk:** **Zero** \(uses `ON CONFLICT \(key\) DO UPDATE` on `api_cache` and `INS) Tj T*
+(ERT` on `weather_history`\).) Tj T*
+(- **Rollback plan:** Remove the added `DATABASE_URL` line from `/opt/getxo-sailing/.env`.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1163
+%%EOF

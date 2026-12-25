@@ -18,7 +18,10 @@ export function useParallaxLayers(
     layoutEffect: false,
   } as any)
 
-  return layers.map((layer) =>
-    useTransform(scrollYProgress, [0, 1], ['0%', `${-layer.speed * 40}%`])
-  )
+  const t0 = useTransform(scrollYProgress, [0, 1], ['0%', `${-(layers[0]?.speed ?? 0) * 40}%`])
+  const t1 = useTransform(scrollYProgress, [0, 1], ['0%', `${-(layers[1]?.speed ?? 0) * 40}%`])
+  const t2 = useTransform(scrollYProgress, [0, 1], ['0%', `${-(layers[2]?.speed ?? 0) * 40}%`])
+  const t3 = useTransform(scrollYProgress, [0, 1], ['0%', `${-(layers[3]?.speed ?? 0) * 40}%`])
+
+  return [t0, t1, t2, t3].slice(0, layers.length)
 }

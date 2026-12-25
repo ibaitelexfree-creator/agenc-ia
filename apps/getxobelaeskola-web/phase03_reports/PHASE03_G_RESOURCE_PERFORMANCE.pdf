@@ -1,0 +1,37 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 886 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM G: RESOURCE AND PERFORMANCE AUDIT) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(| Resource | Current Usage | Previous Baseline | Change | Assessment |) Tj T*
+(|---|---|---|---|---|) Tj T*
+(| RAM | 3,129 MiB used / 7,940 MiB total \(4,811 MiB avail\) | Unavailable | N/A | Healthy |) Tj T*
+(| Swap | 1,309 MiB used / 6,143 MiB total | Unavailable | N/A | Healthy |) Tj T*
+(| Disk \(`/dev/sda1`\) | 60G used / 96G total \(63%, 37G free\) | Unavailable | N/A | Healthy ) Tj T*
+(|) Tj T*
+(| Docker Images | 30.8 GB total \(27.22 GB / 88% reclaimable\) | Unavailable | N/A | Optimiz) Tj T*
+(ation opportunity |) Tj T*
+(| Docker Build Cache | 10.49 GB total \(6.135 GB reclaimable\) | Unavailable | N/A | Optimiz) Tj T*
+(ation opportunity |) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS**. No pruning was performed.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1246
+%%EOF

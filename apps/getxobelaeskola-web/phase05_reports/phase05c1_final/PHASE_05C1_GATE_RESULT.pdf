@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 1322 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 05C.1 - GATE RESULT) Tj T*
+(Timestamp: 2026-12-20 21:55 +07 \(inspection run 2026-12-20T14:48:35Z\)) Tj T*
+(Mode: READ-ONLY \(BEGIN READ ONLY, SELECT/catalog only\). No secrets.) Tj T*
+(Evidence: phase05_reports/phase05c1-result.json \(13,756 B; first line is an ls header from) Tj T*
+( the SSH copy, JSON body intact\)) Tj T*
+() Tj T*
+(## Decision: PASS for the inspection; existing tables cannot be reused \(FAIL as substitute) Tj T*
+(s\). Overall gate: CONDITIONAL PASS, pending your approval of the proposed SQL.) Tj T*
+() Tj T*
+(| Check | Verdict |) Tj T*
+(|---|---|) Tj T*
+(| Read-only inspection of both tables complete | PASS |) Tj T*
+(| weather_logs can serve as weather_history | FAIL |) Tj T*
+(| processed_weather_alerts can serve any needed table | FAIL |) Tj T*
+(| Proposed SQL prepared, not executed | PASS |) Tj T*
+(| App/prod/DEVELOP impact analyzed | PASS \(static\) |) Tj T*
+(| Security observation: anon/authenticated TRUNCATE grants on weather_logs | WARNING |) Tj T*
+(| Changes made to DB/VPS/files/services | NONE |) Tj T*
+() Tj T*
+(Protected services \(n8n, Evolution API, Qdrant, Traefik, production, DEVELOP, staging\), .e) Tj T*
+(nv, sync script and cron: untouched.) Tj T*
+(Stopped. Waiting for explicit approval before executing any modifying SQL.) Tj T*
+ET
+endstream endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer << /Size 6 /Root 1 0 R >>
+startxref
+1683
+%%EOF

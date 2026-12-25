@@ -1,5 +1,8 @@
 import axios from 'axios';
-const key = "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";
+const key = process.env.OPENROUTER_API_KEY;
+if (!key) {
+    throw new Error('Missing required environment variable: OPENROUTER_API_KEY');
+}
 const model = "openai/text-embedding-3-small";
 
 async function test() {

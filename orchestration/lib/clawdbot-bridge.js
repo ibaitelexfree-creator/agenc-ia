@@ -23,7 +23,7 @@ const execAsync = promisify(exec);
 
 const GATEWAY_HOST = 'localhost';
 const GATEWAY_PORT = 18789;
-const GATEWAY_TOKEN = 'clawdebot-fixed';
+const GATEWAY_TOKEN = process.env.OPENCLAW_GATEWAY_TOKEN || process.env.CLAWDBOT_GATEWAY_TOKEN;
 
 export class ClawdeBotBridge extends EventEmitter {
     constructor(options = {}) {
@@ -203,6 +203,9 @@ export class ClawdeBotBridge extends EventEmitter {
      * Make HTTP request to the OpenClaw gateway
      */
     _request(method, path, body, timeout = 30000) {
+        if (!this.token) {
+            return Promise.reject(new Error('Missing required environment variable: OPENCLAW_GATEWAY_TOKEN'));
+        }
         return new Promise((resolve, reject) => {
             const data = body ? JSON.stringify(body) : null;
 

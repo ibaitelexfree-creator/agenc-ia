@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth-guard';
 import { withCors, corsHeaders } from '@/lib/api-headers';
+import { sanitizePublicAvatarUrl } from '@/lib/security/privacy-sanitizer';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,11 +23,11 @@ export async function GET(request: Request) {
 
         const supabase = createClient();
 
-        // Fetch top 50 users for the leaderboard
+        // Fetch top 50 users for the leaderboard (fail closed: only public or anonymous)
         const { data: topUsers, error: dbError } = await supabase
             .from('profiles')
             .select('id, nombre, apellidos, avatar_url, xp, total_xp, current_streak, modules_completed, leaderboard_visibility')
-            .neq('leaderboard_visibility', 'private')
+            .in('leaderboard_visibility', ['public', 'anonymous'])
             .order('total_xp', { ascending: false })
             .limit(50);
 
@@ -35,11 +36,14 @@ export async function GET(request: Request) {
             return withCors(NextResponse.json({ error: 'Error loading leaderboard' }, { status: 500 }), request);
         }
 
-        // Process users (mask anonymous)
-        const leaderboard = (topUsers || []).map((p, index) => {
+        // Process users (fail closed on NULL/unknown visibility, mask anonymous, never expose real UUIDs for other anonymous users)
+        const leaderboard = (topUsers || [])
+            .filter((p) => p.leaderboard_visibility === 'public' || p.leaderboard_visibility === 'anonymous')
+            .map((p, index) => {
+            const isCurrentUser = p.id === user.id;
             if (p.leaderboard_visibility === 'anonymous') {
                 return {
-                    id: p.id,
+                    id: isCurrentUser ? p.id : null,
                     rank: index + 1,
                     nombre: 'Navegante Anónimo',
                     apellidos: '',
@@ -47,7 +51,7 @@ export async function GET(request: Request) {
                     total_xp: p.total_xp,
                     current_streak: p.current_streak,
                     modules_completed: p.modules_completed || 0,
-                    is_current_user: p.id === user.id
+                    is_current_user: isCurrentUser
                 };
             }
             return {
@@ -55,11 +59,11 @@ export async function GET(request: Request) {
                 rank: index + 1,
                 nombre: p.nombre,
                 apellidos: p.apellidos,
-                avatar_url: p.avatar_url,
+                avatar_url: sanitizePublicAvatarUrl(p.avatar_url),
                 total_xp: p.total_xp,
                 current_streak: p.current_streak,
                 modules_completed: p.modules_completed || 0,
-                is_current_user: p.id === user.id
+                is_current_user: isCurrentUser
             };
         });
 
@@ -79,7 +83,7 @@ export async function GET(request: Request) {
                     rank: (count || 0) + 1,
                     nombre: profile?.nombre || '',
                     apellidos: profile?.apellidos || '',
-                    avatar_url: profile?.avatar_url || null,
+                    avatar_url: sanitizePublicAvatarUrl(profile?.avatar_url),
                     total_xp: profile?.total_xp || 0,
                     current_streak: profile?.current_streak || 0,
                     modules_completed: profile?.modules_completed || 0,

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { sanitizePublicAvatarUrl } from '@/lib/security/privacy-sanitizer';
 
 export async function GET(
     request: NextRequest,
@@ -43,7 +44,30 @@ export async function GET(
             return NextResponse.json({ error: 'Question not found' }, { status: 404 });
         }
 
-        return NextResponse.json({ question });
+        const sanitizeAuthor = (author: any) => {
+            if (!author) return author;
+            return {
+                nombre: author.nombre,
+                apellidos: author.apellidos ? `${String(author.apellidos).charAt(0)}.` : '',
+                avatar_url: sanitizePublicAvatarUrl(author.avatar_url),
+                rol: author.rol,
+            };
+        };
+
+        const sanitizedQuestion = question
+            ? {
+                  ...question,
+                  profiles: sanitizeAuthor(question.profiles),
+                  foro_respuestas: Array.isArray(question.foro_respuestas)
+                      ? question.foro_respuestas.map((r: any) => ({
+                            ...r,
+                            profiles: sanitizeAuthor(r.profiles),
+                        }))
+                      : question.foro_respuestas,
+              }
+            : question;
+
+        return NextResponse.json({ question: sanitizedQuestion });
     } catch (e: any) {
         return NextResponse.json({ error: e.message }, { status: 500 });
     }

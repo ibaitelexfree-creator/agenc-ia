@@ -1,0 +1,3 @@
+# PHASE 10F-18 — PRE-FLIGHT REPORT
+- **config.toml SHA-256 (before):** `3783066733E043D4970F30941D276FCD8623811605A79EA56CAE3BBC861DDBCA`
+- **Port 54332:** Free | **getxo-sec-test (54322):** Running (`Up 38 hours`)

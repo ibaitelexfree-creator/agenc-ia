@@ -1,0 +1,334 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >> endobj
+3 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >> endobj
+5 0 obj << /Length 3132 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? MASTER HANDOVER REPORT) Tj T*
+() Tj T*
+(**Host:** `srv1368175` \(Ubuntu 24.04.3 LTS\)  ) Tj T*
+(**Final Acceptance Decision:** **CONDITIONAL PASS**  ) Tj T*
+(**Conditions:** \(1\) Resolve `ECONNREFUSED 127.0.0.1:5432` in `/opt/getxo-sailing/scripts/s) Tj T*
+(ync-environmental-data.js` \(`DATABASE_URL`\); \(2\) Note 3 empty Phase 02 backup archives \(`o) Tj T*
+(rchestrator_db*.sql.gz`, `orchestration_qdrant-data.tar.gz`\).) Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM A: FINAL VPS INVENTORY) Tj T*
+() Tj T*
+(## Objective) Tj T*
+(Reconcile the actual Docker state of `srv1368175` against the Phase 02 Master Handover \(wh) Tj T*
+(ich reported 11 running / 3 exited while listing 12 running\).) Tj T*
+() Tj T*
+(## Scope & Methodology) Tj T*
+(Read-only inspection via `docker ps -a`, `docker compose ls -a`, and container counts.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- **Total containers:** 15) Tj T*
+(- **Running:** 12) Tj T*
+(- **Exited:** 3) Tj T*
+(- **Paused:** 0) Tj T*
+() Tj T*
+(| Container | Status | Application | Network | Published Ports | Persistence | Verdict |) Tj T*
+(|---|---|---|---|---|---|---|) Tj T*
+(| `qdrant-independent` | Up 3 hours | Qdrant | `qdrant-net` | `127.0.0.1:6335->6333`, `127) Tj T*
+(.0.0.1:6336->6334` | `/opt/qdrant/storage` | PASS |) Tj T*
+(| `getxo-web` | Up 2 days | Getxo Bela Eskola Prod | `repo_default` | `3000/tcp` | Repo/DB) Tj T*
+( | PASS |) Tj T*
+(| `getxo-web-develop` | Up 4 days | Getxo Bela Eskola DEV | `getxo-develop_default` | `300) Tj T*
+(0/tcp` | Repo/DB | PASS |) Tj T*
+(| `getxo-web-staging` | Up 2 weeks \(healthy\) | Getxo Bela Eskola Staging | `getxo-staging_) Tj T*
+(default` | `127.0.0.1:3005->3000` | Repo/DB | PASS |) Tj T*
+(| `evolution_api` | Up 2 weeks | Evolution API | `evolution-api_default` | `127.0.0.1:8080) Tj T*
+(->8080` | Volume | PASS |) Tj T*
+(| `postgres_evolution` | Up 2 weeks | Evolution Postgres | `evolution-api_default` | `5432) Tj T*
+(/tcp` | Volume | PASS |) Tj T*
+(| `redis_evolution` | Up 2 weeks | Evolution Redis | `evolution-api_default` | `6379/tcp` ) Tj T*
+(| Volume | PASS |) Tj T*
+(| `n8n-n8n-1` | Up 2 weeks | n8n | `n8n_default` | `127.0.0.1:5678->5678` | Volume | PASS ) Tj T*
+(\(Protected\) |) Tj T*
+(| `n8n-n8n-worker-1` | Up 2 weeks | n8n Worker | `n8n_default` | `5678/tcp` | Volume | PAS) Tj T*
+(S \(Protected\) |) Tj T*
+(| `n8n-postgres` | Up 2 weeks | n8n Postgres | `n8n_default` | `5432/tcp` | Volume | PASS ) Tj T*
+(\(Protected\) |) Tj T*
+(| `redis` | Up 2 weeks | n8n Redis | `n8n_default` | `6379/tcp` | Volume | PASS \(Protected) Tj T*
+(\) |) Tj T*
+(| `n8n-traefik-1` | Up 2 weeks | Traefik | `n8n_default` | `0.0.0.0:80->80`, `0.0.0.0:443-) Tj T*
+(>443` | `/letsencrypt` | PASS \(Protected\) |) Tj T*
+(| `qdrant-standalone` | Exited \(255\) 7 months ago | Legacy Qdrant | - | `6333-6334` \(inact) Tj T*
+(ive\) | Legacy | PRESERVED |) Tj T*
+(| `qdrant` | Exited \(143\) 9 months ago | Legacy Qdrant | - | - | Legacy | PRESERVED |) Tj T*
+(| `n8n-import` | Exited \(0\) 10 months ago | n8n Import | - | - | - | PRESERVED \(Protected\)) Tj T*
+ET
+endstream endobj
+6 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >> endobj
+7 0 obj << /Length 3049 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+( |) Tj T*
+() Tj T*
+(## Findings & Status) Tj T*
+(- Discrepancy resolved: **12 running + 3 exited = 15 total** \(Phase 02 miscounted 12 as 11) Tj T*
+(\).) Tj T*
+(- **Status: PASS**. Protected resources were not modified.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM B: QDRANT INDEPENDENT SERVICE VALIDATION) Tj T*
+() Tj T*
+(## Objective) Tj T*
+(Validate `qdrant-independent` health, authentication, network exposure, functional vector ) Tj T*
+(operations, legacy datasets, and image version.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(1. **Service Health \(B1\):** `http://127.0.0.1:6335/healthz` -> `HTTP 200` \(`healthz check ) Tj T*
+(passed`\). Restart policy: `unless-stopped`.) Tj T*
+(2. **Authentication \(B2\):**) Tj T*
+(   - Unauthenticated `GET /collections` -> `HTTP 401`.) Tj T*
+(   - Authenticated `GET /collections` \(using `QDRANT_API_KEY` from `/opt/qdrant/.env`, per) Tj T*
+(ms `-rw------- root:root`\) -> `HTTP 200` \(`{"result":{"collections":[]},"status":"ok"}`\).) Tj T*
+(   - API key was never printed or logged.) Tj T*
+(3. **Network Exposure \(B3\):** Bound strictly to `127.0.0.1:6335` \(REST\) and `127.0.0.1:633) Tj T*
+(6` \(gRPC\). Not exposed on `0.0.0.0`. SSH tunnel `ssh -N -L 6335:127.0.0.1:6335 vps` is via) Tj T*
+(ble.) Tj T*
+(4. **Functional Vector Test \(B4\):**) Tj T*
+(   - Created collection `phase03_verification_20261220` \(`HTTP 200`\).) Tj T*
+(   - Inserted point `id: 1` with vector `[0.1, 0.2, 0.3, 0.4]` and payload `{"phase":"03",) Tj T*
+("test":true}` \(`HTTP 200`\).) Tj T*
+(   - Retrieved point `1` \(`HTTP 200`, cosine-normalized vector `[0.18257418, 0.36514837, 0) Tj T*
+(.5477226, 0.73029673]`\).) Tj T*
+(   - Collection left intact for authorized cleanup.) Tj T*
+(5. **Legacy Datasets \(B5\):**) Tj T*
+(   - `/root/getxobelaeskola/data/qdrant` \(326M\): `core__code`, `getxo__code`, `getxobelaes) Tj T*
+(kola_code`.) Tj T*
+(   - `/opt/antigravity/qdrant` \(1.7G\): 16 collections \(`agenc_ia__code`, `agenc_ia__conver) Tj T*
+(sations`, `cerebro__code`, `core__conversations`, `core__decisions`, `getxo__calendario`, ) Tj T*
+(`getxo__conversations`, `getxo__emails`, `getxobelaeskola__code`, `ide__learnings_negative) Tj T*
+(`, `ide__learnings_positive`, `local__conversations`, `test__*`\).) Tj T*
+(   - Recommendation: Use Qdrant snapshot API or `qdrant-client` scroll+upsert from a tempo) Tj T*
+(rary read-only container to migrate desired collections into `qdrant-independent`.) Tj T*
+(6. **Image Version \(B6\):** Running `qdrant/qdrant:latest` \(`sha256:f1c7272cdac52b38c1a0e89) Tj T*
+(313922d940ba50afd90d593a1605dbbc214e66ffb`\). Risk: unexpected breaking upgrades. Recommend) Tj T*
+(ation: Pin to explicit semver tag \(e.g. `qdrant/qdrant:v1.12.x`\).) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS** \(with INFO/LOW recommendation to pin `:latest`\). Protected resources we) Tj T*
+(re not modified.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM C: FIREWALL AND DOCKER NETWORK SECURITY) Tj T*
+ET
+endstream endobj
+8 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >> endobj
+9 0 obj << /Length 2637 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+() Tj T*
+(## Objective) Tj T*
+(Verify UFW, iptables, listening sockets, and Docker network exposure.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- **UFW:** Active. Default: `deny \(incoming\)`, `allow \(outgoing\)`, `deny \(routed\)`. Allowe) Tj T*
+(d: `22/tcp`, `80/tcp`, `443/tcp` \(IPv4 & IPv6\).) Tj T*
+(- **Public Listening Sockets \(`ss -tulpn`\):**) Tj T*
+(  - `0.0.0.0:22` / `[::]:22` \(`sshd`\) ? SSH access.) Tj T*
+(  - `0.0.0.0:80` / `[::]:80` \(`docker-proxy` -> `n8n-traefik-1`\) ? HTTP redirect to HTTPS.) Tj T*
+(  - `0.0.0.0:443` / `[::]:443` \(`docker-proxy` -> `n8n-traefik-1`\) ? HTTPS reverse proxy.) Tj T*
+(- **Localhost-Only Sockets \(`127.0.0.1`\):**) Tj T*
+(  - `5678` \(n8n\), `8080` \(Evolution API\), `3005` \(Staging\), `6335` & `6336` \(Qdrant\), `655) Tj T*
+(29` & `1721` \(monarx-agent\), `53` \(systemd-resolve\).) Tj T*
+(- **iptables `DOCKER-USER`:** Empty \(no custom rules\), but all non-Traefik container ports) Tj T*
+( are bound to `127.0.0.1`, preventing external access.) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS**. No unexpected public database or management ports.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM D: TRAEFIK SECURITY REVIEW) Tj T*
+() Tj T*
+(## Objective) Tj T*
+(Assess actual exposure of `--api.insecure=true` on `n8n-traefik-1` without modifying n8n.) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- `n8n-traefik-1` Cmd includes `--api.insecure=true`.) Tj T*
+(- Published ports: `0.0.0.0:80->80/tcp`, `0.0.0.0:443->443/tcp` \(port `8080` is NOT publis) Tj T*
+(hed by Traefik\).) Tj T*
+(- Host `127.0.0.1:8080/api/overview` returned `HTTP 404` \(port `127.0.0.1:8080` is occupie) Tj T*
+(d by `evolution_api`, not Traefik\).) Tj T*
+(- **Distinction:**) Tj T*
+(  - Insecure API enabled: **YES** \(inside container\).) Tj T*
+(  - Reachable from host: **NO** \(port 8080 not published\).) Tj T*
+(  - Reachable publicly: **NO**.) Tj T*
+(  - Reachable from `n8n_default` Docker network: **YES** \(on container IP `172.18.0.7:8080) Tj T*
+(` from other containers on `n8n_default`\).) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS** \(Low risk; isolated to `n8n_default` internal network\). Protected n8n w) Tj T*
+(as not modified.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM E: PRESERVED SERVICES HEALTH CHECK) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(| Service | Endpoint / Container | Result | Status |) Tj T*
+(|---|---|---|---|) Tj T*
+(| Getxo Bela Eskola Prod | `https://getxobelaeskola.com` \(`getxo-web`\) | `HTTP 307` -> `/e) Tj T*
+(s/` | **PASS** |) Tj T*
+ET
+endstream endobj
+10 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >> endobj
+11 0 obj << /Length 2648 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(| Getxo Bela Eskola DEV | `https://develop.controlmanager.cloud` \(`getxo-web-develop`\) | `) Tj T*
+(HTTP 307` -> `/es/` | **PASS** |) Tj T*
+(| Staging | `http://127.0.0.1:3005` \(`getxo-web-staging`\) | `HTTP 307` -> `/es/`, commit `) Tj T*
+(304371a6`, 43.84 MiB RAM | **PASS** |) Tj T*
+(| n8n | `https://n8n.srv1368175.hstgr.cloud` \(`n8n-n8n-1`\) | `HTTP 200` | **PASS** |) Tj T*
+(| Evolution API | `http://127.0.0.1:8080` \(`evolution_api`, `postgres_evolution`, `redis_e) Tj T*
+(volution`\) | `HTTP 200`, all 3 Up 2 weeks | **PASS** |) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS**. All preserved services are operational.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM F: ENVIRONMENTAL CRON VERIFICATION) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- Root crontab contains:) Tj T*
+(  `*/5 * * * * cd /opt/getxo-sailing && /usr/bin/node scripts/sync-environmental-data.js >) Tj T*
+(> /opt/getxo-sailing/logs/sync.log 2>&1`) Tj T*
+(- `/opt/getxo-sailing/logs/sync.log` was updated at `Dec 20 11:15` \(439,484 bytes\), confir) Tj T*
+(ming the cron runs every 5 minutes.) Tj T*
+(- **CRITICAL FINDING:** `tail -n 15 /opt/getxo-sailing/logs/sync.log` shows `Error: connec) Tj T*
+(t ECONNREFUSED 127.0.0.1:5432`.) Tj T*
+(- `sync-environmental-data.js` uses `process.env.DATABASE_URL` to connect to PostgreSQL on) Tj T*
+( `127.0.0.1:5432`. Since no PostgreSQL is listening on `127.0.0.1:5432` on the host, the s) Tj T*
+(ync fails on every run.) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: FAIL** \(Cron executes on schedule, but database connection to `127.0.0.1:5432`) Tj T*
+( fails\). Protected `/opt/getxo-sailing` was not modified.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM G: RESOURCE AND PERFORMANCE AUDIT) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(| Resource | Current Usage | Previous Baseline | Change | Assessment |) Tj T*
+(|---|---|---|---|---|) Tj T*
+(| RAM | 3,129 MiB used / 7,940 MiB total \(4,811 MiB avail\) | Unavailable | N/A | Healthy |) Tj T*
+(| Swap | 1,309 MiB used / 6,143 MiB total | Unavailable | N/A | Healthy |) Tj T*
+(| Disk \(`/dev/sda1`\) | 60G used / 96G total \(63%, 37G free\) | Unavailable | N/A | Healthy ) Tj T*
+(|) Tj T*
+(| Docker Images | 30.8 GB total \(27.22 GB / 88% reclaimable\) | Unavailable | N/A | Optimiz) Tj T*
+(ation opportunity |) Tj T*
+(| Docker Build Cache | 10.49 GB total \(6.135 GB reclaimable\) | Unavailable | N/A | Optimiz) Tj T*
+(ation opportunity |) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS**. No pruning was performed.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+ET
+endstream endobj
+12 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >> endobj
+13 0 obj << /Length 2764 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+(# PHASE 03 ? WORKSTREAM H: BACKUP INTEGRITY VERIFICATION) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- Directory `/root/backups/phase02_2026-12-20/` exists with `drwx------` \(`root:root`\).) Tj T*
+(- `sha256sum -c SHA256SUMS` returned **OK** for all 12 files.) Tj T*
+(- **Data Content Finding:**) Tj T*
+(  - `opt_antigravity_qdrant.tar.gz` \(318 MB\) and `root_getxobelaeskola_qdrant.tar.gz` \(272) Tj T*
+( MB\) are substantial.) Tj T*
+(  - `orchestrator_db.sql.gz` \(40 bytes\), `orchestrator_db_dumpall.sql.gz` \(48 bytes\), and ) Tj T*
+(`orchestration_qdrant-data.tar.gz` \(403 bytes\) are effectively empty.) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: WARNING** \(Checksums valid, but 3 orchestrator/qdrant backup archives contain ) Tj T*
+(no meaningful data\).) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM I: SECURITY AND CLEANUP COMPLETENESS) Tj T*
+() Tj T*
+(## Actual Results & Evidence) Tj T*
+(- Systemd services: None belonging to removed apps.) Tj T*
+(- Processes: None belonging to removed apps \(`ollama` username in `ps aux` is only UID map) Tj T*
+(ping for `n8n-postgres` and `redis` containers\).) Tj T*
+(- Directories: None in `/opt/*` or `/root/*` for removed apps.) Tj T*
+(- Exited containers: `qdrant-standalone`, `qdrant`, `n8n-import` \(all intentionally preser) Tj T*
+(ved\).) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: PASS**. No active orphans of removed applications found.) Tj T*
+() Tj T*
+() Tj T*
+(---) Tj T*
+() Tj T*
+(# PHASE 03 ? WORKSTREAM J: FINAL SECURITY ASSESSMENT) Tj T*
+() Tj T*
+(## Consolidated Findings) Tj T*
+(| ID | Severity | Description | Affected Service | Recommended Remediation | Auth Required) Tj T*
+( |) Tj T*
+(|---|---|---|---|---|---|) Tj T*
+(| F-01 | HIGH | Environmental sync cron fails with `ECONNREFUSED 127.0.0.1:5432` | `/opt/g) Tj T*
+(etxo-sailing` | Update `DATABASE_URL` in `/opt/getxo-sailing/.env` to point to active DB |) Tj T*
+( Yes |) Tj T*
+(| F-02 | LOW | `qdrant-independent` uses `:latest` tag | `qdrant-independent` | Pin to exp) Tj T*
+(licit semver tag \(e.g. `v1.12.x`\) | Yes |) Tj T*
+(| F-03 | LOW | 33.3 GB reclaimable Docker images/build cache | Docker host | Run `docker i) Tj T*
+(mage prune` / `docker builder prune` with approval | Yes |) Tj T*
+(| F-04 | INFO | 3 Phase 02 backup archives are empty \(40-403 bytes\) | Backups | Note that ) Tj T*
+(Jules DB/Qdrant backups are empty | No |) Tj T*
+(| F-05 | INFO | Traefik `--api.insecure=true` enabled on `n8n_default` | `n8n-traefik-1` |) Tj T*
+( Keep as-is due to n8n protection; not exposed to host/internet | No |) Tj T*
+() Tj T*
+(## Status) Tj T*
+(- **Status: CONDITIONAL PASS** \(Security posture is strong; operational fix needed for F-0) Tj T*
+(1\).) Tj T*
+ET
+endstream endobj
+14 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >> endobj
+15 0 obj << /Length 60 >> stream
+BT /F1 9 Tf 40 760 Td 13 TL
+() Tj T*
+() Tj T*
+(---) Tj T*
+ET
+endstream endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000148 00000 n 
+0000000216 00000 n 
+0000000342 00000 n 
+0000003526 00000 n 
+0000003652 00000 n 
+0000006753 00000 n 
+0000006879 00000 n 
+0000009568 00000 n 
+0000009696 00000 n 
+0000012397 00000 n 
+0000012525 00000 n 
+0000015342 00000 n 
+0000015470 00000 n 
+trailer << /Size 16 /Root 1 0 R >>
+startxref
+15581
+%%EOF

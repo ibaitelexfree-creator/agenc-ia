@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { NextResponse } from 'next/server';
 import { withCors, corsHeaders } from '@/lib/api-headers';
+import { sanitizePublicAvatarUrl } from '@/lib/security/privacy-sanitizer';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +27,7 @@ export async function GET(request: Request, { params }: { params: { userId: stri
         const supabaseAdmin = createAdminClient();
         const { data, error: profileError } = await supabaseAdmin
             .from('profiles')
-            .select('*')
+            .select('id, nombre, apellidos, avatar_url, bio, created_at, is_public')
             .eq('id', userId)
             .single();
 
@@ -180,7 +181,7 @@ export async function GET(request: Request, { params }: { params: { userId: stri
             user: {
                 id: profile.id,
                 full_name: profile.nombre ? `${profile.nombre} ${profile.apellidos || ''}`.trim() : 'Navegante',
-                avatar_url: profile.avatar_url,
+                avatar_url: sanitizePublicAvatarUrl(profile.avatar_url),
                 bio: profile.bio || '', // Assuming bio might exist or default empty
                 created_at: profile.created_at || new Date().toISOString(),
                 is_public: isPublic
