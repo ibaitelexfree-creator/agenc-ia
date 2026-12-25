@@ -51,6 +51,10 @@ jobs:
       - name: Run ESLint
         working-directory: apps/getxobelaeskola-web
         env:
+          APP_ENV: ci-lint
+          DEPLOY_ENV: ci-lint
+          NEXT_PUBLIC_APP_ENV: ci-lint
+          NEXT_PUBLIC_APP_URL: http://localhost:3000
           GITHUB_REF_NAME: ci-lint
         run: npm run lint
 
