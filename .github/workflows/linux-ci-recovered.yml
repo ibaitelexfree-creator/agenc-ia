@@ -50,6 +50,8 @@ jobs:
 
       - name: Run ESLint
         working-directory: apps/getxobelaeskola-web
+        env:
+          GITHUB_REF_NAME: ci-lint
         run: npm run lint
 
       - name: Run Vitest unit & integration tests
