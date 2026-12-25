@@ -125,7 +125,7 @@ export default function HeroEquipos() {
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setIsFlyerOpen(true)}
-              className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#0f4080] to-[#1a5eb0] text-white text-[10px] sm:text-sm font-semibold tracking-wider uppercase shadow-lg shadow-[#0f4080]/25 hover:shadow-[#0f4080]/40 transition-all duration-300"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 max-w-full px-3.5 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-full bg-gradient-to-r from-[#0f4080] to-[#1a5eb0] text-white text-[clamp(10px,1.8vw,14px)] font-semibold tracking-wider uppercase leading-snug text-center shadow-lg shadow-[#0f4080]/25 hover:shadow-[#0f4080]/40 transition-all duration-300"
             >
               <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-white/90" />
               <span>Ver Dossier Completo (Horarios, Precios y Condiciones)</span>
