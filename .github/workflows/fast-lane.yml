@@ -5,15 +5,23 @@ on:
     branches: [production, master, "feature/**", "fix/**"]
     paths:
       - "src/**"
+      - "apps/getxobelaeskola-web/**"
       - "mission-control/**"
       - "orchestration/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
       - ".github/workflows/fast-lane.yml"
   pull_request:
     branches: [production, master]
     paths:
       - "src/**"
+      - "apps/getxobelaeskola-web/**"
       - "mission-control/**"
       - "orchestration/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
       - ".github/workflows/fast-lane.yml"
 
 permissions:
@@ -51,6 +59,12 @@ jobs:
         env:
           NODE_OPTIONS: "--max_old_space_size=4096"
         run: npx tsc --noEmit && echo "✅ Root TypeScript Passed"
+
+      - name: "🧪 Type Check (Web App)"
+        working-directory: apps/getxobelaeskola-web
+        env:
+          NODE_OPTIONS: "--max_old_space_size=4096"
+        run: npx tsc --noEmit && echo "✅ Web App TypeScript Passed"
 
       - name: "🧪 Type Check (Mission Control)"
         run: |

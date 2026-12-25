@@ -13,7 +13,6 @@
     "dev:getxobelaeskola": "npm run dev --workspace=apps/getxobelaeskola-web",
     "dev:inmob": "npm run dev --workspace=apps/inmobiliaria-demo",
     "dev:mana": "npm run dev --workspace=apps/mana-congelados",
-    "dev:control": "npm run dev --workspace=apps/mission-control-ui",
     "dev": "npm run dev --workspace=apps/getxobelaeskola-web",
     "build": "node scripts/ci-build.js",
     "build:capacitor": "node scripts/build-capacitor.js",

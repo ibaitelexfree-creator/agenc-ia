@@ -247,3 +247,69 @@ POST /api/evaluation/submit
 - **Procesos y puerto `3099`:** `CLEAN` (todos los procesos diagnósticos detenidos; puerto `3099` no utilizado).
 - **Cambios de código:** `NONE` (solo actualización de `MASTER_HANDOVER.md`).
 - **Límites:** Cero accesos remotos, cero secretos expuestos, cero cambios en `RentalCard.tsx`, `package.json`, lockfiles o `instrumentation.ts`.
+
+
+---
+
+## Limpieza controlada de `.next` y nuevo build de producción (2026-12-25)
+
+### Fase 1–2: Preflight y limpieza de `.next`
+- **Rama / HEAD:** `develop` @ `d634aa6380ca174c8778c453af93a01e20132cd6` (`git ls-files -u` vacío; staging de `RentalCard.tsx` preservado).
+- **Ruta verificada:** `C:\Users\User\Desktop\agenc-ia\apps\getxobelaeskola-web\.next` (`ReparsePoint: False`, `git check-ignore`: `.gitignore:13:.next/`, `0` procesos `node` activos, tamaño inicial `2033.42 MB`).
+- **Limpieza:** Eliminada únicamente esa ruta exacta (`ExistsAfter: False`).
+
+### Fase 3: Resultado de `npm run build`
+- **Comando:** `npm run build` (`83.19 s`, `EXIT=1`, log en `$env:TEMP\getxo-build-clean.log`).
+- **Comparación con ejecución anterior:** El bloqueo de `>900 s` tras `· instrumentationHook` desapareció por completo; Next.js avanzó a `Creating an optimized production build ...` en pocos segundos.
+- **Primeros errores reales de compilación (preexistentes):**
+  1. `./src/instrumentation.ts:1:1` — `Module not found: Can't resolve 'dns'`.
+  2. `./src/middleware.ts:4:1` — `Module not found: Can't resolve './lib/supabase/env-validation.mjs'`.
+- **Lighthouse (`/es`, `/es/rental`):** `BLOCKED / NOT MEASURED` (requiere `build` con exit `0`).
+- **Procesos y puerto `3099`:** `CLEAN` (sin servidor ni navegador iniciados).
+- **Límites:** Cero cambios en código de aplicación, `RentalCard.tsx`, `package.json`, `next.config.mjs`, `instrumentation.ts` o secretos/infraestructura.
+
+
+---
+
+## Reparación Build Getxo Bela Eskola (2026-12-25)
+
+- **Ruta absoluta**: `C:/Users/User/Desktop/agenc-ia/apps/getxobelaeskola-web`
+- **Rama / HEAD**: `develop` / `ba244d2ce06fa657a500053b89c3632d229f1240`
+- **Causa `dns`**: PROVEN — Next.js 14.2.35 compila `src/instrumentation.ts` para Node.js y Edge Runtime; `await import('dns')` sin `/* webpackIgnore: true */` hace que webpack intente resolver `'dns'` en el bundle Edge. Se aplicó `await import(/* webpackIgnore: true */ 'dns')` en `src/instrumentation.ts`.
+  - SHA-256 antes: `769980A7F76C860A5BC0FE39CE8505C2E16B59904AFF2A045A089785587E6CD1`
+  - SHA-256 después: `074A1DB927E225EC3D77DAC7B04F6D59C522AD516AA8C5740BB6F642D764F908`
+- **Causa `env-validation.mjs`**: NOT PROVEN — `src/lib/supabase/env-validation.mjs` existe en disco, está tracked en Git y es compatible con Edge Runtime.
+- **Validaciones**:
+  - `npx tsc --noEmit --incremental false`: PASS (exit code 0)
+  - `npx eslint src/instrumentation.ts`: PASS (exit code 0)
+  - `npx vitest run src/lib/supabase/env-validation.test.ts`: PASS (25/25 tests, exit code 0)
+  - `npm run build`: BLOCKED / TIMEOUT tras 1200s (20 minutos) sin salida posterior a `instrumentationHook`; tarea cancelada.
+- **Lighthouse**: BLOCKED (no ejecutado porque `npm run build` no terminó con exit code 0).
+- **Protección**: `RentalCard.tsx` intacto; cero commits, pushes, staging adicional ni operaciones remotas.
+
+- **Diagnóstico acotado 35s (`NEXT_TELEMETRY_DISABLED=1`)**: `next build` se detiene silenciosamente tras imprimir `instrumentationHook` (`DIAG_TIMEOUT_35S`), confirmando que el bloqueo ocurre en el arranque de la compilación en este entorno, antes de emitir errores de webpack.
+
+- **Perfilado 60s (`task-92`)**: `npx.cmd next build` (PID `54292`) registró `CPU=0.015625s`, `WS=8.79 MB -> 8.74 MB`, `HANDLES=99` sin variación durante 60s, y `.next` permaneció en `982` archivos (`46 MB`).
+- **Clasificación de cambios preexistentes**: `.github/workflows/fast-lane.yml`, `src/app/api/admin/newsletters/delete/route.ts`, `src/app/api/admin/newsletters/update/route.ts` y los 8 componentes TSX estaban ya en el working tree antes de esta misión (no modificados por esta misión).
+
+- **Perfilado directo `node.exe` (`task-106`, 60s)**:
+  - **PID real**: `29500` (`node --cpu-prof ../../node_modules/next/dist/bin/next build`)
+  - **CPU acumulada**: `10.281s` (5s) → `155.312s` (60s) (~2.6 cores activos; **no** está en deadlock).
+  - **Memoria**: `WS 167.03 MB -> 283.48 MB`, `PM 214.34 MB -> 346.73 MB`, `HANDLES=189`, `THREADS=17 -> 14`.
+  - **`.next`**: `982` archivos (`46 MB`) sin cambios durante la ventana de 60s.
+  - **Limpieza**: PID `29500` detenido tras 60s; sin procesos propios ni listeners restantes.
+
+- **Perfilado CDP (`--inspect=127.0.0.1:9237`, sin `--cpu-prof`, cierre graceful `SIGINT`)**:
+  - **PID real**: `58744` | **Endpoint CDP**: `ws://127.0.0.1:9237/c55bae7c-68ce-4c3d-97a6-d9dfe8ba9305`
+  - **Artefacto**: `C:\Users\User\AppData\Local\Temp\getxo-next-build-profile-1798139612833.cpuprofile` (`1,443,813` bytes, `6489` nodos, `22427` muestras).
+  - **Top funciones (self time)**: `idle` (16844.0 ms), `handleErrorFromBinding @ node:internal/fs/promises:152` (7978.9 ms), `readFileUtf8` (2852.9 ms), `unlink` (1107.7 ms + 640.6 ms), `readPackageJSON` (587.9 ms), `lstat` (403.4 ms), `unlinkPath @ next/dist/lib/recursive-delete.js:19` (231.3 ms).
+  - **Causa demostrada**: `next build` no se bloquea en `instrumentationHook`; tras imprimir esa cabecera ejecuta `recursive-delete.js` (`unlink`/`lstat`) sobre `.next` en Windows, consumiendo la ventana en I/O de borrado recursivo.
+  - **Cierre**: `CHILD_EXITED CODE=null SIG=SIGINT`; sin procesos ni listeners restantes; cero cambios de código; `RentalCard.tsx` intacto.
+
+
+---
+
+## Gate de Publicación a Producción (2026-12-25)
+- **FINAL_DECISION**: `BLOCKED` (Gate 1 por working tree con cambios no atribuidos en `.github/workflows/fast-lane.yml` y `newsletters/*`; Gate 3 por `next build` sin exit code 0).
+- **Rama / HEAD**: `develop` / `ba244d2ce06fa657a500053b89c3632d229f1240`.
+- **Siguiente paso mínimo**: Decidir qué hacer con los cambios locales en `.github/workflows/fast-lane.yml` y `newsletters/*`, y desbloquear `next build` (exit code 0) antes de preparar el release.
