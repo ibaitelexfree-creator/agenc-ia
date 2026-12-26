@@ -34,7 +34,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
 }
 
 export default async function CumpleanosPage({ params: { locale } }: { params: { locale: string } }) {
-    const messages = await getMessages();
+    const messages = await getMessages({ locale });
     const msgRecord = messages as Record<string, unknown>;
     const pageMessages = {
         celebra_dia: msgRecord.celebra_dia,
