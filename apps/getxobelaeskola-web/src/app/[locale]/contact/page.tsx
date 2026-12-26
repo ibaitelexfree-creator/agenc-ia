@@ -49,15 +49,6 @@ export default async function ContactPage({ params: { locale } }: { params: { lo
 
                     {/* Info Column */}
                     <div className="w-full">
-                        {/* Image Slot */}
-                        <div className="mb-8 sm:mb-12 relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-foreground/10">
-                            <img
-                                src="/images/panel_meteorologico_corregido.png"
-                                alt="Panel Meteorológico"
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-
                         <header className="mb-10 sm:mb-14 lg:mb-16">
                             <span className="text-accent uppercase tracking-[0.4em] sm:tracking-[0.6em] text-xs sm:text-sm font-bold mb-4 sm:mb-6 block">
                                 {t('header_badge')}

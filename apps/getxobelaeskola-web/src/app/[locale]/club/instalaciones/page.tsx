@@ -91,31 +91,33 @@ export default async function FacilitiesPage({ params: { locale } }: { params: {
     ];
 
     return (
-        <main className="min-h-screen bg-white text-gray-900 selection:bg-accent selection:text-white pb-24">
+        <main className="relative min-h-screen bg-white text-gray-900 selection:bg-accent selection:text-white pb-24">
+            {/* Full-Page Fixed Background Image */}
+            <div className="fixed inset-0 z-0 w-full h-full pointer-events-none">
+                {/* Desktop Hero Image */}
+                <Image
+                    src="/images/facilities-hero.jpg"
+                    alt="Instalaciones Getxo Bela Eskola"
+                    fill
+                    priority
+                    className="hidden md:block object-cover opacity-35 filter brightness-95 saturate-110"
+                    sizes="100vw"
+                />
+                {/* Mobile Hero Image */}
+                <Image
+                    src="/images/facilities-hero.jpg"
+                    alt="Instalaciones Getxo Bela Eskola"
+                    fill
+                    priority
+                    className="block md:hidden object-cover opacity-35 filter brightness-95 saturate-110"
+                    sizes="100vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-white/80 pointer-events-none" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,0,0,0.4)_100%)] pointer-events-none" />
+            </div>
+
             {/* Cinematic Fullscreen Hero (100vh) */}
-            <section className="facilities-hero relative min-h-screen sm:min-h-[100dvh] w-full flex items-center justify-center overflow-hidden py-16 sm:py-24">
-                <div className="absolute inset-0 z-0 w-full h-full">
-                    {/* Desktop Hero Image */}
-                    <Image
-                        src="/images/facilities-hero.jpg"
-                        alt="Instalaciones Getxo Bela Eskola"
-                        fill
-                        priority
-                        className="hidden md:block object-cover opacity-35 filter brightness-95 saturate-110"
-                        sizes="100vw"
-                    />
-                    {/* Mobile Hero Image */}
-                    <Image
-                        src="/images/facilities-hero.jpg"
-                        alt="Instalaciones Getxo Bela Eskola"
-                        fill
-                        priority
-                        className="block md:hidden object-cover opacity-35 filter brightness-95 saturate-110"
-                        sizes="100vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-white pointer-events-none" />
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,0,0,0.4)_100%)] pointer-events-none" />
-                </div>
+            <section className="facilities-hero relative z-10 min-h-screen sm:min-h-[100dvh] w-full flex items-center justify-center overflow-hidden py-16 sm:py-24">
 
                 <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center">
                     <div className="facilities-hero-inner flex flex-col items-center max-w-4xl mx-auto space-y-4 sm:space-y-6">
