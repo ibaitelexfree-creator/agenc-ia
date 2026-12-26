@@ -48,12 +48,28 @@ jobs:
           npm install -g oxlint@latest @biomejs/biome@latest --no-progress --loglevel=error
           oxlint ./src --quiet &
           PID_OXLINT=$!
-          biome check ./src --diagnostic-level=error &
+          biome lint ./src --diagnostic-level=error &
           PID_BIOME=$!
-          wait $PID_OXLINT; OXLINT_EXIT=$?
-          wait $PID_BIOME; BIOME_EXIT=$?
+
+          OXLINT_EXIT=0
+          BIOME_EXIT=0
+
+          if wait "$PID_OXLINT"; then
+            echo "Oxlint: PASS"
+          else
+            OXLINT_EXIT=$?
+            echo "Oxlint: FAIL ($OXLINT_EXIT)"
+          fi
+
+          if wait "$PID_BIOME"; then
+            echo "Biome: PASS"
+          else
+            BIOME_EXIT=$?
+            echo "Biome: FAIL ($BIOME_EXIT)"
+          fi
+
           echo "Oxlint exit: $OXLINT_EXIT, Biome exit: $BIOME_EXIT"
-          if [ $OXLINT_EXIT -ne 0 ] || [ $BIOME_EXIT -ne 0 ]; then
+          if [ "$OXLINT_EXIT" -ne 0 ] || [ "$BIOME_EXIT" -ne 0 ]; then
             exit 1
           fi
 
