@@ -1680,6 +1680,7 @@
       "phrase": "Celebrar, compartir y vivir algo diferente.",
       "question": "¿Cuándo queréis venir?",
       "date": "Selecciona una fecha",
+      "datePlaceholder": "dd/mm/aaaa",
       "group": "Número de personas",
       "btn": "Cuéntanos más"
     }

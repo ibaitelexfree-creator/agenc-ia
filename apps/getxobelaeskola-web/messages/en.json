@@ -1620,6 +1620,7 @@
       "phrase": "Celebrate, share, and live something different.",
       "question": "When do you want to come?",
       "date": "Select a date",
+      "datePlaceholder": "dd/mm/yyyy",
       "group": "Number of people",
       "btn": "Tell us more"
     }

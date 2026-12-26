@@ -1674,6 +1674,7 @@
       "phrase": "Ospatu, partekatu eta zerbait desberdina bizi.",
       "question": "Noiz etorri nahi duzue?",
       "date": "Aukeratu data",
+      "datePlaceholder": "ee/hh/uuuu",
       "group": "Pertsona kopurua",
       "btn": "Esaiguzu gehiago"
     }

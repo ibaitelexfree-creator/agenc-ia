@@ -1235,6 +1235,7 @@
       "phrase": "Célébrer, partager et vivre autre chose.",
       "question": "Quand voulez-vous venir ?",
       "date": "Sélectionnez une date",
+      "datePlaceholder": "jj/mm/aaaa",
       "group": "Nombre de personnes",
       "btn": "Dites-en nous plus"
     }

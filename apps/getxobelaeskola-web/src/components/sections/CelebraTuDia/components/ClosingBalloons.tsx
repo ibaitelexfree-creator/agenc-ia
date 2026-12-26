@@ -23,6 +23,7 @@ export default function ClosingBalloons() {
   const prefersReducedMotion = useReducedMotion();
 
   const [date, setDate] = useState('');
+  const [isDateFocused, setIsDateFocused] = useState(false);
   const [peopleCount, setPeopleCount] = useState(10);
   const [balloons, setBalloons] = useState<BalloonState[]>([]);
 
@@ -159,10 +160,23 @@ export default function ClosingBalloons() {
           <div className={styles.formGroup}>
             <label className={styles.formLabel}>{t('date')}</label>
             <input
-              type="date"
+              type={date || isDateFocused ? 'date' : 'text'}
               className={styles.formInput}
               value={date}
+              placeholder={t('datePlaceholder')}
               min={new Date().toISOString().split('T')[0]}
+              onFocus={(e) => {
+                setIsDateFocused(true);
+                if (e.target.type === 'text') {
+                  e.target.type = 'date';
+                  try {
+                    e.target.showPicker?.();
+                  } catch {
+                    // ignore if browser blocks showPicker
+                  }
+                }
+              }}
+              onBlur={() => setIsDateFocused(false)}
               onChange={(e) => setDate(e.target.value)}
             />
           </div>
