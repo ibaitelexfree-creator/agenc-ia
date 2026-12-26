@@ -48,7 +48,7 @@ jobs:
           npm install -g oxlint@latest @biomejs/biome@latest --no-progress --loglevel=error
           oxlint ./src --quiet &
           PID_OXLINT=$!
-          biome lint ./src --diagnostic-level=error &
+          biome lint ./src --diagnostic-level=error --max-diagnostics=2000 --reporter=json > biome-report.json 2> biome-stderr.log &
           PID_BIOME=$!
 
           OXLINT_EXIT=0
@@ -72,6 +72,17 @@ jobs:
           if [ "$OXLINT_EXIT" -ne 0 ] || [ "$BIOME_EXIT" -ne 0 ]; then
             exit 1
           fi
+
+      - name: "📤 Upload Biome Diagnostic Report (Temp)"
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: biome-lint-diagnostics
+          path: |
+            biome-report.json
+            biome-stderr.log
+          retention-days: 1
+          if-no-files-found: warn
 
       - name: "📦 Install Deps (Cached)"
         run: npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund --loglevel=error
