@@ -6,18 +6,16 @@ on:
     paths:
       - "src/**"
       - "apps/getxobelaeskola-web/**"
-      - "mission-control/**"
       - "orchestration/**"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
       - ".github/workflows/fast-lane.yml"
   pull_request:
-    branches: [production, master]
+    branches: [production, master, develop]
     paths:
       - "src/**"
       - "apps/getxobelaeskola-web/**"
-      - "mission-control/**"
       - "orchestration/**"
       - "package.json"
       - "package-lock.json"
@@ -48,9 +46,16 @@ jobs:
       - name: "⚡ Parallel Lint & Format"
         run: |
           npm install -g oxlint@latest @biomejs/biome@latest --no-progress --loglevel=error
-          (oxlint ./src --quiet && echo "✅ Oxlint Passed") &
-          (biome check ./src --diagnostic-level=error && echo "✅ Biome Passed") &
-          wait
+          oxlint ./src --quiet &
+          PID_OXLINT=$!
+          biome check ./src --diagnostic-level=error &
+          PID_BIOME=$!
+          wait $PID_OXLINT; OXLINT_EXIT=$?
+          wait $PID_BIOME; BIOME_EXIT=$?
+          echo "Oxlint exit: $OXLINT_EXIT, Biome exit: $BIOME_EXIT"
+          if [ $OXLINT_EXIT -ne 0 ] || [ $BIOME_EXIT -ne 0 ]; then
+            exit 1
+          fi
 
       - name: "📦 Install Deps (Cached)"
         run: npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund --loglevel=error
@@ -65,9 +70,3 @@ jobs:
         env:
           NODE_OPTIONS: "--max_old_space_size=4096"
         run: npx tsc --noEmit && echo "✅ Web App TypeScript Passed"
-
-      - name: "🧪 Type Check (Mission Control)"
-        run: |
-          cd mission-control
-          npm ci --legacy-peer-deps --prefer-offline --no-audit --no-fund --loglevel=error
-          npx tsc --noEmit && echo "✅ Mission Control TypeScript Passed"

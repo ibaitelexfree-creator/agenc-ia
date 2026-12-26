@@ -97,7 +97,7 @@ export default function ValueProps() {
             transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
           >
             <Image
-              src="/images/material-slipway.jpg"
+              src="/images/about-patio.jpg"
               alt={t('title')}
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
