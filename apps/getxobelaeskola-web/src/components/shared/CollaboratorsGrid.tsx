@@ -256,12 +256,11 @@ export default function CollaboratorsGrid() {
                                             <Image
                                                 src={collab.webpFile || collab.svgFile}
                                                 alt={collab.name}
-                                                width={160}
-                                                height={80}
+                                                fill
                                                 sizes="(max-width: 640px) 144px, 176px"
                                                 loading="lazy"
                                                 decoding="async"
-                                                className="object-contain max-h-full w-auto transition-all duration-300 group-hover:scale-110"
+                                                className="object-contain p-1 transition-all duration-300 group-hover:scale-110"
                                             />
                                         </div>
                                         <span className="text-[10px] text-neutral-400 group-hover:text-nautical-deep font-semibold tracking-tight mt-2 truncate max-w-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
